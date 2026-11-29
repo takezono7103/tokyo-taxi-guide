@@ -2,7 +2,8 @@
   'use strict';
   const views = {
     quick: {panel:'taxiQuickPanel', frame:'taxiQuickFrame', page:'quick.html'},
-    closing: {panel:'taxiClosingPanel', frame:'taxiClosingFrame', page:'closing.html'}
+    closing: {panel:'taxiClosingPanel', frame:'taxiClosingFrame', page:'closing.html'},
+    highway: {panel:'taxiHighwayPanel', frame:'taxiHighwayFrame', page:'highway.html'}
   };
   const get = id => document.getElementById(id);
   const toggles = [...document.querySelectorAll('[data-embedded-view]')];
@@ -16,7 +17,7 @@
     }
     if (visible && !child.hasAttribute('src')) {
       if(name==='quick')get('taxiQuickLinkStatus').textContent='小窓を読み込み中…';
-      child.src = new URL('./' + page + '?embed=1&v=0500', location.href).href;
+      child.src = new URL('./' + page + '?embed=1&v='+(name==='highway'?'0501':'0500'), location.href).href;
     }
   }
   for (const button of toggles) button.addEventListener('click', () => {
@@ -38,10 +39,12 @@
       if (event.data.view === 'main') {
         setView('quick', false);
         setView('closing', false);
+        setView('highway', false);
         document.querySelector('[data-tab="home"]')?.click();
         get('taxiOperatingNav').scrollIntoView({block:'nearest'});
       } else if (event.data.view === 'closing') {
         setView('quick', false);
+        setView('highway', false);
         setView('closing', true);
         get(views.closing.panel).scrollIntoView({block:'nearest'});
       }
