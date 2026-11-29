@@ -17,7 +17,7 @@
     }
     if (visible && !child.hasAttribute('src')) {
       if(name==='quick')get('taxiQuickLinkStatus').textContent='小窓を読み込み中…';
-      child.src = new URL('./' + page + '?embed=1&v='+(name==='highway'?'0501':'0500'), location.href).href;
+      child.src = new URL('./' + page + '?embed=1&v='+(name==='highway'?'0502':'0500'), location.href).href;
     }
   }
   for (const button of toggles) button.addEventListener('click', () => {
