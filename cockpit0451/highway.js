@@ -230,6 +230,39 @@ async function fetchJson(url,signal,stage,connection){
   const e=Error('HERE '+stage+' HTTP '+r.status+'（'+hint+'）'+(detail?'：'+detail:'：詳細応答なし'));e.httpStatus=r.status;throw e;
  }let data;try{data=await r.json();const field=stage==='行き先検索'?'items':stage==='事故・規制'?'results':'routes';if(!Array.isArray(data?.[field]))throw Error('応答形式不明');}catch(e){traceAdd(trace,mode,stage,'HTTP '+r.status+'／応答形式不明');throw Error('HERE '+stage+'：応答形式を確認できません');}traceAdd(trace,mode,stage,'HTTP '+r.status+'／応答取得');return data;
 }
+// v0.5.28: authenticated, manual nearby incident snapshot; no direct fallback or persistence.
+function forecastIncidentRows(raw,now=Date.now()){
+ const source=Date.parse(raw?.sourceUpdated||'');
+ if(!Array.isArray(raw?.results))throw Error('規制情報の応答形式不明');
+ const rows=[],seen=new Set();let unknown=0;
+ const txt=x=>typeof x==='string'?x.slice(0,160):typeof x?.value==='string'?x.value.slice(0,160):'';
+ for(const [i,r] of raw.results.slice(0,300).entries()){
+  const d=r?.incidentDetails;if(!d||typeof d!=='object'){unknown++;continue;}
+  const start=Date.parse(d.startTime||''),end=Date.parse(d.endTime||'');
+  if(Number.isFinite(start)&&start>now||Number.isFinite(end)&&end<=now)continue;
+  const id=d.id||d.originalId||'row'+i;if(seen.has(id))continue;seen.add(id);
+  const closed=d.roadClosed===true||d.type==='roadClosure';
+  const type=closed?'通行止め配信':({accident:'事故',construction:'工事',congestion:'混雑',roadHazard:'道路障害',weather:'気象',laneRestriction:'車線規制'}[d.type]||'規制・障害情報');
+  rows.push({closed,type,place:txt(r.location?.description)||'道路・区間名未取得',detail:txt(d.description)||txt(d.summary)||txt(d.typeDescription)||'詳細未取得',end:Number.isFinite(end)?end:null});
+ }
+ rows.sort((a,b)=>Number(b.closed)-Number(a.closed));return {source,rows,unknown,truncated:raw.results.length>300};
+}
+let forecastIncidentBusy=false,forecastIncidentLast=0;
+window.taxiForecastIncidentsV0528=async function(p,signal){
+ if(!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||p.lat<35.48||p.lat>35.85||p.lon<139.52||p.lon>139.96)throw Error('営業対象範囲のGPSを確認してください。');
+ if(signal?.aborted)throw Error('中断しました。');
+ if(forecastIncidentBusy||Date.now()-forecastIncidentLast<60000)throw Error('連続取得を制限中です。');
+ forecastIncidentBusy=true;forecastIncidentLast=Date.now();
+ const c=new AbortController(),abort=()=>c.abort(),timer=setTimeout(abort,25000);signal?.addEventListener('abort',abort,{once:true});
+ try{
+  const conn=await checkWorker(c.signal);if(!conn.enabled)throw Error('高速検索中継が無効です。');
+  const dy=3/111,dx=3/(111*Math.cos(p.lat*Math.PI/180));
+  const bbox=[p.lon-dx,p.lat-dy,p.lon+dx,p.lat+dy].map(x=>x.toFixed(6)).join(',');
+  const u=new URL('https://data.traffic.hereapi.com/v7/incidents');u.search=new URLSearchParams({in:'bbox:'+bbox,locationReferencing:'shape',lang:'ja-JP'});
+  const raw=await fetchJson(u,c.signal,'事故・規制',{...conn,mode:'worker'});if(c.signal.aborted)throw Error('中断しました。');
+  return forecastIncidentRows(raw);
+ }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);forecastIncidentBusy=false;}
+};
 // v0.5.25: authenticated forecast-only route estimates; no keys returned or persisted.
 let forecastRouteBusy=false,forecastRouteLast=0;
 window.taxiForecastRoadV0525=async function(origin,items,signal){

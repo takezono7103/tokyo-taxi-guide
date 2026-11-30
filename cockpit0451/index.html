@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1524"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>東京タクシー・コックピット v0.5.27｜営業運用</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1524"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>東京タクシー・コックピット v0.5.28｜営業運用</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;color:#eaf2ff;background:#0b1524;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0}a{color:#91d4ff}header{padding:18px 22px 12px;background:#101e31;position:sticky;top:0;z-index:4;border-bottom:1px solid #34445a}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:clamp(19px,2.4vw,28px);font-weight:800}.muted{color:#b1c2d8;font-size:13px}.pill{padding:7px 11px;border-radius:100px;background:#26394e;font-size:12px;white-space:nowrap}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0 0}.tab{background:#213248;color:#d2e1f5;padding:10px 16px;border-radius:10px;white-space:nowrap}.tab.active{background:#9de9bd;color:#10241a;font-weight:800}main{max-width:1250px;margin:auto;padding:16px 20px 80px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:#19293d;border:1px solid #2d425b;border-radius:16px;padding:18px;min-width:0}.span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}.span12{grid-column:span 12}h2{margin:0 0 14px;font-size:18px}h3{margin:0 0 8px;font-size:16px}.big{font-size:clamp(23px,3.2vw,38px);font-weight:800;line-height:1.3;overflow-wrap:anywhere}.medium{font-size:22px;font-weight:750}.value{font-weight:750;color:#a9f2c8}.sub{color:#b8c9de;font-size:14px;line-height:1.7}.btn{padding:12px 15px;border-radius:11px;background:#344a65;color:white;font-weight:700}.btn.primary{background:#a3ebc1;color:#10271c}.btn.warn{background:#6d4141}.btn:disabled{opacity:.45}.controls{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.stat{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.linkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.link{display:block;text-decoration:none;background:#263b54;padding:13px;border-radius:11px;font-weight:700;color:#e6f3ff}.link small{display:block;color:#b2c8df;font-size:12px;font-weight:400;margin-top:5px}.notice{border-left:4px solid #e8c77d;background:#293044;padding:11px 14px;border-radius:7px;font-size:13px;line-height:1.7;margin:10px 0}.ok{color:#9cebc2}.error{color:#ffb4a9}.section{display:none}.section.active{display:block}select,input{background:#263b54;border:1px solid #516985;color:white;border-radius:9px;padding:10px;max-width:100%}label{display:block;font-size:13px;color:#c8d6e8;margin:8px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:10px;background:#22364d;border-radius:9px}.metric b{display:block;font-size:22px}.metric span{font-size:12px;color:#b5c9e1}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;border-bottom:1px solid #3a4a60;text-align:left}#map{width:100%;height:275px;border:0;border-radius:12px;background:#26394e}.footer{margin-top:20px;font-size:12px;color:#a9bad0;line-height:1.8}.clock{font-variant-numeric:tabular-nums}@media(max-width:720px){main{padding:12px 11px 60px}.card{padding:14px}.span6,.span4,.span8{grid-column:span 12}.linkgrid{grid-template-columns:1fr 1fr}header{padding:12px}.brand{font-size:19px}}
 
 /* 終電ダッシュボード */
@@ -486,12 +486,12 @@ window.taxiDataJson = function(name, cache = 'no-cache') {
     return response.json();
   }, 10000, '公開道路DB通信タイムアウト').finally(() => controller.abort());
 };
-</script></head><body><header><div id="v041-top-spacer" aria-hidden="true"></div><div class="head"><div class="brand-group"><div class="brand-title-line"><div class="brand">🚕 東京タクシー・コックピット v0.5.27 <small id="v0445BridgeBadge" style="font-size:10px;white-space:nowrap;font-weight:600;color:#b6e9ce" title="v0.4.45 GPS同期試験版">GPS連携 v0.4.46</small></div><div class="dash-gps-buttons"><button id="dash-gps-on" class="dash-blue" type="button">GPS ON</button><button id="dash-gps-off" type="button">GPS OFF</button><button id="dash-open-portrait-quick" type="button" aria-label="営業クイック画面へ移動">🚕 営業クイック</button></div></div><div class="v048-head-status" aria-label="交通と鉄道の取得状態">
+</script></head><body><header><div id="v041-top-spacer" aria-hidden="true"></div><div class="head"><div class="brand-group"><div class="brand-title-line"><div class="brand">🚕 東京タクシー・コックピット v0.5.28 <small id="v0445BridgeBadge" style="font-size:10px;white-space:nowrap;font-weight:600;color:#b6e9ce" title="v0.4.45 GPS同期試験版">GPS連携 v0.4.46</small></div><div class="dash-gps-buttons"><button id="dash-gps-on" class="dash-blue" type="button">GPS ON</button><button id="dash-gps-off" type="button">GPS OFF</button><button id="dash-open-portrait-quick" type="button" aria-label="営業クイック画面へ移動">🚕 営業クイック</button></div></div><div class="v048-head-status" aria-label="交通と鉄道の取得状態">
  <button type="button" class="v048-head-chip" data-v048-open="road" aria-label="道路交通情報へ"><span>🚦</span><span id="v048HeaderRoad">交通：未取得</span></button>
  <button type="button" class="v048-head-chip" data-v048-open="rail" aria-label="鉄道運行情報へ"><span>🚆</span><span id="v048HeaderRail">鉄道：未取得</span></button>
  <span class="v048-head-info">情報は取得時のみ表示・確認前は未取得</span>
 </div></div><div class="dash-header-controls"><div class="pill clock" id="clock">--:--</div></div></div><nav class="tabs" aria-label="機能"><button class="tab active" data-tab="home">🏠 総合</button><button class="tab" data-tab="portraitQuickV01">🚕 営業クイック</button><button class="tab" data-tab="portraitGoV01">📱 営業予測</button><button class="tab" data-tab="highwaySearchV054">🛣 高速検索</button><button class="tab" data-tab="shiftReconcileV0430">📊 乗務照合</button><button class="tab" data-tab="places">🔎 場所検索</button><button class="tab" data-tab="weather">🌦 天気</button><button class="tab" data-tab="intel">🚦 交通・鉄道</button><button class="tab" data-tab="events">🎪 イベント</button><button class="tab" data-tab="hereTraffic">🚦 HERE Traffic</button><button class="tab" data-tab="stationFinder">🚉 周辺駅</button><button class="tab" data-tab="expresswayFinder">🛣️ 高速出入口</button><button class="tab" data-tab="railDatabase">🚆 鉄道DB</button><button class="tab" data-tab="rests">🅿️ 休憩マップ</button><button class="tab" data-tab="go">🚕 営業戦略・GO分析</button><button class="tab" data-tab="flow">👥 人流分析</button><button class="tab" data-tab="monitor">📊 動作モニター</button><button class="tab" data-tab="settings">⚙️ 設定</button><button class="tab" data-tab="nextIntegration">🧪 総合NEXT統合テスト</button><button class="tab" data-tab="drivingDashboard">🚕 営業統合</button><button class="tab" data-tab="integratedSalesV01">🧪 統合営業判断 v0.1</button><button class="tab" data-tab="salesQuick">🚕 営業クイック(旧)</button></nav></header><main><div id="taxiOperatingNav" style="padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-<strong>営業運用 v0.5.27</strong>
+<strong>営業運用 v0.5.28</strong>
 <button class="btn" type="button" data-embedded-view="quick" aria-expanded="false" aria-controls="taxiQuickPanel">営業クイック小窓</button>
 <a class="btn" href="./quick.html?v=0500" target="taxiCockpit0451Quick">小窓を別画面</a>
 <button class="btn" type="button" data-embedded-view="closing" aria-expanded="false" aria-controls="taxiClosingPanel">締め作業</button>
@@ -661,11 +661,17 @@ window.taxiDataJson = function(name, cache = 'no-cache') {
  <p id="v0471Road" style="margin:5px 0"></p>
  <p id="v0471Rail" style="margin:5px 0"></p>
  <p id="v0471Train" style="margin:5px 0"></p>
- <small>道路は取得範囲内の参考情報、鉄道は対象路線のみ。候補への経路・駅との関連やGO需要は未確認のため順位には加点しません。</small>
+ <div class="v0528-incident"><strong>🚧 高速・一般道の事故／規制</strong>
+ <div id="v0528IncidentState" role="status">未取得／通行可否は未確認</div>
+ <div id="v0528IncidentRows"></div>
+ <button id="v0528GetIncidents" type="button">周辺の事故・規制を取得（停車中）</button>
+ <small>現在地を中心とする約6km四方の配信情報。高速・一般道を含みます。全路線・方向別の通行可否は保証しません。</small>
+ <div><a href="https://www.shutoko.jp/traffic/" target="_blank" rel="noopener noreferrer">首都高公式交通情報</a> ／ <a href="https://www.jartic.or.jp/" target="_blank" rel="noopener noreferrer">JARTIC</a></div></div>
+ <small>道路・鉄道・規制は取得範囲のみ。候補経路・駅との関連やGO需要は未確認のため順位には加点しません。</small>
  </section>
  </aside></div>
  <section class="v0524-judgement" aria-label="営業判断"><strong>営業判断（参考）</strong><div id="v0524DecisionText" role="status">GPS現在地を確認中</div><div id="v0524RoadHint" class="v0459-note">候補は実GO需要ではありません。</div></section>
- <div class="v048-quick" aria-label="交通・鉄道の簡易状況" role="region">
+ <details class="v0528-transport"><summary>交通・鉄道の詳細／取得・接続設定</summary><div class="v048-quick" aria-label="交通・鉄道の簡易状況" role="region">
  <div class="v048-quick-title"><strong>交通・鉄道</strong><span>取得時刻を確認</span></div>
  <div class="v048-twocol">
   <article class="v048-quickcard" aria-label="道路交通状況">
@@ -702,7 +708,7 @@ window.taxiDataJson = function(name, cache = 'no-cache') {
   </article>
  </div>
  <div class="v048-disclaimer">交通はHEREの取得区間のみ（道路名は推定、事故・規制は別API）、鉄道はODPTの対象事業者のみ。未取得・期限切れは「異常なし」と判定しません。操作は安全な停車中だけ。</div>
-</div>
+</div></details>
 
  <p class="v0459-note">同じ時間帯に乗車記録がある日の税込売上平均。移動時間は降車から次乗車まで。距離はGPS観測分（観測時間80%以上）。迎C重複判明区間は除外し、未確認区間を明示します。順位は直線距離を基本に、同じ暦曜日・時間帯を優先し、単価・次乗車時間・観測距離の中央値で補正（最大±1.5km相当）。5件・3日未満は補正せず、標本不足時は曜日・時間帯を広げます。迎C未確認は補正から除外。祝日は曜日区分のままです。</p>
  <details class="v0524-history"><summary>過去実績・時間帯別集計（参考）</summary>
@@ -7214,7 +7220,7 @@ if(!training)evidenceCache.set(key,result);return result;
  function decisionFresh(t,now,max){return Number.isFinite(t)&&t>0&&now-t>=-120000&&now-t<max;}
  function decisionClock(t){return new Date(t).toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'});}
  function paintDecision(){
-   const now=Date.now(),p=point(),r=decisionRoad;
+   const now=Date.now(),p=roadGps(),r=decisionRoad;
    let road='道路：未取得／経路の混雑は未確認';
    if(r){
      const at=decisionTime(r.sourceUpdated),c=r.center||{},lat=Number(c.lat),lon=Number(c.lon??c.lng);
@@ -7362,6 +7368,37 @@ if(!training)evidenceCache.set(key,result);return result;
    if(g?.mode==='on'&&Number.isFinite(g.lat)&&Number.isFinite(g.lng)&&Number.isFinite(g.fixAt)&&now-g.fixAt>=0&&now-g.fixAt<=30000&&Number.isFinite(g.accuracyM)&&g.accuracyM<=100)return {lat:g.lat,lon:g.lng,at:g.fixAt,accuracy:g.accuracyM};
    const p=point();return p&&p.at&&now-p.at>=0&&now-p.at<=60000&&Number.isFinite(p.accuracy)&&p.accuracy<=100?p:null;
  }
+ // v0.5.28: separate incident snapshot; never affects candidate scores.
+ const incidentButton=by('v0528GetIncidents'),incidentState=by('v0528IncidentState'),incidentRows=by('v0528IncidentRows');
+ let incidentBatch=null,incidentCache=null,incidentLast=0,incidentMessage='',incidentPaintKey='';
+ function incidentGps(){const p=roadGps();return p&&p.lat>=35.48&&p.lat<=35.85&&p.lon>=139.52&&p.lon<=139.96?p:null;}
+ function incidentValid(x,p,now){return !!(x&&p&&now-x.at>=0&&now-x.at<300000&&km(x.p.lat,x.p.lon,p.lat,p.lon)<.5);}
+ function incidentCancel(){if(incidentBatch){incidentBatch.controller.abort();incidentBatch=null;incidentMessage='中断／規制未確認';}}
+ function incidentRender(){
+  const p=incidentGps(),now=Date.now();
+  if(incidentBatch&&(!active()||!incidentValid(incidentBatch,p,now)))incidentCancel();
+  if(incidentCache&&(!incidentValid(incidentCache,p,now)||!decisionFresh(incidentCache.data.source,now,15*60000))){incidentCache=null;incidentMessage='期限切れ・位置変化・配信時刻不明／再取得が必要';}
+  const wait=Math.max(0,Math.ceil((incidentLast+60000-now)/1000));
+  incidentButton.disabled=!active()||!p||!!incidentBatch||wait>0;
+  const data=incidentCache?.data;
+  const message=!p?'新しいGPS・対象地域を確認／規制未確認':incidentBatch?'Workerで取得中…':data?decisionClock(data.source)+' 配信／現在地周辺 '+data.rows.filter(r=>!r.end||r.end>now).length+'件'+(data.unknown?'／詳細不明 '+data.unknown+'件':'')+(data.truncated?'／一部のみ':'')+'（0件でも通行可とは限りません）':incidentMessage||'未取得／通行可否は未確認';
+  const label=message+(wait&&!incidentBatch?' ／ 再取得まで '+wait+'秒':'');if(incidentState.textContent!==label)incidentState.textContent=label;
+  const rows=data?.rows.filter(r=>!r.end||r.end>now)||[],key=JSON.stringify(rows);if(key===incidentPaintKey)return;incidentPaintKey=key;incidentRows.replaceChildren();
+  for(const r of rows.slice(0,4)){const el=document.createElement('div');el.className='v0528-alert'+(r.closed?' v0528-closed':'');el.textContent=r.type+'｜'+r.place+'：'+r.detail;incidentRows.append(el);}
+  if(rows.length>4){const el=document.createElement('small');el.textContent='ほか '+(rows.length-4)+'件（表示上限）';incidentRows.append(el);}
+ }
+ incidentButton.addEventListener('click',async()=>{
+  const p=incidentGps();if(!active()||!p||incidentBatch||Date.now()-incidentLast<60000)return;
+  const bridge=window.taxiForecastIncidentsV0528;if(typeof bridge!=='function'){incidentMessage='highway.js v0.5.28の更新を確認';incidentRender();return;}
+  const b={p:{lat:p.lat,lon:p.lon},at:Date.now(),controller:new AbortController()};incidentLast=b.at;incidentBatch=b;incidentCache=null;incidentRender();
+  try{const data=await bridge(b.p,b.controller.signal);if(incidentBatch!==b||!active()||!incidentValid(b,incidentGps(),Date.now()))return;
+   if(!decisionFresh(data.source,Date.now(),15*60000))incidentMessage='配信時刻不明・期限切れ／規制未確認';else incidentCache={...b,data};
+  }catch(e){if(incidentBatch===b)incidentMessage=e.httpStatus?'Worker HTTP '+e.httpStatus+'／規制未確認':'取得失敗／専用認証・通信を確認';}
+  finally{if(incidentBatch===b)incidentBatch=null;incidentRender();}
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)incidentCancel();else if(active())incidentRender();});window.addEventListener('pagehide',incidentCancel);
+ new MutationObserver(()=>{if(!active())incidentCancel();else incidentRender();}).observe(root,{attributes:true,attributeFilter:['class']});
+ setInterval(()=>{if(active())incidentRender();},1000);
  const roadSignature=arr=>JSON.stringify(arr.map(a=>[a.name,a.lat,a.lon]));
  function roadValid(x,p){return !!(x&&p&&roadContext&&x.sig===roadContext.sig&&Date.now()-x.at<roadFreshMs&&km(x.p.lat,x.p.lon,p.lat,p.lon)<roadMoveKm);}
  function forecastHeadingFresh(p,cache){return !!(p&&cache&&Number.isFinite(p.accuracy)&&p.accuracy<=50&&km(cache.p.lat,cache.p.lon,p.lat,p.lon)<.05);}
@@ -7486,7 +7523,7 @@ if(!training)evidenceCache.set(key,result);return result;
    try{
      const sid=localStorage.getItem('taxi_shift_gps_active_v0428');if(!sid)return;
      const now=Date.now(),rows=readChecks();if(rows.some(r=>r.sid===sid&&now-r.at>=0&&now-r.at<300000))return;
-     rows.push({sid,at:now,version:useRoad?'v0.5.27（道路）':'v0.5.27（暫定）',names:matched.map(a=>a.name)});
+     rows.push({sid,at:now,version:useRoad?'v0.5.28（道路）':'v0.5.28（暫定）',names:matched.map(a=>a.name)});
      localStorage.setItem(validationKey,JSON.stringify(rows.slice(-12000)));
    }catch(_){by('v0473LiveResult').textContent='候補履歴の保存に失敗しました。';}
  }
@@ -7717,7 +7754,7 @@ if(!training)evidenceCache.set(key,result);return result;
 <script src="./window-links.js?v=0500"></script>
 <script src="./embedded-views.js?v=0504"></script>
 <script src="./highway-db.js?v=0520"></script>
-<script src="./highway.js?v=0527"></script>
+<script src="./highway.js?v=0528"></script>
 <style id="v0527RoadHintStyles">
 #portraitGoV01 .v0527-hint{grid-column:2;font-size:12px;line-height:1.45;color:#c7e7f3;overflow-wrap:anywhere}
 #portraitGoV01 .v0440-candidate-head:has(.v0527-hint) .v0524-rank{grid-row:1/6}
@@ -7768,4 +7805,14 @@ if(!training)evidenceCache.set(key,result);return result;
 #portraitGoV01 .v0524-history>summary{cursor:pointer;font-weight:700;color:#cce3f3}
 @media(max-width:540px){#portraitGoV01 .v0524-grid{grid-template-columns:1fr}#portraitGoV01 #v0476MapSvg{max-height:190px!important}#portraitGoV01 .v048-twocol{grid-template-columns:1fr}#portraitGoV01 .v0459-location{grid-template-columns:1.4fr 1fr 1fr}}
 </style>
-</body></html>
+<style id="v0528TrafficStyles">
+#portraitGoV01 #v0471Decision{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#portraitGoV01 #v0471Decision p{border-bottom:1px solid #3b586c;padding-bottom:6px;margin:7px 0!important}
+#portraitGoV01 .v0528-incident{display:grid;gap:6px;margin:8px 0;padding:8px;background:#112638;border:1px solid #456981;border-radius:7px}
+#portraitGoV01 .v0528-incident button{min-height:40px;font-size:12px;white-space:normal}
+#portraitGoV01 .v0528-incident a{color:#a5d8f6}
+#portraitGoV01 .v0528-alert{padding:5px 0;border-top:1px solid #3b586c;color:#f2d59b}
+#portraitGoV01 .v0528-closed{color:#ffb0a8;font-weight:700}
+#portraitGoV01 .v0528-transport{border:1px solid #456b81;border-radius:8px;margin-top:8px;padding:8px}
+#portraitGoV01 .v0528-transport summary{cursor:pointer;font-weight:700;color:#cce3f3}
+</style></body></html>
