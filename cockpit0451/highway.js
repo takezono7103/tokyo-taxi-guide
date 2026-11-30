@@ -52,7 +52,33 @@ function drawSurface(result,best){
  const delta=result.seconds-best.seconds;
  const line=node('div',delta>0?'高速利用で '+fmtTime(delta)+'短縮':delta<0?'一般道の方が '+fmtTime(-delta)+'早い':'予測時間は同じ','hw519-delta');surfaceBody.append(line);
 }
-function parseSurface(raw){
+// v0.5.27: derive reference road names and departure bearing from the SAME accepted route.
+// No extra request, no turn instructions, no storage of geometry or names.
+function forecastRouteHint(sections){
+ const roads=[];let last='',more=false;
+ for(const sec of sections){for(const sp of sec.spans||[]){
+  if(!(sp.length>0))continue;
+  const names=(sp.names||[]).filter(n=>typeof n?.value==='string'&&n.value.trim());
+  const chosen=names.find(n=>/^ja(?:-|$)/i.test(n.language||''))||names[0];
+  const name=(chosen?.value||'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,80);
+  if(!name){last='';continue;}if(name===last)continue;last=name;
+  if(roads.length<3)roads.push(name);else more=true;
+ }}
+ // Approximate bearing over first 60m of the returned geometry, not vehicle heading.
+ let heading=null;try{
+  const pts=decode(sections[0].polyline),a=pts[0];let walked=0;
+  for(let i=1;i<pts.length;i++){
+   const prev=pts[i-1],cur=pts[i],d=distance(prev,cur);if(!Number.isFinite(d)||d<=0)continue;
+   if(walked+d>=60){const k=(60-walked)/d,b={lat:prev.lat+(cur.lat-prev.lat)*k,lng:prev.lng+(cur.lng-prev.lng)*k};
+    if(distance(a,b)>=30){const rad=Math.PI/180,dl=(b.lng-a.lng)*rad,la=a.lat*rad,lb=b.lat*rad;
+     const deg=(Math.atan2(Math.sin(dl)*Math.cos(lb),Math.cos(la)*Math.sin(lb)-Math.sin(la)*Math.cos(lb)*Math.cos(dl))/rad+360)%360;
+     if(Number.isFinite(deg))heading=['北','北東','東','南東','南','南西','西','北西'][Math.round(deg/45)%8];}
+    break;}walked+=d;
+  }
+ }catch(_){}
+ return {roads,more,heading};
+}
+function parseSurface(raw,withHint=false){
  const out=[];for(const route of raw?.routes||[]){
   const bad=n=>n?.severity==='critical'||/^violated/i.test(n?.code||'');
   if((route.notices||[]).some(bad)||!Array.isArray(route.sections)||!route.sections.length)continue;
@@ -69,7 +95,7 @@ function parseSurface(raw){
    }
    if(!ok||Math.abs(sum-len)>Math.max(5,len*.005)){ok=false;break;}total+=len;seconds+=dur;
   }
-  if(ok)out.push({state:'ok',total,seconds});
+  if(ok)out.push({state:'ok',total,seconds,...(withHint?{hint:forecastRouteHint(route.sections)}:{})});
  }
  return out.sort((a,b)=>a.seconds-b.seconds)[0]||{state:'unverified',message:'一般道のみの経路を確認できません。回避違反・高速／有料区間・道路属性不足などの可能性。短縮時間は未算出。'};
 }
@@ -221,8 +247,8 @@ window.taxiForecastRoadV0525=async function(origin,items,signal){
    const c=new AbortController(),abort=()=>c.abort(),timer=setTimeout(abort,12000);signal?.addEventListener('abort',abort,{once:true});
    try{
     const u=new URL('https://router.hereapi.com/v8/routes');u.search=new URLSearchParams({departureTime,transportMode:'car',origin:origin.lat.toFixed(6)+','+origin.lon.toFixed(6),destination:dest.lat.toFixed(6)+','+dest.lon.toFixed(6),routingMode:'fast',return:'summary,polyline',spans:'streetAttributes,length,names',lang:'ja-JP','avoid[features]':'uTurns,controlledAccessHighway,tollRoad'}).toString();
-    const data=await fetchJson(u,c.signal,'営業候補経路',connection),r=parseSurface(data);
-    result.push(r.state==='ok'?{state:'ok',total:r.total,seconds:r.seconds}:{state:'error',message:'一般道経路未確認'});
+    const data=await fetchJson(u,c.signal,'営業候補経路',connection),r=parseSurface(data,true);
+    result.push(r.state==='ok'?{state:'ok',total:r.total,seconds:r.seconds,hint:r.hint}:{state:'error',message:'一般道経路未確認'});
    }catch(e){result.push({state:'error',message:c.signal.aborted?'中断・時間切れ':e.httpStatus?'HTTP '+e.httpStatus:'取得失敗'});if([401,403,429,503].includes(e.httpStatus))break;}
    finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
   }
