@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1524"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>東京タクシー・コックピット v0.5.28｜営業運用</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1524"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>東京タクシー・コックピット v0.5.29｜営業運用</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;color:#eaf2ff;background:#0b1524;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0}a{color:#91d4ff}header{padding:18px 22px 12px;background:#101e31;position:sticky;top:0;z-index:4;border-bottom:1px solid #34445a}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:clamp(19px,2.4vw,28px);font-weight:800}.muted{color:#b1c2d8;font-size:13px}.pill{padding:7px 11px;border-radius:100px;background:#26394e;font-size:12px;white-space:nowrap}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0 0}.tab{background:#213248;color:#d2e1f5;padding:10px 16px;border-radius:10px;white-space:nowrap}.tab.active{background:#9de9bd;color:#10241a;font-weight:800}main{max-width:1250px;margin:auto;padding:16px 20px 80px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:#19293d;border:1px solid #2d425b;border-radius:16px;padding:18px;min-width:0}.span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}.span12{grid-column:span 12}h2{margin:0 0 14px;font-size:18px}h3{margin:0 0 8px;font-size:16px}.big{font-size:clamp(23px,3.2vw,38px);font-weight:800;line-height:1.3;overflow-wrap:anywhere}.medium{font-size:22px;font-weight:750}.value{font-weight:750;color:#a9f2c8}.sub{color:#b8c9de;font-size:14px;line-height:1.7}.btn{padding:12px 15px;border-radius:11px;background:#344a65;color:white;font-weight:700}.btn.primary{background:#a3ebc1;color:#10271c}.btn.warn{background:#6d4141}.btn:disabled{opacity:.45}.controls{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.stat{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.linkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.link{display:block;text-decoration:none;background:#263b54;padding:13px;border-radius:11px;font-weight:700;color:#e6f3ff}.link small{display:block;color:#b2c8df;font-size:12px;font-weight:400;margin-top:5px}.notice{border-left:4px solid #e8c77d;background:#293044;padding:11px 14px;border-radius:7px;font-size:13px;line-height:1.7;margin:10px 0}.ok{color:#9cebc2}.error{color:#ffb4a9}.section{display:none}.section.active{display:block}select,input{background:#263b54;border:1px solid #516985;color:white;border-radius:9px;padding:10px;max-width:100%}label{display:block;font-size:13px;color:#c8d6e8;margin:8px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:10px;background:#22364d;border-radius:9px}.metric b{display:block;font-size:22px}.metric span{font-size:12px;color:#b5c9e1}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;border-bottom:1px solid #3a4a60;text-align:left}#map{width:100%;height:275px;border:0;border-radius:12px;background:#26394e}.footer{margin-top:20px;font-size:12px;color:#a9bad0;line-height:1.8}.clock{font-variant-numeric:tabular-nums}@media(max-width:720px){main{padding:12px 11px 60px}.card{padding:14px}.span6,.span4,.span8{grid-column:span 12}.linkgrid{grid-template-columns:1fr 1fr}header{padding:12px}.brand{font-size:19px}}
 
 /* 終電ダッシュボード */
@@ -486,12 +486,12 @@ window.taxiDataJson = function(name, cache = 'no-cache') {
     return response.json();
   }, 10000, '公開道路DB通信タイムアウト').finally(() => controller.abort());
 };
-</script></head><body><header><div id="v041-top-spacer" aria-hidden="true"></div><div class="head"><div class="brand-group"><div class="brand-title-line"><div class="brand">🚕 東京タクシー・コックピット v0.5.28 <small id="v0445BridgeBadge" style="font-size:10px;white-space:nowrap;font-weight:600;color:#b6e9ce" title="v0.4.45 GPS同期試験版">GPS連携 v0.4.46</small></div><div class="dash-gps-buttons"><button id="dash-gps-on" class="dash-blue" type="button">GPS ON</button><button id="dash-gps-off" type="button">GPS OFF</button><button id="dash-open-portrait-quick" type="button" aria-label="営業クイック画面へ移動">🚕 営業クイック</button></div></div><div class="v048-head-status" aria-label="交通と鉄道の取得状態">
+</script></head><body><header><div id="v041-top-spacer" aria-hidden="true"></div><div class="head"><div class="brand-group"><div class="brand-title-line"><div class="brand">🚕 東京タクシー・コックピット v0.5.29 <small id="v0445BridgeBadge" style="font-size:10px;white-space:nowrap;font-weight:600;color:#b6e9ce" title="v0.4.45 GPS同期試験版">GPS連携 v0.4.46</small></div><div class="dash-gps-buttons"><button id="dash-gps-on" class="dash-blue" type="button">GPS ON</button><button id="dash-gps-off" type="button">GPS OFF</button><button id="dash-open-portrait-quick" type="button" aria-label="営業クイック画面へ移動">🚕 営業クイック</button></div></div><div class="v048-head-status" aria-label="交通と鉄道の取得状態">
  <button type="button" class="v048-head-chip" data-v048-open="road" aria-label="道路交通情報へ"><span>🚦</span><span id="v048HeaderRoad">交通：未取得</span></button>
  <button type="button" class="v048-head-chip" data-v048-open="rail" aria-label="鉄道運行情報へ"><span>🚆</span><span id="v048HeaderRail">鉄道：未取得</span></button>
  <span class="v048-head-info">情報は取得時のみ表示・確認前は未取得</span>
 </div></div><div class="dash-header-controls"><div class="pill clock" id="clock">--:--</div></div></div><nav class="tabs" aria-label="機能"><button class="tab active" data-tab="home">🏠 総合</button><button class="tab" data-tab="portraitQuickV01">🚕 営業クイック</button><button class="tab" data-tab="portraitGoV01">📱 営業予測</button><button class="tab" data-tab="highwaySearchV054">🛣 高速検索</button><button class="tab" data-tab="shiftReconcileV0430">📊 乗務照合</button><button class="tab" data-tab="places">🔎 場所検索</button><button class="tab" data-tab="weather">🌦 天気</button><button class="tab" data-tab="intel">🚦 交通・鉄道</button><button class="tab" data-tab="events">🎪 イベント</button><button class="tab" data-tab="hereTraffic">🚦 HERE Traffic</button><button class="tab" data-tab="stationFinder">🚉 周辺駅</button><button class="tab" data-tab="expresswayFinder">🛣️ 高速出入口</button><button class="tab" data-tab="railDatabase">🚆 鉄道DB</button><button class="tab" data-tab="rests">🅿️ 休憩マップ</button><button class="tab" data-tab="go">🚕 営業戦略・GO分析</button><button class="tab" data-tab="flow">👥 人流分析</button><button class="tab" data-tab="monitor">📊 動作モニター</button><button class="tab" data-tab="settings">⚙️ 設定</button><button class="tab" data-tab="nextIntegration">🧪 総合NEXT統合テスト</button><button class="tab" data-tab="drivingDashboard">🚕 営業統合</button><button class="tab" data-tab="integratedSalesV01">🧪 統合営業判断 v0.1</button><button class="tab" data-tab="salesQuick">🚕 営業クイック(旧)</button></nav></header><main><div id="taxiOperatingNav" style="padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-<strong>営業運用 v0.5.28</strong>
+<strong>営業運用 v0.5.29</strong>
 <button class="btn" type="button" data-embedded-view="quick" aria-expanded="false" aria-controls="taxiQuickPanel">営業クイック小窓</button>
 <a class="btn" href="./quick.html?v=0500" target="taxiCockpit0451Quick">小窓を別画面</a>
 <button class="btn" type="button" data-embedded-view="closing" aria-expanded="false" aria-controls="taxiClosingPanel">締め作業</button>
@@ -640,11 +640,12 @@ window.taxiDataJson = function(name, cache = 'no-cache') {
  <div id="v0475NightMode" class="v0442-gps-summary" hidden>
  <strong>🌙 夜間営業モード（22時〜翌5時）</strong>
  <div id="v0475NightText"></div>
- <small>時間・観測距離を重視。走りやすさは登録済みの一般的な目安で、実際の経路・混雑・停車可否は未判定。営業候補はGO需要の予測ではありません。</small>
+ <div id="v0529NightAdvice" role="status" class="v0529-advice">GPS・候補を確認中</div>
+ <small>近距離を優先する試験係数。日報の次乗車までの間隔は休憩・迎車等を含み、GO待ち時間そのものではありません。走りやすさは登録済みの参考情報。営業候補はGO需要の予測ではありません。</small>
  </div>
  <div class="v0525-control"><button type="button" id="v0525GetRoad">道路距離・時間を取得（TOP3）</button><span id="v0525RoadStatus" role="status">停車中に取得。候補代表地点まで／高速・有料道路回避／Worker経由</span></div>
  <div class="v0527-note v0459-note">道路名は取得経路の抜粋。出発方角は検索時の経路形状からの概略で、車両進行方向や右左折指示ではありません。NAVITIME・標識を優先。</div>
- <div class="v0526-note"><strong id="v0526ScoreMode" role="status">評価保留</strong><small>100点尺度の参考評価・GO配車確率ではありません。取得候補内のみ比較。点数が同じ場合も丸め前の値で判定します。</small><details><summary>点数の計算方法</summary><small>評価負担＝移動＋時間帯補正＋道路習熟注意−既存の日報・GPS実績補正。道路取得時の移動＝道路km×0.5＋走行分÷5×0.5（暫定係数）。未取得時は直線km。点数＝100÷(1＋exp((負担−3)÷2))、整数丸め。実GO需要は未取得。交通規制・停車可否の保証なし。</small></details></div><div class="v0524-grid"><div class="v0524-left">
+ <div class="v0526-note"><strong id="v0526ScoreMode" role="status">評価保留</strong><small>100点尺度の参考評価・GO配車確率ではありません。取得候補内のみ比較。点数が同じ場合も丸め前の値で判定します。</small><details><summary>点数の計算方法</summary><small>評価負担＝移動＋近距離優先補正＋時間帯補正＋道路習熟注意−既存の日報・GPS実績補正。道路取得時の移動＝道路km×0.5＋走行分÷5×0.5（昼）、夜間は道路km×0.3＋走行分÷5×0.7。未取得時は直線km。夜間のみ2km超の距離に0.4×超過km（上限1.2）の負担を追加（暫定係数）。点数＝100÷(1＋exp((負担−3)÷2))、整数丸め。実GO需要は未取得。交通規制・停車可否の保証なし。</small></details></div><div class="v0524-grid"><div class="v0524-left">
  <div id="v0440List" class="v0440-list"><p class="v0440-empty">GPSが取得できると候補を表示します。</p></div>
  </div><aside class="v0524-right">
  <details id="v0476CandidateMap" class="v0442-gps-panel" open>
@@ -7200,7 +7201,21 @@ if(!training)evidenceCache.set(key,result);return result;
   return {lat,lon,at:0,accuracy:null,source:'既存GPS（更新時刻未確認）'};
  }
  function point(){if(!mainGpsActive())return null;if(lastFix&&Date.now()-lastFix.at<=180000)return lastFix;return pointFromDisplay();}
- function forecastRankScore(a,night){return a.distance+((2-a.fit)*.28)+(a.ease==='busy'?(night?.6:.25):0)-a.evidence.adjustment;}
+ // v0.5.29: common cost calculation for shortlist and road reranking. Night-only proximity preference.
+ function forecastTravelCost(a,r,night){
+   const distance=r?r.total/1000:a.distance;
+   const travel=r?(distance*(night?.3:.5)+r.seconds/300*(night?.7:.5)):distance;
+   const near=night?Math.min(1.2,Math.max(0,distance-2)*.4):0;
+   return {travel,near};
+ }
+ function forecastRankScore(a,night){const {travel,near}=forecastTravelCost(a,null,night);return travel+near+((2-a.fit)*.28)+(a.ease==='busy'?(night?.6:.25):0)-a.evidence.adjustment;}
+ function forecastNightAdvice(a,r,useRoad){
+   if(!a)return 'GPS・候補を確認中';
+   const distance=useRoad?r.total/1000:a.distance;
+   const evidence=a.evidence||{},hasTime=evidence.gn>=5&&evidence.gdays>=3,hasKm=evidence.kn>=5&&evidence.kdays>=3;
+   const msg=distance<=2?'近距離候補を優先。配車を待つ場合も停車可否・交通状況を確認。':'第1候補は2km超です。遠距離の空車移動を急がず、周辺状況を確認。';
+   return msg+'／第1候補 '+a.name+'・'+(useRoad?'道路 '+distance.toFixed(1)+'km／約'+Math.round(r.seconds/60)+'分':'直線 '+distance.toFixed(1)+'km（道路時間未取得）')+'／過去実績：'+(hasTime?'次乗車間隔 '+evidence.gn+'区間・'+evidence.gdays+'日':'次乗車間隔の標本不足')+'、'+(hasKm?'GPS距離 '+evidence.kn+'区間・'+evidence.kdays+'日':'GPS距離の標本不足')+(evidence.scope?'（'+evidence.scope+'）':'');
+ }
  function hourFit(area,h){
   // Light generic scheduling preferences. Not inferred bookings or measured taxi demand.
   if(area.type==='office')return (h>=7&&h<18)?2:(h>=18&&h<22)?1:0;
@@ -7311,12 +7326,12 @@ if(!training)evidenceCache.set(key,result);return result;
    const useRoad=items.length>0&&items.every(a=>usable(results?.[a.name]));
    const rows=items.map(a=>{
      const r=useRoad?results[a.name]:null;
-     const travel=r?(r.total/1000*.5+r.seconds/300*.5):a.distance;
+     const {travel,near}=forecastTravelCost(a,r,night);
      const timing=(2-a.fit)*.28, ease=a.ease==='busy'?(night?.6:.25):0, history=a.evidence.adjustment;
-     const cost=travel+timing+ease-history;
+     const cost=travel+near+timing+ease-history;
      // Bounded, monotone display index, not a calibrated probability.
      const score=Math.round(100/(1+Math.exp((cost-3)/2)));
-     return {a,score,cost,travel,timing,ease,history};
+     return {a,score,cost,travel,near,timing,ease,history};
    });
    // On missing data preserve the original shortlist order, including existing tie breaks.
    if(useRoad)rows.sort((x,y)=>x.cost-y.cost||x.a.distance-y.a.distance);
@@ -7337,12 +7352,12 @@ if(!training)evidenceCache.set(key,result);return result;
    if(!roadContext.items.every(a=>map.has(a.name)))return null;
    const {rows,useRoad}=forecastScoreRows(roadContext.items,shown&&roadCache?roadCache.results:null,roadContext.night);
    const note=by('v0526ScoreMode');
-   const status=useRoad?'道路時間反映／取得したTOP3内で再順位付け':'暫定評価／直線距離・過去実績（道路時間が全候補でそろうまで従来順位）';
+   const status=(roadContext.night?'夜間：近距離・移動時間重視／':'')+(useRoad?'道路時間反映／取得したTOP3内で再順位付け':'暫定評価／直線距離・過去実績（道路時間が全候補でそろうまで初期順位）');
    if(note.textContent!==status)note.textContent=status;
    rows.forEach((x,i)=>{
      const card=map.get(x.a.name),rank=card.querySelector('.v0524-rank'),score=card.querySelector('.v0526-score'),detail=card.querySelector('.v0526-breakdown');
      const label=x.score+'点'+(useRoad?'':'（暫定）');if(score.textContent!==label)score.textContent=label;
-     const explanation='評価負担（小さいほど優先）：移動 '+x.travel.toFixed(2)+'／時間帯 '+x.timing.toFixed(2)+'／道路習熟注意 '+x.ease.toFixed(2)+'／過去実績補正 '+(x.history>=0?'+':'')+x.history.toFixed(2)+'（補正は負担から引く）。'+(useRoad?'移動＝道路km×0.5＋走行分÷5×0.5。':'移動＝直線km。')+' 実績の不足時は既存の補正を縮小・中立化。';
+     const explanation='評価負担（小さいほど優先）：移動 '+x.travel.toFixed(2)+'／近距離優先補正 '+x.near.toFixed(2)+'／時間帯 '+x.timing.toFixed(2)+'／道路習熟注意 '+x.ease.toFixed(2)+'／過去実績補正 '+(x.history>=0?'+':'')+x.history.toFixed(2)+'（補正は負担から引く）。'+(useRoad?(roadContext.night?'移動＝道路km×0.3＋走行分÷5×0.7。':'移動＝道路km×0.5＋走行分÷5×0.5。'):'移動＝直線km。')+' 実績の不足時は既存の補正を縮小・中立化。';
      if(detail.textContent!==explanation)detail.textContent=explanation;
      if(rank.textContent!==String(i+1))rank.textContent=String(i+1);
    });
@@ -7351,6 +7366,8 @@ if(!training)evidenceCache.set(key,result);return result;
    const first=ordered[0];
    const decision=(first.distance<.7?'現在地付近を優先：':'第1候補：')+first.name;
    const r=shown&&roadCache?roadCache.results[first.name]:null;
+   const nightAdvice=roadContext.night?forecastNightAdvice(first,r,useRoad):'';
+   if(by('v0529NightAdvice').textContent!==nightAdvice)by('v0529NightAdvice').textContent=nightAdvice;
    const hint=(useRoad?'道路時間・距離と過去実績を反映。':'直線距離・過去実績による暫定判断。')+(r?.state==='ok'?forecastHintText(r,forecastHeadingFresh(p,roadCache)):'候補付近の幹線例：'+first.road+'（走行ルート未算出）');
    if(by('v0524DecisionText').textContent!==decision)by('v0524DecisionText').textContent=decision;
    if(by('v0524RoadHint').textContent!==hint)by('v0524RoadHint').textContent=hint;
@@ -7439,12 +7456,12 @@ if(!training)evidenceCache.set(key,result);return result;
  window.addEventListener('pagehide',roadCancel);
  new MutationObserver(()=>{if(!active())roadCancel();else roadRender();}).observe(root,{attributes:true,attributeFilter:['class']});
  setInterval(()=>{if(active())roadRender();},1000);
- function clear(reason){roadReset();by('v0524DecisionText').textContent='営業候補は保留';by('v0524RoadHint').textContent=reason;setCandidateMap(null,[],reason);by('v0459Area').textContent='未取得';by('v0459Heading').textContent='未確認';summary.textContent=reason;list.replaceChildren();const p=document.createElement('p');p.className='v0440-empty';p.textContent='GPS現在地が確定するまでは営業候補を表示しません。';list.appendChild(p);paintHealth();}
+ function clear(reason){by('v0529NightAdvice').textContent='GPS・候補未確認：'+reason;roadReset();by('v0524DecisionText').textContent='営業候補は保留';by('v0524RoadHint').textContent=reason;setCandidateMap(null,[],reason);by('v0459Area').textContent='未取得';by('v0459Heading').textContent='未確認';summary.textContent=reason;list.replaceChildren();const p=document.createElement('p');p.className='v0440-empty';p.textContent='GPS現在地が確定するまでは営業候補を表示しません。';list.appendChild(p);paintHealth();}
  function paint(){
   const h=jstHour();paintHourly(h);paintAreaEfficiency();
   const night=h>=22||h<5;
   by('v0475NightMode').hidden=!night;
-  if(night)by('v0475NightText').textContent=(h>=22?'22〜24時':h<2?'0〜2時':'2〜5時')+'｜同時台優先、標本不足時は近い時間帯→夜間全体。現在地の近さを基本に、時間・距離を優先して補正。';
+  if(night)by('v0475NightText').textContent=(h>=22?'22〜24時':h<2?'0〜2時':'2〜5時')+'｜近距離優先・道路取得時は移動時間を重視。同時台優先、標本不足時は近い時間帯→夜間全体。';else by('v0529NightAdvice').textContent='';
   paintHealth();paintTrain();
   if(!mainGpsActive()){clear('総合GPSがOFFです。GPSをONにしてから営業予測を確認してください。');return;}
   const p=point();
@@ -7466,7 +7483,7 @@ if(!training)evidenceCache.set(key,result);return result;
   setCandidateMap(p,matched);
   list.replaceChildren();roadSet(p,matched);
   summary.textContent=band(h)+'｜'+stamp()+'表示更新｜GPS '+(p.at?new Date(p.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'}):'更新時刻未確認')+'｜'+(p.accuracy===null?'精度未確認':'精度 約'+Math.round(p.accuracy)+'m')+'｜実GO需要は未取得';
-  if(!matched.length){by('v0524DecisionText').textContent='営業候補なし';by('v0524RoadHint').textContent='無理な遠距離移動は提案しません。';const em=document.createElement('p');em.className='v0440-empty';em.textContent='半径6km以内に登録済みの候補エリアがありません。無理な遠距離移動は提案しません。';list.appendChild(em);return;}
+  if(!matched.length){by('v0529NightAdvice').textContent=night?'近隣候補なし。遠距離移動を自動提案しません。':'';by('v0524DecisionText').textContent='営業候補なし';by('v0524RoadHint').textContent='無理な遠距離移動は提案しません。';const em=document.createElement('p');em.className='v0440-empty';em.textContent='半径6km以内に登録済みの候補エリアがありません。無理な遠距離移動は提案しません。';list.appendChild(em);return;}
   const first=matched[0];
   by('v0524DecisionText').textContent=first.distance<.7?'現在地付近を優先：'+first.name:'第1候補：'+first.name;
   by('v0524RoadHint').textContent='空車移動を抑える参考候補。候補付近の幹線例：'+first.road+'（走行ルート未算出）';
@@ -7523,7 +7540,7 @@ if(!training)evidenceCache.set(key,result);return result;
    try{
      const sid=localStorage.getItem('taxi_shift_gps_active_v0428');if(!sid)return;
      const now=Date.now(),rows=readChecks();if(rows.some(r=>r.sid===sid&&now-r.at>=0&&now-r.at<300000))return;
-     rows.push({sid,at:now,version:useRoad?'v0.5.28（道路）':'v0.5.28（暫定）',names:matched.map(a=>a.name)});
+     rows.push({sid,at:now,version:useRoad?'v0.5.29（道路）':'v0.5.29（暫定）',names:matched.map(a=>a.name)});
      localStorage.setItem(validationKey,JSON.stringify(rows.slice(-12000)));
    }catch(_){by('v0473LiveResult').textContent='候補履歴の保存に失敗しました。';}
  }
@@ -7548,6 +7565,8 @@ if(!training)evidenceCache.set(key,result);return result;
      const checks=readChecks().sort((a,b)=>a.at-b.at),out=evaluateChecks(checks,allRoutes(),fullDays());
      const n=out.length,top1=out.filter(r=>r.rank===1).length,top3=out.filter(r=>r.rank>0&&r.rank<=3).length;
      by('v0473LiveResult').textContent='候補記録 '+checks.length+'件（複数版を含む）／照合 '+n+'区間'+(n?'｜1位一致 '+top1+'/'+n+'（'+Math.round(100*top1/n)+'%）／TOP3一致 '+top3+'/'+n+'（'+Math.round(100*top3/n)+'%）'+(n<20?'・少数標本':''):'｜締め作業後に照合します');
+     const night=out.filter(r=>{const h=hourOf(new Date(r.at).toISOString());return h!==null&&(h>=22||h<5);});
+     by('v0473LiveResult').textContent+='｜夜間（候補表示時刻22〜翌5時） '+night.length+'区間'+(night.length?'／1位一致 '+night.filter(r=>r.rank===1).length+'／'+night.length+'・TOP3一致 '+night.filter(r=>r.rank>0&&r.rank<=3).length+'／'+night.length:'')+'（複数版・参考）';
      const table=document.createElement('table');table.className='v0460-compare-table';
      for(const [i,vals] of [['乗務日・時刻','表示候補','次乗車エリア','一致'],...out.slice(-20).reverse().map(r=>[r.d+' '+decisionClock(r.at)+' '+r.version,r.names.join('／'),r.actual,r.rank?r.rank+'位':'圏外'])].entries()){
        const tr=document.createElement('tr');for(const val of vals){const c=document.createElement(i?'td':'th');c.textContent=val;tr.append(c);}table.append(tr);
@@ -7804,6 +7823,9 @@ if(!training)evidenceCache.set(key,result);return result;
 #portraitGoV01 .v0524-history{border:1px solid #456b81;border-radius:8px;padding:8px;margin-top:8px}
 #portraitGoV01 .v0524-history>summary{cursor:pointer;font-weight:700;color:#cce3f3}
 @media(max-width:540px){#portraitGoV01 .v0524-grid{grid-template-columns:1fr}#portraitGoV01 #v0476MapSvg{max-height:190px!important}#portraitGoV01 .v048-twocol{grid-template-columns:1fr}#portraitGoV01 .v0459-location{grid-template-columns:1.4fr 1fr 1fr}}
+</style>
+<style id="v0529NightStyles">
+#portraitGoV01 .v0529-advice{margin:6px 0;padding:7px;border:1px solid #597b8d;border-radius:6px;color:#d6eaf6;line-height:1.5;font-size:12px;overflow-wrap:anywhere}
 </style>
 <style id="v0528TrafficStyles">
 #portraitGoV01 #v0471Decision{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
