@@ -11,7 +11,7 @@ function visibleRefresh(){if(root.classList.contains('active')&&!document.hidden
 document.addEventListener('taxi:highway-position-v054',visibleRefresh);window.addEventListener('focus',visibleRefresh);setInterval(visibleRefresh,3000);tab.addEventListener('click',refresh);refresh();
 $('loc').onclick=()=>{demoMode=false;test=null;invalidate();modeLabel();refresh();if(position()){status('メインGPS取得済み。行き先を選択してください。');return}const on=document.getElementById('dash-gps-on');if(on&&!on.disabled)on.click();status('メインGPSの測位待ちです。GPS OKになったら行き先を選択してください。')};
 function rows(id,items){const el=$(id);el.replaceChildren();for(let i=0;i<2;i++){const x=items[i],r=node('div','','result');r.append(node('small','第'+(i+1)));const n=node('div',x?.name||'候補なし','name');if(x)n.append(node('span',x.note||'','sub'));r.append(n,node('div',x&&Number.isFinite(x.m)?(x.m/1000).toFixed(1)+' km':'—','km'));el.append(r)}}
-const diagButton=node('button','仮位置の検索診断JSONを保存');diagButton.type='button';diagButton.disabled=true;diagButton.style.cssText='margin:8px 0;width:100%;padding:8px';$('routes').append(diagButton);diagButton.onclick=()=>{if(!diagnostic||!test)return;const blob=new Blob([JSON.stringify(diagnostic,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='highway_diagnostic_v0521_'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+const diagButton=node('button','仮位置の検索診断JSONを保存');diagButton.type='button';diagButton.disabled=true;diagButton.style.cssText='margin:8px 0;width:100%;padding:8px';$('routes').append(diagButton);diagButton.onclick=()=>{if(!diagnostic||!test)return;const blob=new Blob([JSON.stringify(diagnostic,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='highway_diagnostic_v0522_'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
 const bestRoute=document.getElementById('hw514-best-route'),bestMetrics=document.getElementById('hw514-best-metrics'),historyList=document.getElementById('hw514-history-list');
 const history=[];
 function drawHistory(){historyList.replaceChildren();if(!history.length){historyList.append(node('small','検索履歴なし'));return;}for(const q of history){const b=node('button',q);b.type='button';b.onclick=()=>dest(q,false);historyList.append(b);}}
@@ -41,7 +41,7 @@ function drawComparison(routes){
  }
  if(!choices.length)compareBody.append(node('small','比較可能な入口がありません。'));
 }
-// v0.5.21: compare a single explicit highway/toll-avoid route, using the same departure time.
+// v0.5.22: compare a single explicit highway/toll-avoid route, using the same departure time.
 const surfacePanel=document.getElementById('hw519-surface'),surfaceBody=document.getElementById('hw519-body');
 function drawSurface(result,best){
  surfacePanel.hidden=!result;surfaceBody.replaceChildren();if(!result)return;
@@ -80,7 +80,7 @@ async function getSurface(p,d,key,signal,connection,outcome){
  try{const u=new URL('https://router.hereapi.com/v8/routes');u.search=new URLSearchParams({departureTime:outcome.departureTime,transportMode:'car',origin:`${p.lat},${p.lng}`,destination:`${d.lat},${d.lng}`,apiKey:key,routingMode:'fast',return:'summary,polyline',spans:'streetAttributes,length,names',lang:'ja-JP','avoid[features]':outcome.mode==='簡易'?'controlledAccessHighway,tollRoad':'uTurns,controlledAccessHighway,tollRoad'});const raw=await fetchJson(u,c.signal,'一般道比較',connection);return parseSurface(raw);}catch(e){return {state:'error',message:'一般道比較：'+(e.name==='AbortError'?'取得時間切れ・中断':e.message||'取得失敗')+'。高速検索結果は保持します。'};}finally{clearTimeout(timer);signal.removeEventListener('abort',abort);}
 }
 function clear(){drawBest(null);drawComparison([]);drawSurface(null);diagnostic=null;diagButton.disabled=true;rows('entries',[]);rows('exits',[]);$('routeList').replaceChildren();$('routes').open=false;$('trafficSummary').textContent='経路検索後に取得します。';$('trafficList').replaceChildren();}clear();
-function invalidate(){seq++;controller?.abort();active=null;$('search').disabled=false;clear()}
+function invalidate(){seq++;controller?.abort();active=null;$('search').disabled=false;clear();const t=document.getElementById('hw522-trace-body');if(t)t.textContent='未検索';for(const id of ['hw522-top-connection','hw515-connection']){const e=document.getElementById(id);if(e)e.textContent='HERE：検索時に接続方式を確認';}}
 function selected(){const q=$('q').value.trim();for(const b of root.querySelectorAll('[data-dest]'))b.classList.toggle('sel',b.dataset.dest===q);$('dom').classList.toggle('sel',/^羽田空港 第[12]ターミナル$/.test(q));$('selectedDest').textContent=q||'未選択';}
 function dest(q,isFixed=false){$('q').value=q;selected();run(isFixed)}
 for(const [label,q] of fixed){const b=node('button',label);b.dataset.dest=q;$('fixed').append(b)}
@@ -120,47 +120,66 @@ window.addEventListener('pageshow',e=>{if(e.persisted)restoreTask=restore()});
 if(location.hash==='#highway')tab.click();
 function apiKey(){return sharedKey}
 const connectionLabel=document.getElementById('hw515-connection');
-function showConnection(t){connectionLabel.textContent=t;}
+const topConnection=document.getElementById('hw522-top-connection'),traceBody=document.getElementById('hw522-trace-body');
+function showConnection(t){connectionLabel.textContent=t;topConnection.textContent=t;}
+function newTrace(id){const trace={id,rows:[]};traceBody.textContent='確認中…';return trace;}
+function traceAdd(trace,mode,stage,result){if(!trace)return;trace.rows.push({mode,stage,result});if(trace.id!==seq)return;traceBody.replaceChildren(...trace.rows.map(r=>node('div',r.mode+'｜'+r.stage+'｜'+r.result)));}
+
 function proxyOrigin(){try{const raw=window.taxiV046HereProxy?.getUrl?.();if(!raw)return '';const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&u.pathname==='/'&&!u.search&&!u.hash?u.origin:'';}catch(_){return '';}}
-// The token is deliberately memory-only and sent only to the exact configured private Worker.
+// Optional tab-session storage, never persisted to localStorage or sent to another origin.
 const trustedWorker='https://tokyo-taxi-here.h-zono-jy0.workers.dev';
 const tokenField=document.getElementById('hw516-token'),authStatus=document.getElementById('hw516-auth-status');
-let highwayToken='';
-function clearAuth(){highwayToken='';tokenField.value='';authStatus.textContent='専用認証未確認';}
-tokenField.addEventListener('input',()=>{highwayToken=tokenField.value.trim();invalidate();authStatus.textContent='専用認証未確認';});
-document.getElementById('hw516-auth-clear').onclick=()=>{clearAuth();invalidate()};
-window.addEventListener('pagehide',clearAuth);
-async function checkWorker(signal){
+let highwayToken='',tokenRevision=0,sessionExpiry=0;
+const sessionKey='taxi_highway_auth_tab_v1',sessionLifetime=24*60*60*1000,sessionState=document.getElementById('hw522-session-state'),sessionSave=document.getElementById('hw522-session-save');
+function validToken(t){return typeof t==='string'&&/^[A-Za-z0-9]{32,128}$/.test(t);}
+function sessionLabel(t){sessionState.textContent=t;}
+function forgetSession(){sessionExpiry=0;try{sessionStorage.removeItem(sessionKey);return true;}catch(_){return false;}}
+function clearAuth(){tokenRevision++;highwayToken='';tokenField.value='';authStatus.textContent='専用認証未確認';}
+function restoreSession(){try{const raw=sessionStorage.getItem(sessionKey);if(!raw){sessionLabel('専用キー未保存');return;}const data=JSON.parse(raw);if(!validToken(data?.token)||!Number.isFinite(data.expires)||data.expires<=Date.now()||data.expires>Date.now()+sessionLifetime){forgetSession();sessionLabel('保存期限切れ・無効。再入力してください。');return;}highwayToken=data.token;sessionExpiry=data.expires;tokenField.value=highwayToken;sessionLabel('このタブに保持済み／期限 '+new Date(sessionExpiry).toLocaleString('ja-JP'));authStatus.textContent='保存キー復元／認証未確認';}catch(_){forgetSession();sessionLabel('タブ保存を利用できません。一時入力は可能です。');}}
+function expireSession(){if(sessionExpiry&&Date.now()>=sessionExpiry){forgetSession();clearAuth();sessionLabel('保持期限切れ。専用キーを再入力してください。');return true;}return false;}
+tokenField.addEventListener('input',()=>{tokenRevision++;const ok=forgetSession();highwayToken=tokenField.value.trim();invalidate();authStatus.textContent='専用認証未確認';sessionLabel(ok?'一時入力／未保存':'以前の保存を削除できません。サイトデータを確認してください。');});
+document.getElementById('hw516-auth-clear').onclick=()=>{const ok=forgetSession();clearAuth();invalidate();sessionLabel(ok?'専用キー・タブ保存を消去しました':'タブ保存の消去失敗。サイトデータを確認してください。');};
+window.addEventListener('pagehide',()=>{clearAuth();sessionExpiry=0;});
+window.addEventListener('pageshow',e=>{if(e.persisted)restoreSession();});
+restoreSession();
+document.getElementById('hw515-direct').addEventListener('change',()=>invalidate());
+sessionSave.onclick=async()=>{const token=highwayToken,revision=tokenRevision;sessionSave.disabled=true;try{if(!validToken(token))throw Error('専用認証キーを入力してください。');await checkWorker();if(tokenRevision!==revision||token!==highwayToken)throw Error('キーが変更されました。');const expires=Date.now()+sessionLifetime;sessionStorage.setItem(sessionKey,JSON.stringify({token,expires}));sessionExpiry=expires;sessionLabel('このタブに保持済み／期限 '+new Date(expires).toLocaleString('ja-JP'));}catch(e){sessionLabel('保存未完了：'+(e.message||'保存失敗'));}finally{sessionSave.disabled=false;}};
+async function checkWorker(signal,trace){
+ if(expireSession())throw Error('専用キーの保持期限切れ。再入力してください。');
  const proxy=proxyOrigin(),token=highwayToken;
  if(proxy!==trustedWorker)throw Error('登録中継URLが専用Workerと一致しません。専用キーは送信しません。');
  if(!/^[A-Za-z0-9]{32,128}$/.test(token))throw Error('専用認証キー（英数字32〜128文字）を入力してください。');
  const c=new AbortController(),abort=()=>c.abort(),timer=setTimeout(abort,8000);signal?.addEventListener('abort',abort,{once:true});
  try{if(signal?.aborted)throw new DOMException('中断','AbortError');const res=await fetch(proxy+'/highway/v1/status',{signal:c.signal,headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
- if(!res.ok)throw Error('専用Worker認証・状態確認 HTTP '+res.status);
+ if(!res.ok){traceAdd(trace,'Worker','認証・状態','HTTP '+res.status);throw Error('専用Worker認証・状態確認 HTTP '+res.status);}
  const j=await res.json();if(j.service!=='taxi-highway-v1'||j.authenticated!==true)throw Error('認証対応Workerを確認できません。');
  if(token!==highwayToken)throw Error('専用キーが変更されました。再確認してください。');
- if(j.enabled===false){authStatus.textContent='認証成功／高速検索中継は無効';return {proxy,token,enabled:false};}
+ if(j.enabled===false){traceAdd(trace,'Worker','認証・状態','認証成功／無効');authStatus.textContent='認証成功／高速検索中継は無効';return {proxy,token,enabled:false};}
  if(j.enabled!==true||!['discover','routes','incidents'].every(x=>j.endpoints?.includes(x)))throw Error('Workerの対応機能を確認できません。');
- authStatus.textContent='認証成功／高速検索中継は有効';return {proxy,token,enabled:true,spanDuration:j.spanDuration===true,surfaceAvoid:j.surfaceAvoid===true};
- }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+ traceAdd(trace,'Worker','認証・状態','認証成功／有効');authStatus.textContent='認証成功／高速検索中継は有効';return {proxy,token,enabled:true,spanDuration:j.spanDuration===true,surfaceAvoid:j.surfaceAvoid===true};
+ }catch(e){if(!trace?.rows.some(r=>r.stage==='認証・状態'))traceAdd(trace,'Worker','認証・状態',c.signal.aborted?'時間切れ・中断':'確認失敗');throw e;}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
 }
 document.getElementById('hw516-auth-check').onclick=async()=>{authStatus.textContent='専用認証確認中…';try{await checkWorker()}catch(e){authStatus.textContent=e.message||'認証確認失敗';}};
-async function chooseConnection(key,signal){
- if(document.getElementById('hw515-direct').checked)return {proxy:'',mode:key?'direct':'none',reason:'直接接続を指定'};
- if(highwayToken){const conn=await checkWorker(signal);if(!conn.enabled)throw Error('認証成功：高速検索中継は無効です。直接接続する場合は設定で選択してください。');return {...conn,mode:'worker'};}
- return {proxy:'',mode:key?'direct':'none',reason:'専用認証キー未入力'};
+async function chooseConnection(key,signal,trace){
+ if(expireSession())throw Error('専用キーの保持期限切れ。再入力または直接接続を選択してください。');
+ if(document.getElementById('hw515-direct').checked)return {trace,proxy:'',mode:key?'direct':'none',reason:'直接接続を指定'};
+ if(highwayToken){const conn=await checkWorker(signal,trace);if(!conn.enabled)throw Error('認証成功：高速検索中継は無効です。直接接続する場合は設定で選択してください。');return {...conn,trace,mode:'worker'};}
+ return {trace,proxy:'',mode:key?'direct':'none',reason:'専用認証キー未入力'};
 }
 function requestTarget(url,connection){if(connection?.mode!=='worker')return url;
  const paths={'https://router.hereapi.com/v8/routes':'routes','https://discover.search.hereapi.com/v1/discover':'discover','https://data.traffic.hereapi.com/v7/incidents':'incidents'};
  const endpoint=paths[url.origin+url.pathname];if(!endpoint)throw Error('未対応の中継先');const target=new URL(connection.proxy+'/highway/v1/'+endpoint);target.search=url.searchParams.toString();target.searchParams.delete('apiKey');return target;
 }
 async function fetchJson(url,signal,stage,connection){
- const target=requestTarget(url,connection);const isWorker=connection?.mode==='worker';if(isWorker&&(target.origin!==trustedWorker||connection.token!==highwayToken))throw Error('中継先または認証キーが変更されました。');const r=await fetch(target,{signal,headers:isWorker?{Authorization:'Bearer '+connection.token}:{},credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:connection?.mode==='worker'?'no-referrer':'origin'});
+ const target=requestTarget(url,connection);const isWorker=connection?.mode==='worker';if(isWorker&&(expireSession()||target.origin!==trustedWorker||connection.token!==highwayToken))throw Error('中継先または認証キーが変更されました。');const mode=isWorker?'Worker':'直接',trace=connection?.trace;let r;
+ try{r=await fetch(target,{signal,headers:isWorker?{Authorization:'Bearer '+connection.token}:{},credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:isWorker?'no-referrer':'origin'});}catch(e){traceAdd(trace,mode,stage,signal?.aborted?'中断・時間切れ':'通信失敗');throw e;}
+
  if(!r.ok){
+  traceAdd(trace,mode,stage,'HTTP '+r.status);
   const hint=r.status===401?'APIキー・許可ドメインを確認':r.status===403?'日本の経路検索権限を確認':r.status===429?'利用上限を確認':'リクエスト条件を確認';
   let detail='';try{const j=await r.json();const values=[j.title,j.cause,j.code,j.error_description,j.message,j.error,...(Array.isArray(j.details)?j.details.flatMap(x=>[x?.message,x?.cause,x?.code]):[])];detail=values.filter(x=>typeof x==='string'||typeof x==='number').map(String).join(' / ');const key=url.searchParams.get('apiKey');for(const secret of [key,connection?.token])if(secret){detail=detail.split(secret).join('[非表示]').split(encodeURIComponent(secret)).join('[非表示]')}detail=detail.replace(/(?:apiKey|apikey|token|authorization)\s*[:=]\s*[^\s&,;]+/gi,'[認証情報非表示]').slice(0,360)}catch(_){}
   const e=Error('HERE '+stage+' HTTP '+r.status+'（'+hint+'）'+(detail?'：'+detail:'：詳細応答なし'));e.httpStatus=r.status;throw e;
- }return r.json();
+ }let data;try{data=await r.json();const field=stage==='行き先検索'?'items':stage==='事故・規制'?'results':'routes';if(!Array.isArray(data?.[field]))throw Error('応答形式不明');}catch(e){traceAdd(trace,mode,stage,'HTTP '+r.status+'／応答形式不明');throw Error('HERE '+stage+'：応答形式を確認できません');}traceAdd(trace,mode,stage,'HTTP '+r.status+'／応答取得');return data;
 }
 async function getRoutes(p,d,key,signal,connection){
  const base={departureTime:new Date().toISOString(),transportMode:'car',origin:`${p.lat},${p.lng}`,destination:`${d.lat},${d.lng}`,apiKey:key};
@@ -177,7 +196,7 @@ function distance(a,b){const rad=Math.PI/180,dlat=(b.lat-a.lat)*rad,dlon=(b.lng-
 function norm(s){return String(s||'').normalize('NFKC').replace(/出入口|入口|出口|IC|インターチェンジ/gi,'').replace(/ケ/g,'ヶ').trim()}
 const master=window.TAXI_HIGHWAY_MASTER_V0520||window.TAXI_HIGHWAY_MASTER_V0510||[], observed=window.TAXI_HIGHWAY_OBSERVED_V0510||[], officialMap=new Map(master.map(x=>[x.name,x]));
 function allowed(name,kind){const m=officialMap.get(name);return !m||m[kind==='in'?'entry':'exit'].length>0;}
-// v0.5.21: direction is evidence-based, never inferred from the list of two allowed directions.
+// v0.5.22: direction is evidence-based, never inferred from the list of two allowed directions.
 const directionAnchors=window.TAXI_HIGHWAY_DIRECTION_ANCHORS_V0520||[];
 function matchDirectedAnchor(pts,splitPoint,mainOffset,kind){
  if(!pts[mainOffset])return null;
@@ -234,7 +253,7 @@ function candidate(section,spans,pts,index,kind,boundary=index,mainOffset=null){
  const hit=close[0];if(!hit||close.some(x=>norm(x.name)!==norm(hit.name)&&x.d-hit.d<80))return {name:'名称未確認',note:'高速区間境界・標識確認'};
  return annotate(norm(hit.name),kind,'旧DB位置推定・ランプ位置未検証');
 }
-const dbInfo=node('div',`DB v0.5.20：公式方向 ${master.length}名称（廃止・閉鎖含む）／公式番号 ${master.filter(x=>x.numbers).length}名称／旧位置 ${db.length}地点／経路方向照合 ${directionAnchors.length}ランプ（既往・試験）。単一方向は公式名称照合。未判定は明示。未検証座標・候補は実車利用不可。`,'status');$('settings').append(dbInfo,node('div','v0.5.21：JCTはHERE案内の路線切替と高速属性を照合した参考候補。すべてのJCT・方向・車線・現在の通行可否は未確認。標識・NAVITIME・首都高公式を優先。','status'));
+const dbInfo=node('div',`DB v0.5.20：公式方向 ${master.length}名称（廃止・閉鎖含む）／公式番号 ${master.filter(x=>x.numbers).length}名称／旧位置 ${db.length}地点／経路方向照合 ${directionAnchors.length}ランプ（既往・試験）。単一方向は公式名称照合。未判定は明示。未検証座標・候補は実車利用不可。`,'status');$('settings').append(dbInfo,node('div','v0.5.22：JCTはHERE案内の路線切替と高速属性を照合した参考候補。すべてのJCT・方向・車線・現在の通行可否は未確認。標識・NAVITIME・首都高公式を優先。','status'));
 // Junction review: names are reference hints, not a turn-permission graph.
 const junctionPairs=new Map([
  ['C1|1羽田',['浜崎橋JCT']],['C1|3',['谷町JCT']],['C1|4',['三宅坂JCT']],['C1|5',['竹橋JCT']],
@@ -286,7 +305,7 @@ function splitTimes(parts,entry,exit,totalSeconds){
  const delta=known?totalSeconds-sum:null;
  return {segments,complete:known,delta,mixed:groups[1].some(x=>!x.high),consistent:known&&Math.abs(delta)<=Math.max(3,parts.length)};
 }
-// v0.5.21: use the actual HERE ramp shape, not unverified old DB coordinates.
+// v0.5.22: use the actual HERE ramp shape, not unverified old DB coordinates.
 function rampPoint(pts,start,end){
  if(!Number.isInteger(start)||!Number.isInteger(end)||end<=start||!pts[start]||!pts[end])return null;
  let len=0;const lengths=[];for(let j=start;j<end;j++){const d=distance(pts[j],pts[j+1]);lengths.push(d);len+=d;}
@@ -340,7 +359,7 @@ function rank(routes,field){
  const out=[];for(const {r,i} of indexed){const x=r[field];if(!x||x.name==='名称未確認')continue;if(!out.some(o=>sameCandidate(o,x)))out.push({...x,routeIndex:i,note:x.note+' / 経路'+(i+1)+(r.extra?'・'+r.extra:'')});if(out.length===2)break}return out;
 }
 
-// Traffic v0.5.21: advisory geometric proximity only; no assertion of matching carriageway.
+// Traffic v0.5.22: advisory geometric proximity only; no assertion of matching carriageway.
 function delayText(r){if(!Number.isFinite(r.trafficDelta))return '基準時間なし';const d=r.trafficDelta;return '基準差 '+(d>0?'+':d<0?'−':'')+(Math.abs(d)/60).toFixed(1)+'分';}
 function trafficBounds(routes){let south=90,north=-90,west=180,east=-180,count=0;for(const r of routes)for(const shape of geometry.get(r)||[])for(const p of shape){if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))continue;south=Math.min(south,p.lat);north=Math.max(north,p.lat);west=Math.min(west,p.lng);east=Math.max(east,p.lng);count++;}if(!count||north-south>.45||east-west>.55)return null;return 'bbox:'+ [west-.003,south-.003,east+.003,north+.003].map(x=>x.toFixed(6)).join(',');}
 function pointSegment(p,a,b){const k=111320*Math.cos(p.lat*Math.PI/180),ax=(a.lng-p.lng)*k,ay=(a.lat-p.lat)*111320,bx=(b.lng-p.lng)*k,by=(b.lat-p.lat)*111320,dx=bx-ax,dy=by-ay,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/den)):0;return Math.hypot(ax+t*dx,ay+t*dy);}
@@ -383,8 +402,8 @@ function exactFixed(q,item,items){
  const p=item.access?.[0]||item.position;
  return !(items||[]).some(x=>x!==item&&variants.has(norm(x.title))&&validPoint(x.access?.[0]||x.position)&&distance(p,x.access?.[0]||x.position)>250);
 }
-async function run(isFixed=false){invalidate();selected();const id=seq,q=$('q').value.trim();if(!q){status('行き先を入力してください。',true);return}if(demoMode){demoResult(q);return}await restoreTask;if(id!==seq)return;const p=position(),key=apiKey();if(!p){status('現在地がありません。GPS取得、または試験用仮現在地を設定してください。',true);return}controller=new AbortController();const currentController=controller,signal=currentController.signal,timer=setTimeout(()=>currentController.abort(),60000);$('search').disabled=true;status('HERE接続方式を確認中…');try{const connection=await chooseConnection(key,signal);if(id!==seq)return;if(signal.aborted)throw new DOMException('中断','AbortError');showConnection(connection.mode==='worker'?'HERE：共通Worker経由（対応確認済み）':connection.mode==='direct'?'HERE：直接接続（'+connection.reason+'）':'HERE：接続未設定');if(connection.mode==='none'){$('settings').open=true;status('対応WorkerまたはHERE APIキーが必要です。',true);return;}status('行き先を検索中…');const geo=new URL('https://discover.search.hereapi.com/v1/discover');geo.search=new URLSearchParams({q,lang:'ja-JP',at:`${p.lat},${p.lng}`,in:'countryCode:JPN',limit:'5',apiKey:key});const g=await fetchJson(geo,signal,'行き先検索',connection);if(id!==seq)return;const item=g.items?.[0],d=item?.access?.[0]||item?.position;if(!d)throw Error('目的地が見つかりません');if(!(isFixed&&exactFixed(q,item,g.items))&&!confirm('検索する目的地：\n'+(item.title||q)+'\n'+(item.address?.label||'')+'\nこの地点で検索しますか？')){status('検索を中止しました。');return}$('selectedDest').textContent=item.title||q;status('高速経路を取得中…');const outcome=await getRoutes(p,d,key,signal,connection);if(id!==seq)return;const data=outcome.data;if(connection.mode==='direct'){verified=true;keyMessage='';keyUI();}showConnection(connection.mode==='worker'?'HERE：共通Worker・経路通信成功':'HERE：直接接続・経路通信成功');if(test){diagnostic={version:'0.5.21',origin:'仮現在地（六本木）',destination:item.title||q,mode:outcome.mode,timeSpans:outcome.timeSpans,connection:connection.mode,routes:(data.routes||[]).map(r=>({sections:(r.sections||[]).map(sec=>({summary:sec.summary,polyline:sec.polyline,spans:sec.spans,actions:sec.actions,turnByTurnActions:sec.turnByTurnActions,notices:sec.notices}))}))};diagButton.disabled=false;}if(outcome.mode==='基本診断'){status('基本経路通信は成功しましたが、高速判定用データを取得できません。候補は表示しません。｜'+outcome.errors.join(' ｜ '),true);return}if(outcome.mode==='簡易')status('簡易条件で取得。Uターン回避・案内詳細の指定なし。標識確認。',true);const routes=(data.routes||[]).map(parseRoute).filter(Boolean).sort((a,b)=>a.seconds-b.seconds);drawSurface({state:'pending',message:'一般道経路を比較中…'});const surfaceTask=getSurface(p,d,key,signal,connection,outcome);if(!routes.length){status('経路通信は成功しましたが、高速区間を判定できませんでした。一般道経路のみ、または経路情報不足の可能性があります。'+(outcome.errors.length?'｜'+outcome.errors.join(' ｜ '):''),true);const surface=await surfaceTask;if(id===seq){drawSurface(surface,null);if(test&&diagnostic)diagnostic.surface=surface;}return}// Show base results first; optional queries never erase them.
+async function run(isFixed=false){invalidate();selected();const id=seq,q=$('q').value.trim();const trace=newTrace(id);showConnection('HERE：検索時に接続方式を確認');if(!q){status('行き先を入力してください。',true);return}if(demoMode){demoResult(q);return}await restoreTask;if(id!==seq)return;const p=position(),key=apiKey();if(!p){status('現在地がありません。GPS取得、または試験用仮現在地を設定してください。',true);return}controller=new AbortController();const currentController=controller,signal=currentController.signal,timer=setTimeout(()=>currentController.abort(),60000);$('search').disabled=true;status('HERE接続方式を確認中…');try{const connection=await chooseConnection(key,signal,trace);if(id!==seq)return;if(signal.aborted)throw new DOMException('中断','AbortError');showConnection(connection.mode==='worker'?'HERE：共通Worker経由（対応確認済み）':connection.mode==='direct'?'HERE：直接接続（'+connection.reason+'）':'HERE：接続未設定');if(connection.mode==='none'){$('settings').open=true;status('対応WorkerまたはHERE APIキーが必要です。',true);return;}status('行き先を検索中…');const geo=new URL('https://discover.search.hereapi.com/v1/discover');geo.search=new URLSearchParams({q,lang:'ja-JP',at:`${p.lat},${p.lng}`,in:'countryCode:JPN',limit:'5',apiKey:key});const g=await fetchJson(geo,signal,'行き先検索',connection);if(id!==seq)return;const item=g.items?.[0],d=item?.access?.[0]||item?.position;if(!d)throw Error('目的地が見つかりません');if(!(isFixed&&exactFixed(q,item,g.items))&&!confirm('検索する目的地：\n'+(item.title||q)+'\n'+(item.address?.label||'')+'\nこの地点で検索しますか？')){status('検索を中止しました。');return}$('selectedDest').textContent=item.title||q;status('高速経路を取得中…');const outcome=await getRoutes(p,d,key,signal,connection);if(id!==seq)return;const data=outcome.data;if(connection.mode==='direct'){verified=true;keyMessage='';keyUI();}showConnection(connection.mode==='worker'?'HERE：共通Worker経由・経路通信成功':'HERE：直接接続・経路通信成功');if(test){diagnostic={version:'0.5.22',origin:'仮現在地（六本木）',destination:item.title||q,mode:outcome.mode,timeSpans:outcome.timeSpans,connection:connection.mode,routes:(data.routes||[]).map(r=>({sections:(r.sections||[]).map(sec=>({summary:sec.summary,polyline:sec.polyline,spans:sec.spans,actions:sec.actions,turnByTurnActions:sec.turnByTurnActions,notices:sec.notices}))}))};diagButton.disabled=false;}if(outcome.mode==='基本診断'){status('基本経路通信は成功しましたが、高速判定用データを取得できません。候補は表示しません。｜'+outcome.errors.join(' ｜ '),true);return}if(outcome.mode==='簡易')status('簡易条件で取得。Uターン回避・案内詳細の指定なし。標識確認。',true);const routes=(data.routes||[]).map(parseRoute).filter(Boolean).sort((a,b)=>a.seconds-b.seconds);drawSurface({state:'pending',message:'一般道経路を比較中…'});const surfaceTask=getSurface(p,d,key,signal,connection,outcome);if(!routes.length){status('経路通信は成功しましたが、高速区間を判定できませんでした。一般道経路のみ、または経路情報不足の可能性があります。'+(outcome.errors.length?'｜'+outcome.errors.join(' ｜ '):''),true);const surface=await surfaceTask;if(id===seq){drawSurface(surface,null);if(test&&diagnostic){diagnostic.surface=surface;diagnostic.apiTrace=trace.rows.slice();}}return}// Show base results first; optional queries never erase them.
 rows('entries',rank(routes,'entry'));rows('exits',rank(routes,'exit'));drawBest(routes[0]);drawComparison(routes);remember(q);
 const extra=await supplement(routes,p,d,key,signal,outcome.mode,t=>{if(id===seq)status(t)},connection,outcome.timeSpans,outcome.departureTime);if(id!==seq)return;
-rows('entries',rank(routes,'entry'));rows('exits',rank(routes,'exit'));for(const [i,r] of routes.entries()){$('routeList').append(node('div',`経路${i+1}：${r.entry.name}${r.entry.direction?'（'+r.entry.direction+'）':''} → ${r.exit.name}${r.exit.direction?'（'+r.exit.direction+'）':''}｜全${(r.total/1000).toFixed(1)}km・約${Math.round(r.seconds/60)}分・${delayText(r)}${r.extra?'（'+r.extra+'）':''}`,'route'));$('routeList').append(node('div',connectionText(r.connections)+'｜'+junctionText(r.connections)+'｜接続方向・通行可否は未確定','status'));}if(test&&diagnostic){diagnostic.parsed=routes;diagnostic.supplement={calls:extra.calls,log:extra.log};}const best=routes[0];drawBest(best);drawComparison(routes);$('trafficSummary').textContent='最短所要時間 約'+Math.round(best.seconds/60)+'分（'+delayText(best)+'）｜事故・規制確認中…';const trafficTask=getIncidentTraffic(routes,key,signal,connection);const surface=await surfaceTask;if(id!==seq)return;drawSurface(surface,best);if(test&&diagnostic)diagnostic.surface=surface;const result=await trafficTask;if(id!==seq)return;drawTraffic(result);$('trafficSummary').textContent='最短所要時間 約'+Math.round(best.seconds/60)+'分（'+delayText(best)+'）｜'+$('trafficSummary').textContent;if(test&&diagnostic)diagnostic.traffic=result;status((test?'【仮現在地】':'')+(item.title||q)+'｜高速経路 '+routes.length+'件。追加検索 '+extra.calls+'回。'+(extra.log.length?extra.log.map(x=>(x.field==='entry'?'入口':'出口')+'：'+x.result).join('／')+'。':'')+'候補不足・名称不明は空欄。名称・方向は試験判定。'+(outcome.mode==='簡易'?' 簡易条件（Uターン回避指定なし・方向未確認）。通常条件エラー：'+outcome.errors.join(' ｜ '):'')+(test?' 実車利用不可。':''),!!test||outcome.mode==='簡易')}catch(e){if(id===seq){if(e.httpStatus===401||e.httpStatus===403){keyMessage='認証・権限を確認（接続先）';keyUI()}status(e.name==='AbortError'?'検索タイムアウト／中断。再検索してください。':e.message||'検索に失敗しました。',true)}}finally{clearTimeout(timer);if(id===seq)$('search').disabled=false}}
+rows('entries',rank(routes,'entry'));rows('exits',rank(routes,'exit'));for(const [i,r] of routes.entries()){$('routeList').append(node('div',`経路${i+1}：${r.entry.name}${r.entry.direction?'（'+r.entry.direction+'）':''} → ${r.exit.name}${r.exit.direction?'（'+r.exit.direction+'）':''}｜全${(r.total/1000).toFixed(1)}km・約${Math.round(r.seconds/60)}分・${delayText(r)}${r.extra?'（'+r.extra+'）':''}`,'route'));$('routeList').append(node('div',connectionText(r.connections)+'｜'+junctionText(r.connections)+'｜接続方向・通行可否は未確定','status'));}if(test&&diagnostic){diagnostic.parsed=routes;diagnostic.supplement={calls:extra.calls,log:extra.log};}const best=routes[0];drawBest(best);drawComparison(routes);$('trafficSummary').textContent='最短所要時間 約'+Math.round(best.seconds/60)+'分（'+delayText(best)+'）｜事故・規制確認中…';const trafficTask=getIncidentTraffic(routes,key,signal,connection);const surface=await surfaceTask;if(id!==seq)return;drawSurface(surface,best);if(test&&diagnostic)diagnostic.surface=surface;const result=await trafficTask;if(id!==seq)return;drawTraffic(result);$('trafficSummary').textContent='最短所要時間 約'+Math.round(best.seconds/60)+'分（'+delayText(best)+'）｜'+$('trafficSummary').textContent;if(test&&diagnostic){diagnostic.traffic=result;diagnostic.apiTrace=trace.rows.slice();}const failed=trace.rows.some(r=>!r.result.includes('応答取得')&&!r.result.startsWith('認証成功'));showConnection((connection.mode==='worker'?'HERE：共通Worker経由':'HERE：直接接続')+'・経路通信成功'+(failed?'／一部通信に失敗・詳細参照':''));status((test?'【仮現在地】':'')+(item.title||q)+'｜高速経路 '+routes.length+'件。追加検索 '+extra.calls+'回。'+(extra.log.length?extra.log.map(x=>(x.field==='entry'?'入口':'出口')+'：'+x.result).join('／')+'。':'')+'候補不足・名称不明は空欄。名称・方向は試験判定。'+(outcome.mode==='簡易'?' 簡易条件（Uターン回避指定なし・方向未確認）。通常条件エラー：'+outcome.errors.join(' ｜ '):'')+(test?' 実車利用不可。':''),!!test||outcome.mode==='簡易')}catch(e){if(id===seq){if(!trace.rows.length){traceAdd(trace,'未確定','接続確認','未完了');}if(!trace.rows.some(r=>r.stage.startsWith('経路検索')&&r.result.includes('応答取得'))){showConnection('HERE：経路通信未完了／API通信結果を確認');}if(e.httpStatus===401||e.httpStatus===403){keyMessage='認証・権限を確認（接続先）';keyUI()}status(e.name==='AbortError'?'検索タイムアウト／中断。再検索してください。':e.message||'検索に失敗しました。',true)}}finally{clearTimeout(timer);if(id===seq)$('search').disabled=false}}
 })();
