@@ -204,6 +204,31 @@ async function fetchJson(url,signal,stage,connection){
   const e=Error('HERE '+stage+' HTTP '+r.status+'（'+hint+'）'+(detail?'：'+detail:'：詳細応答なし'));e.httpStatus=r.status;throw e;
  }let data;try{data=await r.json();const field=stage==='行き先検索'?'items':stage==='事故・規制'?'results':'routes';if(!Array.isArray(data?.[field]))throw Error('応答形式不明');}catch(e){traceAdd(trace,mode,stage,'HTTP '+r.status+'／応答形式不明');throw Error('HERE '+stage+'：応答形式を確認できません');}traceAdd(trace,mode,stage,'HTTP '+r.status+'／応答取得');return data;
 }
+// v0.5.25: authenticated forecast-only route estimates; no keys returned or persisted.
+let forecastRouteBusy=false,forecastRouteLast=0;
+window.taxiForecastRoadV0525=async function(origin,items,signal){
+ const valid=p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&p.lat>=35.48&&p.lat<=35.85&&p.lon>=139.52&&p.lon<=139.96;
+ if(!valid(origin)||!Array.isArray(items)||!items.length||items.length>3||!items.every(valid))throw Error('営業候補の座標を確認してください。');
+ if(signal?.aborted)throw Error('中断しました。');
+ if(forecastRouteBusy||Date.now()-forecastRouteLast<60000)throw Error('連続取得を制限中です。');
+ forecastRouteBusy=true;forecastRouteLast=Date.now();
+ try{
+  const conn=await checkWorker(signal);if(!conn.enabled||!conn.surfaceAvoid)throw Error('高速検索中継を有効にし、Worker v0.5.19以降を確認してください。');
+  const departureTime=new Date().toISOString(),connection={...conn,mode:'worker'};
+  const result=[];
+  for(const dest of items){
+   if(signal?.aborted)break;
+   const c=new AbortController(),abort=()=>c.abort(),timer=setTimeout(abort,12000);signal?.addEventListener('abort',abort,{once:true});
+   try{
+    const u=new URL('https://router.hereapi.com/v8/routes');u.search=new URLSearchParams({departureTime,transportMode:'car',origin:origin.lat.toFixed(6)+','+origin.lon.toFixed(6),destination:dest.lat.toFixed(6)+','+dest.lon.toFixed(6),routingMode:'fast',return:'summary,polyline',spans:'streetAttributes,length,names',lang:'ja-JP','avoid[features]':'uTurns,controlledAccessHighway,tollRoad'}).toString();
+    const data=await fetchJson(u,c.signal,'営業候補経路',connection),r=parseSurface(data);
+    result.push(r.state==='ok'?{state:'ok',total:r.total,seconds:r.seconds}:{state:'error',message:'一般道経路未確認'});
+   }catch(e){result.push({state:'error',message:c.signal.aborted?'中断・時間切れ':e.httpStatus?'HTTP '+e.httpStatus:'取得失敗'});if([401,403,429,503].includes(e.httpStatus))break;}
+   finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+  }
+  return result;
+ }finally{forecastRouteBusy=false;}
+};
 async function getRoutes(p,d,key,signal,connection){
  const base={departureTime:new Date().toISOString(),transportMode:'car',origin:`${p.lat},${p.lng}`,destination:`${d.lat},${d.lng}`,apiKey:key};
  const legacyModes=[{label:'詳細',params:{routingMode:'fast',alternatives:'2',return:'summary,polyline,actions,instructions,turnByTurnActions',spans:'streetAttributes,length,names,routeNumbers',lang:'ja-JP','avoid[features]':'uTurns'}},{label:'通常',params:{routingMode:'fast',alternatives:'2',return:'summary,polyline,actions,instructions',spans:'streetAttributes,length',lang:'ja-JP','avoid[features]':'uTurns'}},{label:'簡易',params:{alternatives:'2',return:'summary,polyline',spans:'streetAttributes,length'}},{label:'基本診断',params:{return:'summary'}}];
