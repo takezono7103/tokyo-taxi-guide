@@ -11,7 +11,7 @@ function visibleRefresh(){if(root.classList.contains('active')&&!document.hidden
 document.addEventListener('taxi:highway-position-v054',visibleRefresh);window.addEventListener('focus',visibleRefresh);setInterval(visibleRefresh,3000);tab.addEventListener('click',refresh);refresh();
 $('loc').onclick=()=>{demoMode=false;test=null;invalidate();modeLabel();refresh();if(position()){status('メインGPS取得済み。行き先を選択してください。');return}const on=document.getElementById('dash-gps-on');if(on&&!on.disabled)on.click();status('メインGPSの測位待ちです。GPS OKになったら行き先を選択してください。')};
 function rows(id,items){const el=$(id);el.replaceChildren();for(let i=0;i<2;i++){const x=items[i],r=node('div','','result');r.append(node('small','第'+(i+1)));const n=node('div',x?.name||'候補なし','name');if(x)n.append(node('span',x.note||'','sub'));r.append(n,node('div',x&&Number.isFinite(x.m)?(x.m/1000).toFixed(1)+' km':'—','km'));el.append(r)}}
-const diagButton=node('button','仮位置の検索診断JSONを保存');diagButton.type='button';diagButton.disabled=true;diagButton.style.cssText='margin:8px 0;width:100%;padding:8px';$('routes').append(diagButton);diagButton.onclick=()=>{if(!diagnostic||!test)return;const blob=new Blob([JSON.stringify(diagnostic,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='highway_diagnostic_v0519_'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+const diagButton=node('button','仮位置の検索診断JSONを保存');diagButton.type='button';diagButton.disabled=true;diagButton.style.cssText='margin:8px 0;width:100%;padding:8px';$('routes').append(diagButton);diagButton.onclick=()=>{if(!diagnostic||!test)return;const blob=new Blob([JSON.stringify(diagnostic,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='highway_diagnostic_v0519a_'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
 const bestRoute=document.getElementById('hw514-best-route'),bestMetrics=document.getElementById('hw514-best-metrics'),historyList=document.getElementById('hw514-history-list');
 const history=[];
 function drawHistory(){historyList.replaceChildren();if(!history.length){historyList.append(node('small','検索履歴なし'));return;}for(const q of history){const b=node('button',q);b.type='button';b.onclick=()=>dest(q,false);historyList.append(b);}}
@@ -40,7 +40,7 @@ function drawComparison(routes){
  }
  if(!choices.length)compareBody.append(node('small','比較可能な入口がありません。'));
 }
-// v0.5.19: compare a single explicit highway/toll-avoid route, using the same departure time.
+// v0.5.19a: compare a single explicit highway/toll-avoid route, using the same departure time.
 const surfacePanel=document.getElementById('hw519-surface'),surfaceBody=document.getElementById('hw519-body');
 function drawSurface(result,best){
  surfacePanel.hidden=!result;surfaceBody.replaceChildren();if(!result)return;
@@ -60,7 +60,7 @@ function parseSurface(raw){
    const len=sec.summary?.length,dur=sec.summary?.duration,spans=sec.spans;
    if((sec.notices||[]).some(bad)||!Number.isFinite(len)||len<0||!Number.isFinite(dur)||dur<0||!Array.isArray(spans)||!spans.length||!sec.polyline||(sec.transport?.mode&&sec.transport.mode!=='car')||(sec.type&&sec.type!=='vehicle')){ok=false;break;}
    let pts;try{pts=decode(sec.polyline)}catch(_){ok=false;break;}
-   if(!spans.some(sp=>Array.isArray(sp.streetAttributes)||Array.isArray(sp.accessAttributes))){ok=false;break;}
+   if(!spans.some(sp=>Array.isArray(sp.streetAttributes))){ok=false;break;}
    let sum=0,prev=-1;for(const sp of spans){
     const attrs=sp.streetAttributes??[],access=sp.accessAttributes??[],names=sp.names??[];
     if(!Array.isArray(attrs)||!Array.isArray(access)||!Array.isArray(names)||!Number.isFinite(sp.length)||sp.length<0||!Number.isInteger(sp.offset)||sp.offset<=prev||sp.offset>=pts.length||(prev===-1&&sp.offset!==0)||attrs.some(a=>/motorway|controlledAccessHighway|tollRoad|ferry/i.test(String(a)))||access.some(a=>/tollRoad/i.test(String(a)))||names.some(n=>/首都高|首都高速|Shuto Expressway|Metropolitan Expressway/i.test(n?.value||''))){ok=false;break;}
@@ -76,7 +76,7 @@ async function getSurface(p,d,key,signal,connection,outcome){
  if(signal.aborted)return {state:'error',message:'一般道比較：中断・時間切れ'};
  if(connection.mode==='worker'&&!connection.surfaceAvoid)return {state:'error',message:'一般道比較：Worker v0.5.19への更新が必要です。高速検索結果は保持します。'};
  const c=new AbortController(),abort=()=>c.abort(),timer=setTimeout(abort,12000);signal.addEventListener('abort',abort,{once:true});
- try{const u=new URL('https://router.hereapi.com/v8/routes');u.search=new URLSearchParams({departureTime:outcome.departureTime,transportMode:'car',origin:`${p.lat},${p.lng}`,destination:`${d.lat},${d.lng}`,apiKey:key,routingMode:'fast',return:'summary,polyline',spans:'streetAttributes,length,names,accessAttributes',lang:'ja-JP','avoid[features]':outcome.mode==='簡易'?'controlledAccessHighway,tollRoad':'uTurns,controlledAccessHighway,tollRoad'});const raw=await fetchJson(u,c.signal,'一般道比較',connection);return parseSurface(raw);}catch(e){return {state:'error',message:'一般道比較：'+(e.name==='AbortError'?'取得時間切れ・中断':e.message||'取得失敗')+'。高速検索結果は保持します。'};}finally{clearTimeout(timer);signal.removeEventListener('abort',abort);}
+ try{const u=new URL('https://router.hereapi.com/v8/routes');u.search=new URLSearchParams({departureTime:outcome.departureTime,transportMode:'car',origin:`${p.lat},${p.lng}`,destination:`${d.lat},${d.lng}`,apiKey:key,routingMode:'fast',return:'summary,polyline',spans:'streetAttributes,length,names',lang:'ja-JP','avoid[features]':outcome.mode==='簡易'?'controlledAccessHighway,tollRoad':'uTurns,controlledAccessHighway,tollRoad'});const raw=await fetchJson(u,c.signal,'一般道比較',connection);return parseSurface(raw);}catch(e){return {state:'error',message:'一般道比較：'+(e.name==='AbortError'?'取得時間切れ・中断':e.message||'取得失敗')+'。高速検索結果は保持します。'};}finally{clearTimeout(timer);signal.removeEventListener('abort',abort);}
 }
 function clear(){drawBest(null);drawComparison([]);drawSurface(null);diagnostic=null;diagButton.disabled=true;rows('entries',[]);rows('exits',[]);$('routeList').replaceChildren();$('routes').open=false;$('trafficSummary').textContent='経路検索後に取得します。';$('trafficList').replaceChildren();}clear();
 function invalidate(){seq++;controller?.abort();active=null;$('search').disabled=false;clear()}
@@ -163,7 +163,7 @@ async function fetchJson(url,signal,stage,connection){
 }
 async function getRoutes(p,d,key,signal,connection){
  const base={departureTime:new Date().toISOString(),transportMode:'car',origin:`${p.lat},${p.lng}`,destination:`${d.lat},${d.lng}`,apiKey:key};
- const legacyModes=[{label:'詳細',params:{routingMode:'fast',alternatives:'2',return:'summary,polyline,actions,instructions,turnByTurnActions',spans:'streetAttributes,length,names,routeNumbers,accessAttributes',lang:'ja-JP','avoid[features]':'uTurns'}},{label:'通常',params:{routingMode:'fast',alternatives:'2',return:'summary,polyline,actions,instructions',spans:'streetAttributes,length',lang:'ja-JP','avoid[features]':'uTurns'}},{label:'簡易',params:{alternatives:'2',return:'summary,polyline',spans:'streetAttributes,length'}},{label:'基本診断',params:{return:'summary'}}];
+ const legacyModes=[{label:'詳細',params:{routingMode:'fast',alternatives:'2',return:'summary,polyline,actions,instructions,turnByTurnActions',spans:'streetAttributes,length,names,routeNumbers',lang:'ja-JP','avoid[features]':'uTurns'}},{label:'通常',params:{routingMode:'fast',alternatives:'2',return:'summary,polyline,actions,instructions',spans:'streetAttributes,length',lang:'ja-JP','avoid[features]':'uTurns'}},{label:'簡易',params:{alternatives:'2',return:'summary,polyline',spans:'streetAttributes,length'}},{label:'基本診断',params:{return:'summary'}}];
  const timed=connection?.mode==='direct'||connection?.spanDuration===true;
  const modes=timed?[...legacyModes.slice(0,2).map(m=>({...m,timeSpans:true,params:{...m.params,spans:m.params.spans+',duration'}})),...legacyModes]:legacyModes;
  let errors=[];
@@ -176,7 +176,7 @@ function distance(a,b){const rad=Math.PI/180,dlat=(b.lat-a.lat)*rad,dlon=(b.lng-
 function norm(s){return String(s||'').normalize('NFKC').replace(/出入口|入口|出口|IC|インターチェンジ/gi,'').replace(/ケ/g,'ヶ').trim()}
 const master=window.TAXI_HIGHWAY_MASTER_V0510||[], observed=window.TAXI_HIGHWAY_OBSERVED_V0510||[], officialMap=new Map(master.map(x=>[x.name,x]));
 function allowed(name,kind){const m=officialMap.get(name);return !m||m[kind==='in'?'entry':'exit'].length>0;}
-// v0.5.19: direction is evidence-based, never inferred from the list of two allowed directions.
+// v0.5.19a: direction is evidence-based, never inferred from the list of two allowed directions.
 const directionAnchors=[
  {name:'霞が関',kind:'in',direction:'外回り',split:{lat:35.674194,lng:139.747862},pair:[{lat:35.676732,lng:139.749104},{lat:35.677729,lng:139.748387}],source:'池袋診断＋霞が関外回り方面照合'},
  {name:'飯倉',kind:'in',direction:'内回り',split:{lat:35.663726,lng:139.738462},pair:[{lat:35.66133,lng:139.737906},{lat:35.660343,lng:139.737273}],source:'羽田診断＋公式入口方向'},
@@ -226,7 +226,7 @@ function candidate(section,spans,pts,index,kind,boundary=index,mainOffset=null){
  const hit=close[0];if(!hit||close.some(x=>norm(x.name)!==norm(hit.name)&&x.d-hit.d<80))return {name:'名称未確認',note:'高速区間境界・標識確認'};
  return annotate(norm(hit.name),kind,'旧DB位置推定・方向未確認');
 }
-const dbInfo=node('div',`DB v0.5.10：公式方向 ${master.length}名称（閉鎖含む）／旧位置 ${db.length}地点／HERE観測 ${observed.length}ランプ。v0.5.19方向照合：経路座標・進行順一致5ランプ／単一方向は公式名称照合。未判定は明示。未検証座標・候補は実車利用不可。`,'status');$('settings').append(dbInfo);
+const dbInfo=node('div',`DB v0.5.10：公式方向 ${master.length}名称（閉鎖含む）／旧位置 ${db.length}地点／HERE観測 ${observed.length}ランプ。v0.5.19a方向照合：経路座標・進行順一致5ランプ／単一方向は公式名称照合。未判定は明示。未検証座標・候補は実車利用不可。`,'status');$('settings').append(dbInfo);
 const geometry=new WeakMap();
 function parseRoute(route){let total=0,seconds=0,baseSeconds=0,baseKnown=true,first=null,last=null;const shapes=[],timeParts=[];let entryIndex=-1,exitIndex=-1;const bad=(route.notices||[]).some(n=>n.severity==='critical'||/^violated/i.test(n.code||''));if(bad)return null;for(const sec of route.sections||[]){if((sec.notices||[]).some(n=>n.severity==='critical'||/^violated/i.test(n.code||'')))return null;const len=sec.summary?.length,dur=sec.summary?.duration;if(!Number.isFinite(len)||!Number.isFinite(dur))return null;const spans=sec.spans||[];if(!spans.length||!sec.polyline)return null;const pts=decode(sec.polyline);shapes.push(pts);if(Number.isFinite(sec.summary.baseDuration))baseSeconds+=sec.summary.baseDuration;else baseKnown=false;const attrs=s=>Array.isArray(s.streetAttributes)?s.streetAttributes:(Array.isArray(s.attributes)?s.attributes:[]),isHigh=s=>attrs(s).some(a=>a==='motorway'||a==='controlledAccessHighway')||(Array.isArray(s.accessAttributes)&&s.accessAttributes.includes('tollRoad')&&(s.names||[]).some(n=>/首都高|首都高速|Shuto Expressway|Metropolitan Expressway/i.test(n.value||''))),isRamp=s=>attrs(s).includes('ramp');let cum=0;const before=[];for(const sp of spans){if(!Number.isFinite(sp.length)||sp.length<0||!Number.isInteger(sp.offset)||sp.offset<0||sp.offset>=pts.length)return null;before.push(cum);cum+=sp.length}if(Math.abs(cum-len)>Math.max(100,len*.03))return null;const spanStart=timeParts.length;for(const sp of spans)timeParts.push({m:sp.length,seconds:sp.duration,high:isHigh(sp)||isRamp(sp)});let a=spans.findIndex(isHigh),b=spans.findLastIndex?spans.findLastIndex(isHigh):(()=>{for(let j=spans.length-1;j>=0;j--)if(isHigh(spans[j]))return j;return -1})();if(a>=0){const firstHigh=a;while(a>0&&isRamp(spans[a-1]))a--;const exitSplit=Math.min(b+1,spans.length-1);while(b<spans.length-1&&isRamp(spans[b+1]))b++;if(!first)entryIndex=spanStart+a;exitIndex=spanStart+b;if(!first)first={...candidate(sec,spans,pts,a,'in',a,spans[firstHigh].offset),m:total+before[a],already:a===0&&total===0,avoidPoint:a<firstHigh?rampPoint(pts,spans[a].offset,spans[firstHigh].offset):null};last={...(isHigh(spans[b])?{name:'名称未確認',note:'高速上到着または出口不明'}:candidate(sec,spans,pts,b,'out',exitSplit,spans[exitSplit].offset)),at:total+before[b]+spans[b].length,avoidPoint:!isHigh(spans[b])&&isRamp(spans[exitSplit])?rampPoint(pts,spans[exitSplit].offset,spans[b+1]?.offset??pts.length-1):null}}total+=len;seconds+=dur}if(!first||!last)return null;if(first.already)first={name:'高速上／入口なし',m:0,note:'経路開始時点で高速区間'};const result={entry:first,exit:{name:last.name,m:Math.max(0,total-last.at),note:last.note,direction:last.direction??null,directionEvidence:last.directionEvidence??'未確認',avoidPoint:last.avoidPoint},total,seconds,baseSeconds:baseKnown?baseSeconds:null,trafficDelta:baseKnown?seconds-baseSeconds:null};result.breakdown=splitTimes(timeParts,entryIndex,exitIndex,seconds);geometry.set(result,shapes);return result}
 // Durations are provider values, never apportioned by distance. Middle may include surface roads.
@@ -238,7 +238,7 @@ function splitTimes(parts,entry,exit,totalSeconds){
  const delta=known?totalSeconds-sum:null;
  return {segments,complete:known,delta,mixed:groups[1].some(x=>!x.high),consistent:known&&Math.abs(delta)<=Math.max(3,parts.length)};
 }
-// v0.5.19: use the actual HERE ramp shape, not unverified old DB coordinates.
+// v0.5.19a: use the actual HERE ramp shape, not unverified old DB coordinates.
 function rampPoint(pts,start,end){
  if(!Number.isInteger(start)||!Number.isInteger(end)||end<=start||!pts[start]||!pts[end])return null;
  let len=0;const lengths=[];for(let j=start;j<end;j++){const d=distance(pts[j],pts[j+1]);lengths.push(d);len+=d;}
@@ -292,7 +292,7 @@ function rank(routes,field){
  const out=[];for(const {r,i} of indexed){const x=r[field];if(!x||x.name==='名称未確認')continue;if(!out.some(o=>sameCandidate(o,x)))out.push({...x,routeIndex:i,note:x.note+' / 経路'+(i+1)+(r.extra?'・'+r.extra:'')});if(out.length===2)break}return out;
 }
 
-// Traffic v0.5.19: advisory geometric proximity only; no assertion of matching carriageway.
+// Traffic v0.5.19a: advisory geometric proximity only; no assertion of matching carriageway.
 function delayText(r){if(!Number.isFinite(r.trafficDelta))return '基準時間なし';const d=r.trafficDelta;return '基準差 '+(d>0?'+':d<0?'−':'')+(Math.abs(d)/60).toFixed(1)+'分';}
 function trafficBounds(routes){let south=90,north=-90,west=180,east=-180,count=0;for(const r of routes)for(const shape of geometry.get(r)||[])for(const p of shape){if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))continue;south=Math.min(south,p.lat);north=Math.max(north,p.lat);west=Math.min(west,p.lng);east=Math.max(east,p.lng);count++;}if(!count||north-south>.45||east-west>.55)return null;return 'bbox:'+ [west-.003,south-.003,east+.003,north+.003].map(x=>x.toFixed(6)).join(',');}
 function pointSegment(p,a,b){const k=111320*Math.cos(p.lat*Math.PI/180),ax=(a.lng-p.lng)*k,ay=(a.lat-p.lat)*111320,bx=(b.lng-p.lng)*k,by=(b.lat-p.lat)*111320,dx=bx-ax,dy=by-ay,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/den)):0;return Math.hypot(ax+t*dx,ay+t*dy);}
