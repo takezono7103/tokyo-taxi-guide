@@ -298,6 +298,22 @@ window.taxiForecastRoadV0525=async function(origin,items,signal){
   return result;
  }finally{forecastRouteBusy=false;}
 };
+// v0.5.38: explicit test-only route geometry retrieval, existing connection/auth policy.
+let simRouteBusy=false,simRouteLast=0;
+window.taxiSimRouteV0538=async function(origin,dest,signal){
+ const valid=p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&p.lat>=35.48&&p.lat<=35.85&&p.lon>=139.52&&p.lon<=139.96;
+ const start=window.taxiViewGPS?.scenario();if(!start||!valid(origin)||!valid(dest)||Math.abs(start.lat-origin.lat)>1e-7||Math.abs(start.lon-origin.lon)>1e-7)throw Error('共通テストGPSを確認してください');
+ if(signal?.aborted)throw Error('中断');if(simRouteBusy||Date.now()-simRouteLast<15000)throw Error('連続検索を制限中（15秒）');
+ simRouteBusy=true;simRouteLast=Date.now();const c=new AbortController(),abort=()=>c.abort(),timer=setTimeout(abort,25000);signal?.addEventListener('abort',abort,{once:true});
+ try{await restoreTask;if(signal?.aborted)throw Error('中断');const key=apiKey(),conn=await chooseConnection(key,c.signal);if(conn.mode==='none')throw Error('高速検索のHERE接続設定を確認してください');if(conn.mode==='worker'&&!conn.surfaceAvoid)throw Error('一般道回避に対応したWorkerが必要です');
+ const u=new URL('https://router.hereapi.com/v8/routes');u.search=new URLSearchParams({departureTime:new Date().toISOString(),transportMode:'car',origin:origin.lat.toFixed(6)+','+origin.lon.toFixed(6),destination:dest.lat.toFixed(6)+','+dest.lon.toFixed(6),routingMode:'fast',return:'summary,polyline',spans:'streetAttributes,length,names',lang:'ja-JP','avoid[features]':'uTurns,controlledAccessHighway,tollRoad',...(key?{apiKey:key}:{})});
+ const raw=await fetchJson(u,c.signal,'テスト移動経路',conn);if(c.signal.aborted||!window.taxiViewGPS?.scenario())throw Error('中断');const options=[];
+ for(const route of raw.routes){const v=parseSurface({routes:[route]});if(v.state!=='ok')continue;const points=[];let ok=true;for(const sec of route.sections){const pts=decode(sec.polyline),spans=sec.spans;let si=0;for(let i=0;i<pts.length;i++){while(si+1<spans.length&&spans[si+1].offset<=i)si++;const names=spans[si].names||[],road=names.find(n=>n.language==='ja')?.value||'';const p={lat:pts[i].lat,lon:pts[i].lng,road};if(!valid(p)){ok=false;break;}if(i===0&&points.length&&distance({lat:points.at(-1).lat,lng:points.at(-1).lon},pts[i])>20){ok=false;break;}points.push(p);}if(!ok)break;}
+ if(ok&&points.length>=2&&points.length<=20000)options.push({points,seconds:v.seconds,total:v.total});}
+ options.sort((a,b)=>a.seconds-b.seconds);if(!options.length){const warnings=raw.routes.flatMap(blockingNotices);throw Error(warnings.length?'規制警告付き経路のため再生不可：'+[...new Set(warnings.map(warningLabel))].join('／'):'一般道経路を確認できません（道路属性・座標・規制を確認）');}return {...options[0],connection:conn.mode==='worker'?'Worker':'HERE直接'};
+ }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);simRouteBusy=false;}
+};
+
 async function getRoutes(p,d,key,signal,connection,requestedTime=null){
  const base={departureTime:requestedTime||new Date().toISOString(),transportMode:'car',origin:`${p.lat},${p.lng}`,destination:`${d.lat},${d.lng}`,apiKey:key};
  const legacyModes=[{label:'詳細',params:{routingMode:'fast',alternatives:'2',return:'summary,polyline,actions,instructions,turnByTurnActions',spans:'streetAttributes,length,names,routeNumbers',lang:'ja-JP','avoid[features]':'uTurns'}},{label:'通常',params:{routingMode:'fast',alternatives:'2',return:'summary,polyline,actions,instructions',spans:'streetAttributes,length',lang:'ja-JP','avoid[features]':'uTurns'}},{label:'簡易',params:{alternatives:'2',return:'summary,polyline',spans:'streetAttributes,length'}},{label:'基本診断',params:{return:'summary'}}];
