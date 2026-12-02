@@ -12,3 +12,9 @@ window.TAXI_HIGHWAY_DIRECTION_ANCHORS_V0520=[
 
 // v0.5.36: route-observed split and mainline pair, not a surveyed ramp coordinate.
 window.TAXI_HIGHWAY_DIRECTION_ANCHORS_V0520.push({name:'初台南',kind:'in',direction:'内回り',route:'C2',split:{lat:35.676995,lng:139.687973},pair:[{lat:35.670627,lng:139.687923},{lat:35.669403,lng:139.688011}],source:'highway_diagnostic_v0535_1796188813233.json / https://www.shutoko.jp/driving/route/entrance-exit/hatsudaiminami/',coordinateStatus:'同一ランプ2経路のHERE観測・実車未検証'});
+
+// v0.5.41: route-observed entry split/mainline pairs; not surveyed.
+window.TAXI_HIGHWAY_DIRECTION_ANCHORS_V0520.push(
+ {name:'芝浦',kind:'in',direction:'下り',route:'1羽田',split:{lat:35.637501,lng:139.752609},pair:[{lat:35.635395,lng:139.75146},{lat:35.634297,lng:139.750886}],source:'highway_diagnostic_v0540_1796199677162.json / https://www.shutoko.jp/driving/route/entrance-exit/shibaura/ / https://mapfan.com/spots/S3Y%2CJ%2C7B5',coordinateStatus:'HERE経路観測・実車未検証'},
+ {name:'大井南',kind:'in',direction:'西行き',route:'B',split:{lat:35.591711,lng:139.755731},pair:[{lat:35.588009,lng:139.755362},{lat:35.586582,lng:139.755344}],source:'highway_diagnostic_v0540_1796199677162.json / https://www.shutoko.jp/driving/route/entrance-exit/ooiminami/ / https://www.navitime.co.jp/poi?spot=02061-IC8000809',coordinateStatus:'HERE経路観測・実車未検証'}
+);
