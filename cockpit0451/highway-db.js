@@ -9,3 +9,6 @@ window.TAXI_HIGHWAY_DIRECTION_ANCHORS_V0520=[
  {name:'空港中央',kind:'out',direction:'西行き',split:{lat:35.558287,lng:139.780002},pair:[{lat:35.559246,lng:139.778778},{lat:35.558287,lng:139.780002}],source:'羽田診断＋湾岸線西行き照合'},
  {name:'平和島',kind:'out',direction:'下り',split:{lat:35.586562,lng:139.742089},pair:[{lat:35.588294,lng:139.740029},{lat:35.586562,lng:139.742089}],source:'羽田診断＋羽田線下り照合'}
 ];
+
+// v0.5.36: route-observed split and mainline pair, not a surveyed ramp coordinate.
+window.TAXI_HIGHWAY_DIRECTION_ANCHORS_V0520.push({name:'初台南',kind:'in',direction:'内回り',route:'C2',split:{lat:35.676995,lng:139.687973},pair:[{lat:35.670627,lng:139.687923},{lat:35.669403,lng:139.688011}],source:'highway_diagnostic_v0535_1796188813233.json / https://www.shutoko.jp/driving/route/entrance-exit/hatsudaiminami/',coordinateStatus:'同一ランプ2経路のHERE観測・実車未検証'});
