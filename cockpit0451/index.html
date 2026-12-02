@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1524"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>東京タクシー・コックピット v0.5.29｜営業運用</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1524"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>東京タクシー・コックピット v0.5.30｜営業運用</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;color:#eaf2ff;background:#0b1524;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0}a{color:#91d4ff}header{padding:18px 22px 12px;background:#101e31;position:sticky;top:0;z-index:4;border-bottom:1px solid #34445a}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:clamp(19px,2.4vw,28px);font-weight:800}.muted{color:#b1c2d8;font-size:13px}.pill{padding:7px 11px;border-radius:100px;background:#26394e;font-size:12px;white-space:nowrap}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0 0}.tab{background:#213248;color:#d2e1f5;padding:10px 16px;border-radius:10px;white-space:nowrap}.tab.active{background:#9de9bd;color:#10241a;font-weight:800}main{max-width:1250px;margin:auto;padding:16px 20px 80px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:#19293d;border:1px solid #2d425b;border-radius:16px;padding:18px;min-width:0}.span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}.span12{grid-column:span 12}h2{margin:0 0 14px;font-size:18px}h3{margin:0 0 8px;font-size:16px}.big{font-size:clamp(23px,3.2vw,38px);font-weight:800;line-height:1.3;overflow-wrap:anywhere}.medium{font-size:22px;font-weight:750}.value{font-weight:750;color:#a9f2c8}.sub{color:#b8c9de;font-size:14px;line-height:1.7}.btn{padding:12px 15px;border-radius:11px;background:#344a65;color:white;font-weight:700}.btn.primary{background:#a3ebc1;color:#10271c}.btn.warn{background:#6d4141}.btn:disabled{opacity:.45}.controls{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.stat{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.linkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.link{display:block;text-decoration:none;background:#263b54;padding:13px;border-radius:11px;font-weight:700;color:#e6f3ff}.link small{display:block;color:#b2c8df;font-size:12px;font-weight:400;margin-top:5px}.notice{border-left:4px solid #e8c77d;background:#293044;padding:11px 14px;border-radius:7px;font-size:13px;line-height:1.7;margin:10px 0}.ok{color:#9cebc2}.error{color:#ffb4a9}.section{display:none}.section.active{display:block}select,input{background:#263b54;border:1px solid #516985;color:white;border-radius:9px;padding:10px;max-width:100%}label{display:block;font-size:13px;color:#c8d6e8;margin:8px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:10px;background:#22364d;border-radius:9px}.metric b{display:block;font-size:22px}.metric span{font-size:12px;color:#b5c9e1}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 6px;border-bottom:1px solid #3a4a60;text-align:left}#map{width:100%;height:275px;border:0;border-radius:12px;background:#26394e}.footer{margin-top:20px;font-size:12px;color:#a9bad0;line-height:1.8}.clock{font-variant-numeric:tabular-nums}@media(max-width:720px){main{padding:12px 11px 60px}.card{padding:14px}.span6,.span4,.span8{grid-column:span 12}.linkgrid{grid-template-columns:1fr 1fr}header{padding:12px}.brand{font-size:19px}}
 
 /* 終電ダッシュボード */
@@ -486,12 +486,12 @@ window.taxiDataJson = function(name, cache = 'no-cache') {
     return response.json();
   }, 10000, '公開道路DB通信タイムアウト').finally(() => controller.abort());
 };
-</script></head><body><header><div id="v041-top-spacer" aria-hidden="true"></div><div class="head"><div class="brand-group"><div class="brand-title-line"><div class="brand">🚕 東京タクシー・コックピット v0.5.29 <small id="v0445BridgeBadge" style="font-size:10px;white-space:nowrap;font-weight:600;color:#b6e9ce" title="v0.4.45 GPS同期試験版">GPS連携 v0.4.46</small></div><div class="dash-gps-buttons"><button id="dash-gps-on" class="dash-blue" type="button">GPS ON</button><button id="dash-gps-off" type="button">GPS OFF</button><button id="dash-open-portrait-quick" type="button" aria-label="営業クイック画面へ移動">🚕 営業クイック</button></div></div><div class="v048-head-status" aria-label="交通と鉄道の取得状態">
+</script></head><body><header><div id="v041-top-spacer" aria-hidden="true"></div><div class="head"><div class="brand-group"><div class="brand-title-line"><div class="brand">🚕 東京タクシー・コックピット v0.5.30 <small id="v0445BridgeBadge" style="font-size:10px;white-space:nowrap;font-weight:600;color:#b6e9ce" title="v0.4.45 GPS同期試験版">GPS連携 v0.4.46</small></div><div class="dash-gps-buttons"><button id="dash-gps-on" class="dash-blue" type="button">GPS ON</button><button id="dash-gps-off" type="button">GPS OFF</button><button id="dash-open-portrait-quick" type="button" aria-label="営業クイック画面へ移動">🚕 営業クイック</button></div></div><div class="v048-head-status" aria-label="交通と鉄道の取得状態">
  <button type="button" class="v048-head-chip" data-v048-open="road" aria-label="道路交通情報へ"><span>🚦</span><span id="v048HeaderRoad">交通：未取得</span></button>
  <button type="button" class="v048-head-chip" data-v048-open="rail" aria-label="鉄道運行情報へ"><span>🚆</span><span id="v048HeaderRail">鉄道：未取得</span></button>
  <span class="v048-head-info">情報は取得時のみ表示・確認前は未取得</span>
 </div></div><div class="dash-header-controls"><div class="pill clock" id="clock">--:--</div></div></div><nav class="tabs" aria-label="機能"><button class="tab active" data-tab="home">🏠 総合</button><button class="tab" data-tab="portraitQuickV01">🚕 営業クイック</button><button class="tab" data-tab="portraitGoV01">📱 営業予測</button><button class="tab" data-tab="highwaySearchV054">🛣 高速検索</button><button class="tab" data-tab="shiftReconcileV0430">📊 乗務照合</button><button class="tab" data-tab="places">🔎 場所検索</button><button class="tab" data-tab="weather">🌦 天気</button><button class="tab" data-tab="intel">🚦 交通・鉄道</button><button class="tab" data-tab="events">🎪 イベント</button><button class="tab" data-tab="hereTraffic">🚦 HERE Traffic</button><button class="tab" data-tab="stationFinder">🚉 周辺駅</button><button class="tab" data-tab="expresswayFinder">🛣️ 高速出入口</button><button class="tab" data-tab="railDatabase">🚆 鉄道DB</button><button class="tab" data-tab="rests">🅿️ 休憩マップ</button><button class="tab" data-tab="go">🚕 営業戦略・GO分析</button><button class="tab" data-tab="flow">👥 人流分析</button><button class="tab" data-tab="monitor">📊 動作モニター</button><button class="tab" data-tab="settings">⚙️ 設定</button><button class="tab" data-tab="nextIntegration">🧪 総合NEXT統合テスト</button><button class="tab" data-tab="drivingDashboard">🚕 営業統合</button><button class="tab" data-tab="integratedSalesV01">🧪 統合営業判断 v0.1</button><button class="tab" data-tab="salesQuick">🚕 営業クイック(旧)</button></nav></header><main><div id="taxiOperatingNav" style="padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-<strong>営業運用 v0.5.29</strong>
+<strong>営業運用 v0.5.30</strong>
 <button class="btn" type="button" data-embedded-view="quick" aria-expanded="false" aria-controls="taxiQuickPanel">営業クイック小窓</button>
 <a class="btn" href="./quick.html?v=0500" target="taxiCockpit0451Quick">小窓を別画面</a>
 <button class="btn" type="button" data-embedded-view="closing" aria-expanded="false" aria-controls="taxiClosingPanel">締め作業</button>
@@ -622,16 +622,15 @@ window.taxiDataJson = function(name, cache = 'no-cache') {
  </div>
 </section>
 <section id="portraitGoV01" class="section" aria-label="縦置き GO営業予測 v0.5.0">
- <div class="pg-head v0459-heading"><strong>🚕 営業予測</strong><span id="v0459Clock">—</span><button id="pgRefresh" type="button" class="pg-btn">↻ 更新</button></div>
  <div class="pg-panel pg-primary pg-compact">
   <div class="v0459-location">
    <div><span>📍 現在地（参照エリア）</span><strong id="v0459Area">未取得</strong></div>
    <div><span>進行方向</span><strong id="v0459Heading">未確認</strong></div>
-   <div><span>GPS</span><strong id="pgGpsState" class="pg-muted">未確認</strong></div>
+   <div><span>GPS</span><strong id="pgGpsState" class="pg-muted">未確認</strong></div><div class="pg-head v0459-heading"><strong>🚕 営業予測</strong><span id="v0459Clock">—</span><button id="pgRefresh" type="button" class="pg-btn">↻ 更新</button></div>
   </div>
-  <div class="pg-line"><span>道路：<strong id="pgRoad">取得待ち</strong></span></div>
+  <div class="v0530-gps-extra"><div class="pg-line"><span>道路：<strong id="pgRoad">取得待ち</strong></span></div>
   <div class="pg-gps-stats">精度 <b id="pgAccuracy">—</b> ｜ 速度 <b id="pgSpeed">—</b> ｜ 更新 <b id="pgGpsTime">—</b></div>
-  <details><summary>座標を表示</summary><div id="pgCoords" class="pg-muted">座標：未取得</div><div class="pg-muted">方角：<span id="pgHeading">—</span> ／ <span id="pgLocation">位置情報未取得</span></div></details>
+  <details><summary>座標を表示</summary><div id="pgCoords" class="pg-muted">座標：未取得</div><div class="pg-muted">方角：<span id="pgHeading">—</span> ／ <span id="pgLocation">位置情報未取得</span></div></details></div>
  </div>
 <!-- v0.4.41: read-only GO area comparison. No dispatch/order data; no road-routing integration. -->
 <div class="pg-panel v0440-panel" id="v0440GoPanel" aria-label="GO営業・現在地近接候補TOP3">
@@ -639,39 +638,37 @@ window.taxiDataJson = function(name, cache = 'no-cache') {
  <div id="v0440Head" class="v0440-summary" role="status">GPS現在地を確認中です。</div>
  <div id="v0475NightMode" class="v0442-gps-summary" hidden>
  <strong>🌙 夜間営業モード（22時〜翌5時）</strong>
- <div id="v0475NightText"></div>
+ 
  <div id="v0529NightAdvice" role="status" class="v0529-advice">GPS・候補を確認中</div>
- <small>近距離を優先する試験係数。日報の次乗車までの間隔は休憩・迎車等を含み、GO待ち時間そのものではありません。走りやすさは登録済みの参考情報。営業候補はGO需要の予測ではありません。</small>
+ <details><summary>夜間評価の注意</summary><div id="v0475NightText"></div><small>近距離を優先する試験係数。日報の次乗車までの間隔は休憩・迎車等を含み、GO待ち時間そのものではありません。走りやすさは登録済みの参考情報。営業候補はGO需要の予測ではありません。</small></details>
  </div>
  <div class="v0525-control"><button type="button" id="v0525GetRoad">道路距離・時間を取得（TOP3）</button><span id="v0525RoadStatus" role="status">停車中に取得。候補代表地点まで／高速・有料道路回避／Worker経由</span></div>
- <div class="v0527-note v0459-note">道路名は取得経路の抜粋。出発方角は検索時の経路形状からの概略で、車両進行方向や右左折指示ではありません。NAVITIME・標識を優先。</div>
- <div class="v0526-note"><strong id="v0526ScoreMode" role="status">評価保留</strong><small>100点尺度の参考評価・GO配車確率ではありません。取得候補内のみ比較。点数が同じ場合も丸め前の値で判定します。</small><details><summary>点数の計算方法</summary><small>評価負担＝移動＋近距離優先補正＋時間帯補正＋道路習熟注意−既存の日報・GPS実績補正。道路取得時の移動＝道路km×0.5＋走行分÷5×0.5（昼）、夜間は道路km×0.3＋走行分÷5×0.7。未取得時は直線km。夜間のみ2km超の距離に0.4×超過km（上限1.2）の負担を追加（暫定係数）。点数＝100÷(1＋exp((負担−3)÷2))、整数丸め。実GO需要は未取得。交通規制・停車可否の保証なし。</small></details></div><div class="v0524-grid"><div class="v0524-left">
- <div id="v0440List" class="v0440-list"><p class="v0440-empty">GPSが取得できると候補を表示します。</p></div>
- </div><aside class="v0524-right">
- <details id="v0476CandidateMap" class="v0442-gps-panel" open>
+ 
+ <div class="v0526-note"><strong id="v0526ScoreMode" role="status">評価保留</strong><span class="v0530-score-warning">参考点・GO配車確率ではありません。</span><details><summary>評価・経路の注意</summary><small>取得候補内のみ比較。点数が同じ場合も丸め前の値で判定します。</small><small>道路名は取得経路の抜粋。出発方角は検索時の経路形状からの概略で、車両進行方向や右左折指示ではありません。NAVITIME・標識を優先。</small><small>評価負担＝移動＋近距離優先補正＋時間帯補正＋道路習熟注意−既存の日報・GPS実績補正。道路取得時の移動＝道路km×0.5＋走行分÷5×0.5（昼）、夜間は道路km×0.3＋走行分÷5×0.7。未取得時は直線km。夜間のみ2km超の距離に0.4×超過km（上限1.2）の負担を追加（暫定係数）。点数＝100÷(1＋exp((負担−3)÷2))、整数丸め。実GO需要は未取得。交通規制・停車可否の保証なし。</small></details></div><div class="v0524-grid"><div class="v0530-map"><details id="v0476CandidateMap" class="v0442-gps-panel" open>
  <summary>🧭 現在地・営業候補TOP3の位置関係</summary>
  <div id="v0476MapStatus" class="v0459-note">GPS現在地を確認中</div>
  <div id="v0476MapContent" hidden style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;align-items:center">
  <svg id="v0476MapSvg" viewBox="0 0 320 320" role="img" aria-label="北が上の簡易位置図" style="width:100%;max-height:280px;background:#101d29;border-radius:10px;border:1px solid #3e6278"></svg>
  <div id="v0476MapLegend" style="display:grid;gap:7px"></div>
  </div>
- <p class="v0459-note">北が上。中心から2・4・6kmの直線距離。道路地図ではなく、点はエリア代表地点です。線は方向の目安で走行経路ではありません。GPS進行方向が取得できたときだけ矢印を表示します。停車中に確認してください。</p>
+ <p class="v0459-note v0530-map-caption">北が上・2/4/6km・直線方角（道路地図ではありません）。番号は右の候補と連動。停車中に確認。</p>
  </details>
+ </div><div class="v0524-left">
+ <div id="v0440List" class="v0440-list"><p class="v0440-empty">GPSが取得できると候補を表示します。</p></div>
+ </div>
+ </div><section class="v0524-judgement" aria-label="営業判断"><strong>営業判断（参考）</strong><div id="v0524DecisionText" role="status">GPS現在地を確認中</div><div id="v0524RoadHint" class="v0459-note">候補は実GO需要ではありません。</div></section>
  <section id="v0471Decision" style="border:1px solid #4b7e81;border-radius:10px;padding:10px;margin:8px 0;background:#162e40">
- <strong>🚦 交通・鉄道・終電の確認</strong>
- <p id="v0471Road" style="margin:5px 0"></p>
- <p id="v0471Rail" style="margin:5px 0"></p>
- <p id="v0471Train" style="margin:5px 0"></p>
+ <strong>🚦 交通・鉄道・終電（取得範囲のみ）</strong>
+ <div class="v0530-traffic-grid"><div><b>道路混雑</b><div id="v0530RoadShort">未確認</div></div><div><b>鉄道運行</b><div id="v0530RailShort">未確認</div></div><div><b>終電参考</b><div id="v0530TrainShort">未確認</div></div></div>
+ <details class="v0530-traffic-details"><summary>交通・鉄道・終電の詳細</summary><p id="v0471Road" style="margin:5px 0"></p><p id="v0471Rail" style="margin:5px 0"></p><p id="v0471Train" style="margin:5px 0"></p></details>
  <div class="v0528-incident"><strong>🚧 高速・一般道の事故／規制</strong>
- <div id="v0528IncidentState" role="status">未取得／通行可否は未確認</div>
- <div id="v0528IncidentRows"></div>
+ 
+ <div id="v0530IncidentShort" role="status">規制未確認</div>
  <button id="v0528GetIncidents" type="button">周辺の事故・規制を取得（停車中）</button>
- <small>現在地を中心とする約6km四方の配信情報。高速・一般道を含みます。全路線・方向別の通行可否は保証しません。</small>
- <div><a href="https://www.shutoko.jp/traffic/" target="_blank" rel="noopener noreferrer">首都高公式交通情報</a> ／ <a href="https://www.jartic.or.jp/" target="_blank" rel="noopener noreferrer">JARTIC</a></div></div>
+ <details class="v0530-incident-details"><summary>事故・規制の詳細</summary><div id="v0528IncidentState" role="status">未取得／通行可否は未確認</div><div id="v0528IncidentRows"></div><small>現在地を中心とする約6km四方の配信情報。高速・一般道を含みます。全路線・方向別の通行可否は保証しません。</small>
+ <div><a href="https://www.shutoko.jp/traffic/" target="_blank" rel="noopener noreferrer">首都高公式交通情報</a> ／ <a href="https://www.jartic.or.jp/" target="_blank" rel="noopener noreferrer">JARTIC</a></div></details></div>
  <small>道路・鉄道・規制は取得範囲のみ。候補経路・駅との関連やGO需要は未確認のため順位には加点しません。</small>
  </section>
- </aside></div>
- <section class="v0524-judgement" aria-label="営業判断"><strong>営業判断（参考）</strong><div id="v0524DecisionText" role="status">GPS現在地を確認中</div><div id="v0524RoadHint" class="v0459-note">候補は実GO需要ではありません。</div></section>
  <details class="v0528-transport"><summary>交通・鉄道の詳細／取得・接続設定</summary><div class="v048-quick" aria-label="交通・鉄道の簡易状況" role="region">
  <div class="v048-quick-title"><strong>交通・鉄道</strong><span>取得時刻を確認</span></div>
  <div class="v048-twocol">
@@ -7236,29 +7233,29 @@ if(!training)evidenceCache.set(key,result);return result;
  function decisionClock(t){return new Date(t).toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'});}
  function paintDecision(){
    const now=Date.now(),p=roadGps(),r=decisionRoad;
-   let road='道路：未取得／経路の混雑は未確認';
+   let road='道路：未取得／経路の混雑は未確認',roadShort='未取得／未確認';
    if(r){
      const at=decisionTime(r.sourceUpdated),c=r.center||{},lat=Number(c.lat),lon=Number(c.lon??c.lng);
-     if(!decisionFresh(at,now,5*60000))road='道路：元データ時刻不明または5分以上経過／再取得を推奨';
-     else if(!p||!Number.isFinite(lat)||!Number.isFinite(lon)||!Number.isFinite(+r.radius)||r.radius<=0||km(p.lat,p.lon,lat,lon)*1000>r.radius||r.areaLabel!=='GPS現在地周辺')road='道路：現在地の取得範囲を確認できません';
+     if(!decisionFresh(at,now,5*60000)){road='道路：元データ時刻不明または5分以上経過／再取得を推奨';roadShort='期限切れ・時刻不明';}
+     else if(!p||!Number.isFinite(lat)||!Number.isFinite(lon)||!Number.isFinite(+r.radius)||r.radius<=0||km(p.lat,p.lon,lat,lon)*1000>r.radius||r.areaLabel!=='GPS現在地周辺'){road='道路：現在地の取得範囲を確認できません';roadShort='現在地範囲未確認';}
      else{
        const valid=r.results.filter(x=>typeof x?.currentFlow?.jamFactor==='number'&&x.currentFlow.jamFactor>=0&&x.currentFlow.jamFactor<=10);
        const slow=valid.filter(x=>x.currentFlow.jamFactor>=6).sort((a,b)=>b.currentFlow.jamFactor-a.currentFlow.jamFactor);
        const named=slow.find(x=>x.location?.description);
        road='道路：'+decisionClock(at)+'／混雑係数6以上 '+slow.length+'／'+valid.length+'区間'+(named?'・'+String(named.location.description).slice(0,60)+' '+named.currentFlow.jamFactor.toFixed(1)+'/10':'')+'（取得範囲のみ・規制未確認）';
-       if(!valid.length)road='道路：有効な混雑係数なし／状況未判定';
+       roadShort=valid.length?decisionClock(at)+' 混雑6以上 '+slow.length+'/'+valid.length+'区間':'状況未判定';if(!valid.length)road='道路：有効な混雑係数なし／状況未判定';
      }
    }
-   let rail='鉄道：有効な運行情報未確認';
+   let rail='鉄道：有効な運行情報未確認',railShort='運行情報未確認';
    const e=window.taxiForecastRailEvidence;
    if(e&&decisionFresh(e.updated,now,15*60000)){
      const rows=e.rows.filter(x=>x.until>now&&(!x.from||decisionFresh(x.from,now,20*60000)));
      const alerts=rows.filter(x=>x.disruption);
-     if(rows.length)rail='鉄道：'+decisionClock(e.updated)+'／'+(alerts.length?'注意 '+alerts.length+'件：'+alerts.slice(0,2).map(x=>x.label+' '+x.message).join('／'):'対象'+rows.length+'件に明示的な異常案内なし（全線未確認）');
+     if(rows.length)railShort=decisionClock(e.updated)+' '+(alerts.length?'注意 '+alerts.length+'件':'対象内 異常案内なし');if(rows.length)rail='鉄道：'+decisionClock(e.updated)+'／'+(alerts.length?'注意 '+alerts.length+'件：'+alerts.slice(0,2).map(x=>x.label+' '+x.message).join('／'):'対象'+rows.length+'件に明示的な異常案内なし（全線未確認）');
    }
    const train=window.taxiForecastLastTrain?.(p);
    const trainText=train?.time?'終電参考：'+train.station+'駅 '+train.line+' '+train.direction+' '+train.time+'（保存DB・曜日区分）':'終電参考：時刻未確認または経過';
-   for(const [id,value] of [['v0471Road',road],['v0471Rail',rail],['v0471Train',trainText]]){const el=by(id);if(el&&el.textContent!==value)el.textContent=value;}
+   for(const [id,value] of [['v0471Road',road],['v0471Rail',rail],['v0471Train',trainText],['v0530RoadShort',roadShort],['v0530RailShort',railShort],['v0530TrainShort',train?.time?train.station+'駅 '+train.time+'（保存DB）':'時刻未確認・経過']]){const el=by(id);if(el&&el.textContent!==value)el.textContent=value;}
  }
  document.addEventListener('taxi:v035-traffic-request',()=>{decisionRoad=null;if(active())paintDecision();});
  document.addEventListener('taxi:v035-traffic-failed',()=>{decisionRoad=null;if(active())paintDecision();});
@@ -7311,12 +7308,12 @@ if(!training)evidenceCache.set(key,result);return result;
      const detail=document.createElement('div');detail.textContent='直線 約'+a.distance.toFixed(1)+'km／'+(a.distance<.05?'現在地付近':a.direction+'方面');
      row.append(title,detail);legend.append(row);
    });
-   add('circle',{cx:160,cy:160,r:8,fill:'#f4f8fb',stroke:'#163e55','stroke-width':3});
+   add('circle',{cx:160,cy:160,r:8,fill:'#398de2',stroke:'#ffffff','stroke-width':2});
    if(Number.isFinite(p.heading)){
      const q=mapProject(1.35,p.heading),l=mapProject(.64,p.heading-32),r=mapProject(.64,p.heading+32);
-     add('path',{d:'M '+q.x+' '+q.y+' L '+l.x+' '+l.y+' L 160 160 L '+r.x+' '+r.y+' Z',fill:'#fff',stroke:'#163e55','stroke-width':1.4});
+     add('path',{d:'M '+q.x+' '+q.y+' L '+l.x+' '+l.y+' L 160 160 L '+r.x+' '+r.y+' Z',fill:'#64efa5',stroke:'#163e55','stroke-width':1.4});
    }
-   const note=document.createElement('small');note.textContent='白：現在地'+(Number.isFinite(p.heading)?'・白矢印：端末GPS進行方向':'（進行方向未確認）');legend.prepend(note);
+   const note=document.createElement('small');note.textContent='青：現在地'+(Number.isFinite(p.heading)?'・緑矢印：端末GPS進行方向':'（進行方向未確認）');legend.prepend(note);
  }
  by('v0476CandidateMap').addEventListener('toggle',paintCandidateMap);
  // v0.5.26: score only the three legacy shortlisted areas; no new API calls.
@@ -7400,7 +7397,7 @@ if(!training)evidenceCache.set(key,result);return result;
   const data=incidentCache?.data;
   const message=!p?'新しいGPS・対象地域を確認／規制未確認':incidentBatch?'Workerで取得中…':data?decisionClock(data.source)+' 配信／現在地周辺 '+data.rows.filter(r=>!r.end||r.end>now).length+'件'+(data.unknown?'／詳細不明 '+data.unknown+'件':'')+(data.truncated?'／一部のみ':'')+'（0件でも通行可とは限りません）':incidentMessage||'未取得／通行可否は未確認';
   const label=message+(wait&&!incidentBatch?' ／ 再取得まで '+wait+'秒':'');if(incidentState.textContent!==label)incidentState.textContent=label;
-  const rows=data?.rows.filter(r=>!r.end||r.end>now)||[],key=JSON.stringify(rows);if(key===incidentPaintKey)return;incidentPaintKey=key;incidentRows.replaceChildren();
+  const rows=data?.rows.filter(r=>!r.end||r.end>now)||[],key=JSON.stringify(rows);const closed=rows.filter(r=>r.closed);const brief=!p?'GPS未確認':incidentBatch?'取得中':data?decisionClock(data.source)+' 規制等 '+rows.length+'件'+(closed.length?'／通行止め '+closed.length+'件':'')+(data.unknown||data.truncated?'／一部不明':'')+'（通行可否未保証）':incidentMessage||'規制未取得';const short=by('v0530IncidentShort');if(short.textContent!==brief)short.textContent=brief;short.classList.toggle('v0528-closed',closed.length>0);if(key===incidentPaintKey)return;incidentPaintKey=key;incidentRows.replaceChildren();
   for(const r of rows.slice(0,4)){const el=document.createElement('div');el.className='v0528-alert'+(r.closed?' v0528-closed':'');el.textContent=r.type+'｜'+r.place+'：'+r.detail;incidentRows.append(el);}
   if(rows.length>4){const el=document.createElement('small');el.textContent='ほか '+(rows.length-4)+'件（表示上限）';incidentRows.append(el);}
  }
@@ -7516,7 +7513,7 @@ if(!training)evidenceCache.set(key,result);return result;
    const sign=ev.adjustment>0.001?'実績加点':ev.adjustment<-.001?'実績減点':'実績補正なし（差なし又は標本不足）';
    explanation.textContent=periodNote(a,h)+'。'+evidence+' 評価範囲：'+ev.scope+'／'+ev.n+'件・'+ev.days+'日。平均単価 '+yen(ev.fare)+'、次乗車 '+valueUnit(ev.minutes,'分')+'／'+valueUnit(ev.distance,'km')+'（時間'+ev.gn+'・距離'+ev.kn+'区間'+(ev.unknown?'、迎C未確認あり':'')+'）。'+sign+'（中央値による補正：単価 '+ev.f.toFixed(2)+'／時間 '+ev.t.toFixed(2)+'／距離 '+ev.k.toFixed(2)+'、最終 '+ev.adjustment.toFixed(2)+'km相当）。幹線例：'+a.road+'。';
    desc.append(reason,explanation);card.append(row);
-   const details=document.createElement('details');details.className='v0524-candidate-details';const detailTitle=document.createElement('summary');detailTitle.textContent='評価根拠・過去実績';const scoreDetail=document.createElement('small');scoreDetail.className='v0526-breakdown';details.append(detailTitle,scoreDetail,desc,metric('平均売上／記録日',yen(history.meanSales),history.n?history.n+'件／'+history.days+'日':'明細なし'));card.append(details);
+   const details=document.createElement('details');details.className='v0524-candidate-details';const detailTitle=document.createElement('summary');detailTitle.textContent='評価根拠・過去実績';const scoreDetail=document.createElement('small');scoreDetail.className='v0526-breakdown';details.append(detailTitle,routeHint,scoreDetail,...Array.from(row.querySelectorAll('.v0459-cell')),desc,metric('平均売上／記録日',yen(history.meanSales),history.n?history.n+'件／'+history.days+'日':'明細なし'));card.append(details);
    if(night){
      const detail=document.createElement('div');detail.className='v0440-details';
      const enoughTime=ev.gn>=5&&ev.gdays>=3,enoughKm=ev.kn>=5&&ev.kdays>=3;
@@ -7837,4 +7834,102 @@ if(!training)evidenceCache.set(key,result);return result;
 #portraitGoV01 .v0528-closed{color:#ffb0a8;font-weight:700}
 #portraitGoV01 .v0528-transport{border:1px solid #456b81;border-radius:8px;margin-top:8px;padding:8px}
 #portraitGoV01 .v0528-transport summary{cursor:pointer;font-weight:700;color:#cce3f3}
-</style></body></html>
+</style>
+<style id="v0530OneScreenStyles">
+/* Layout only: no new network requests or storage changes. */
+#portraitGoV01 .v0459-heading{padding:3px 9px;margin-bottom:4px;gap:8px}
+#portraitGoV01 .v0459-heading strong,#portraitGoV01 #v0459Clock{font-size:17px}
+#portraitGoV01 .pg-primary{padding:6px 9px;margin-bottom:4px}
+#portraitGoV01 .pg-primary .v0459-location>div{gap:0}
+#portraitGoV01 .pg-primary .pg-line,#portraitGoV01 .pg-primary .pg-gps-stats{margin:2px 0;font-size:11px;line-height:1.25}
+#portraitGoV01 .pg-primary>details{font-size:11px;margin:1px 0}
+#portraitGoV01 #v0440GoPanel{padding:7px;margin-bottom:5px}
+#portraitGoV01 .v0440-title{padding:4px 8px;gap:5px}
+#portraitGoV01 .v0440-title strong{font-size:18px}
+#portraitGoV01 .v0440-title .v0440-small{font-size:10px}
+#portraitGoV01 .v0440-summary{margin:3px 0;line-height:1.25;font-size:11px}
+#portraitGoV01 .v0525-control{margin:3px 0;gap:5px}
+#portraitGoV01 .v0525-control button{min-height:36px;padding:5px 8px;font-size:12px}
+#portraitGoV01 .v0525-control #v0525RoadStatus{flex:1;min-width:160px;line-height:1.25}
+#portraitGoV01 .v0526-note{padding:4px 7px;margin:3px 0;font-size:11px;line-height:1.25}
+#portraitGoV01 .v0526-note>small{margin:2px 0;font-size:10px;line-height:1.2}
+#portraitGoV01 .v0526-note>details{font-size:11px;margin:1px 0}
+#portraitGoV01 .v0524-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:start;gap:7px}
+#portraitGoV01 #v0476CandidateMap{padding:6px; margin:0}
+#portraitGoV01 #v0476CandidateMap>summary{font-size:13px;line-height:1.25}
+#portraitGoV01 #v0476MapStatus{font-size:10px;margin:3px 0;line-height:1.25}
+#portraitGoV01 #v0476MapSvg{display:block;max-height:clamp(185px,27dvh,310px)!important}
+#portraitGoV01 #v0476MapLegend>div{display:none}
+#portraitGoV01 #v0476MapLegend>small{font-size:10px;line-height:1.2}
+#portraitGoV01 .v0530-map-caption{font-size:10px;margin:3px 0;line-height:1.25}
+#portraitGoV01 .v0440-list{gap:5px}
+#portraitGoV01 .v0459-candidate{padding:5px 6px;margin:0}
+#portraitGoV01 .v0459-candidate-row{display:block}
+#portraitGoV01 .v0459-candidate-row .v0440-candidate-head{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 5px;align-items:center}
+#portraitGoV01 .v0440-candidate-head .v0524-rank{grid-column:1;grid-row:1/4!important;font-size:19px}
+#portraitGoV01 .v0440-candidate-head strong{grid-column:2;grid-row:1;font-size:clamp(14px,2.05vw,20px);line-height:1.18}
+#portraitGoV01 .v0440-candidate-head .v0526-score{grid-column:3;grid-row:1;font-size:clamp(13px,1.8vw,19px);white-space:normal;text-align:right;line-height:1.15}
+#portraitGoV01 .v0440-candidate-head .v0440-distance{grid-column:2/-1;grid-row:2;font-size:11px;line-height:1.2}
+#portraitGoV01 .v0440-candidate-head .v0525-road{grid-column:2/-1;grid-row:3;font-size:13px;line-height:1.2}
+#portraitGoV01 .v0440-candidate-head .v0527-hint{grid-column:1/-1;grid-row:4;font-size:10px;line-height:1.2}
+#portraitGoV01 .v0524-candidate-details{margin:2px 0 0;font-size:11px}
+#portraitGoV01 .v0524-candidate-details>summary{padding:1px 0;line-height:1.2}
+#portraitGoV01 .v0524-candidate-details .v0459-cell{margin:4px 0}
+#portraitGoV01 .v0524-judgement{margin:5px 0;padding:5px 8px}
+#portraitGoV01 .v0524-judgement>strong{font-size:12px}
+#portraitGoV01 #v0524DecisionText{font-size:19px;margin:1px 0;line-height:1.2}
+#portraitGoV01 #v0524RoadHint{font-size:11px;margin:2px 0;line-height:1.25}
+#portraitGoV01 #v0471Decision{padding:5px 7px!important;margin:4px 0!important;line-height:1.25}
+#portraitGoV01 .v0530-traffic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:3px 0}
+#portraitGoV01 .v0530-traffic-grid>div{background:#112638;border:1px solid #456981;border-radius:5px;padding:4px 5px;font-size:11px;overflow-wrap:anywhere}
+#portraitGoV01 .v0530-traffic-grid b{color:#a8c7df;font-size:10px;display:block;margin-bottom:2px}
+#portraitGoV01 .v0530-traffic-details,#portraitGoV01 .v0530-incident-details{font-size:11px;margin:1px 0}
+#portraitGoV01 .v0528-incident{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px;margin:4px 0;padding:4px;font-size:11px}
+#portraitGoV01 .v0528-incident button{min-height:34px;padding:4px;font-size:11px}
+#portraitGoV01 .v0530-incident-details{grid-column:1/-1}
+#portraitGoV01 #v0471Decision>small{font-size:10px;display:block;line-height:1.2}
+#portraitGoV01 #v0475NightMode{padding:4px 7px;margin:3px 0;font-size:11px;line-height:1.25}
+#portraitGoV01 #v0475NightMode>strong{font-size:12px}
+#portraitGoV01 #v0475NightMode>small{display:none}
+#portraitGoV01 #v0475NightText{display:none}
+#portraitGoV01 .v0529-advice{margin:2px 0;padding:3px;font-size:11px;line-height:1.2}
+@media(max-width:540px){#portraitGoV01 .v0524-grid{grid-template-columns:1fr}#portraitGoV01 #v0476MapSvg{max-height:185px!important}#portraitGoV01 .v0528-incident{grid-template-columns:minmax(0,1fr) auto}#portraitGoV01 .v0528-incident>strong{grid-column:1/-1}#portraitGoV01 .v0530-map-caption{font-size:10px}}
+</style>
+
+<style id="v0530FitStyles">
+#portraitGoV01 .pg-primary .v0459-location{grid-template-columns:1.6fr 1fr .8fr auto;gap:6px;align-items:center}
+#portraitGoV01 .pg-primary .pg-head{padding:0!important;margin:0!important;border:0;background:none;display:flex;gap:4px;width:auto;flex-direction:row;align-items:center}
+#portraitGoV01 .pg-primary .pg-head>strong{display:none}
+#portraitGoV01 .pg-primary #v0459Clock{font-size:12px}
+#portraitGoV01 .pg-primary #pgRefresh{min-height:34px;padding:4px 7px;font-size:12px}
+#portraitGoV01 .v0530-gps-extra{display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin-top:3px}
+#portraitGoV01 .v0530-gps-extra>details{font-size:11px}
+#portraitGoV01 .v0530-gps-extra>details[open]{flex-basis:100%}
+#portraitGoV01 .v0526-note{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+#portraitGoV01 .v0526-note>details{flex:0 0 auto}
+#portraitGoV01 .v0526-note>details[open]{flex:1 1 100%}
+#portraitGoV01 .v0530-score-warning{font-size:10px;color:#bad1e2}
+#portraitGoV01 #v0475NightMode{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px}
+#portraitGoV01 #v0475NightMode[hidden]{display:none!important}
+#portraitGoV01 #v0475NightMode>details{font-size:10px}
+#portraitGoV01 #v0475NightMode>details[open]{grid-column:1/-1}
+#portraitGoV01 #v0475NightText{display:block}
+#portraitGoV01 .v0529-advice{margin:0;border:0;padding:1px}
+#portraitGoV01 #v0476MapSvg{max-height:clamp(155px,21dvh,235px)!important}
+#portraitGoV01 #v0476CandidateMap .v0530-map-caption{margin:2px 0;font-size:10px;line-height:1.15}
+#portraitGoV01 #v0476MapContent{gap:3px!important}
+#portraitGoV01 .v0440-candidate-head .v0524-rank{grid-row:1/4!important}
+#portraitGoV01 .v0524-candidate-details .v0527-hint{display:block;margin:3px 0;font-size:11px}
+#portraitGoV01 .v0459-candidate{line-height:1.2}
+#portraitGoV01 #v0471Decision>small{font-size:10px}
+#portraitGoV01 #v0471Decision .v0528-incident{margin:3px 0;gap:2px 5px}
+@media(max-width:540px){#portraitGoV01 .pg-primary .v0459-location{grid-template-columns:1.4fr 1fr .8fr}#portraitGoV01 .pg-primary .pg-head{grid-column:1/-1;justify-content:flex-end}#portraitGoV01 #v0475NightMode{grid-template-columns:1fr}#portraitGoV01 .v0530-traffic-grid{grid-template-columns:1fr 1fr 1fr}#portraitGoV01 #v0476MapSvg{max-height:170px!important}}
+</style>
+<style id="v0530FinalSpacing">
+body:has(#portraitGoV01.active)>header .tabs{padding-top:12px!important}
+#portraitGoV01 #v0476CandidateMap .v0530-map-caption{margin:2px 0!important}
+#portraitGoV01 .v0524-judgement{padding:5px 8px}
+#portraitGoV01 #v0471Decision>small{margin:1px 0}
+#portraitGoV01 .v0530-map-caption{overflow-wrap:anywhere}
+</style>
+</body></html>
