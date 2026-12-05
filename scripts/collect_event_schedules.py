@@ -150,9 +150,91 @@ def run(old,now,reader=download):
     except Exception as e:base.update(detail=f'{type(e).__name__}: {str(e)[:160]}・前回保持')
     return base
 
+# rc1t: CC BY municipal datasets, partial coverage only. Never infer end times or
+# publish personal contacts/descriptions. Existing Big Sight feed stays intact.
+SOURCES={
+ 'metro':('東京都総務局','https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_event.csv','https://catalog.data.metro.tokyo.lg.jp/dataset/t000003d0000000027'),
+ 'koto':('江東区','https://www.opendata.metro.tokyo.lg.jp/koto/131083_012_event.csv','https://spec.api.metro.tokyo.lg.jp/spec/t131083d0000000017-252a3033bb76c746c8ee30c24a3a2b5a-0'),
+ 'bunkyo':('文京区','https://www.city.bunkyo.lg.jp/documents/6059/131059_event.csv','https://spec.api.metro.tokyo.lg.jp/spec/t131059d0000000001-630186c15946c72991dddc3808cd46dc-0')}
+VENUES={
+ '東京ドーム':['東京ドーム','Tokyo Dome'], '日本武道館':['日本武道館','Nippon Budokan'],
+ '有明アリーナ':['有明アリーナ','Ariake Arena'], '東京ガーデンシアター':['東京ガーデンシアター','Tokyo Garden Theater','Tokyo Garden Theatre'],
+ '東京国際フォーラム':['東京国際フォーラム','Tokyo International Forum'], '国立競技場':['国立競技場','新国立競技場','Japan National Stadium'],
+ '代々木第一体育館':['代々木第一体育館','国立代々木競技場第一体育館','国立代々木競技場 第一体育館','Yoyogi National Gymnasium First Gymnasium']}
+def municipal_parse(raw,today):
+    for enc in ('utf-8-sig','cp932'):
+        try:txt=raw.decode(enc);break
+        except UnicodeError:continue
+    else:raise ValueError('encoding')
+    reader=csv.DictReader(io.StringIO(txt,newline='')); fields=reader.fieldnames or []
+    if not fields or len(fields)>100:raise ValueError('header')
+    def col(*names):return next((f for f in fields if key(f) in {key(n) for n in names}),None)
+    title=col('イベント名','イベント名称','名称','催事名','行事名'); venue=col('場所名称','場所・名称','開催場所','会場名','会場','開催場所名称','施設名'); start=col('開始日','開催開始日','開催日','開始年月日','開催年月日'); end=col('終了日','開催終了日','終了年月日'); st=col('開始時間','開始時刻','開催開始時間'); et=col('終了時間','終了時刻','開催終了時間')
+    if not all((title,venue,start)):raise ValueError('required columns missing')
+    def dval(v):
+        v=norm(v); m=re.fullmatch(r'(20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2}日?)(?:[ T]00:00(?::00)?)?',v);return date(m[1]) if m else None
+    out=[]; seen=set(); scanned=0
+    for row in reader:
+        scanned+=1
+        if scanned>15000:raise ValueError('row cap')
+        v=key(row.get(venue)); matches=[n for n,aliases in VENUES.items() if v in {key(a) for a in aliases}]
+        if len(matches)!=1:continue
+        name=norm(row.get(title)); a=dval(row.get(start)); end_raw=norm(row.get(end)) if end else ''; b=dval(end_raw) if end_raw else a
+        if not name or len(name)>240 or not a or not b or b<a or (b-a).days>90:raise ValueError('matched venue row invalid')
+        if b<today or a>today+dt.timedelta(days=90):continue
+        sa=clock(row.get(st)) if st else None; sb=clock(row.get(et)) if et else None
+        if a!=b:sa=sb=None
+        if not sa or not sb or sb<=sa:sb=None
+        ident=(matches[0],name,a,b,sa,sb)
+        if ident in seen:continue
+        seen.add(ident);out.append({'venue':matches[0],'title':name,'dayStart':a.isoformat(),'dayEnd':b.isoformat(),'start':sa,'end':sb})
+    if not scanned:raise ValueError('empty dataset')
+    if len(out)>200:raise ValueError('event cap')
+    return out,scanned
+
+def municipal_download(url):
+    from check_sales_notices import OPENER
+    try:raw,_=fetch('https://'+origin(url)+'/robots.txt',robots=True)
+    except urllib.error.HTTPError as e:
+        if e.code!=404:raise
+        raw='User-agent: *\nDisallow:'
+    if re.search(r'<\s*(html|!doctype|body|head)\b',raw,re.I):raise ValueError('robots format')
+    rp=urllib.robotparser.RobotFileParser();rp.parse(raw.splitlines())
+    if not rp.can_fetch(AGENT,url):raise PermissionError('robots excluded')
+    with OPENER.open(urllib.request.Request(url,headers={'User-Agent':AGENT,'Accept':'text/csv,text/plain,application/octet-stream'}),timeout=18) as r:
+        data=r.read(MAX+1)
+        if len(data)>MAX:raise ValueError('size')
+        return data
+
+def municipal_run(old,now,big,reader=municipal_download):
+    out={}; blocked_hosts={}
+    if big.get('retryNotBefore'):blocked_hosts[origin(URL)]=big['retryNotBefore']
+    previous=old.get('supplement',{}) if isinstance(old,dict) else {}
+    if not isinstance(previous,dict):previous={}
+    for sid,(label,url,cat) in SOURCES.items():
+        prior=previous.get(sid,{}) or {}; stamp=now.isoformat(timespec='seconds'); entry={'label':label,'catalog':cat,'checkedAt':stamp,'lastSuccessAt':prior.get('lastSuccessAt'),'state':'error','detail':'未取得','items':prior.get('items',[]) if isinstance(prior.get('items'),list) else []}
+        deadlines=[]
+        for candidate in (prior.get('retryNotBefore'),blocked_hosts.get(origin(url))):
+            try:
+                if candidate and dt.datetime.fromisoformat(candidate)>now:deadlines.append(candidate)
+            except (ValueError,TypeError):pass
+        if deadlines:
+            deadline=max(deadlines,key=dt.datetime.fromisoformat);entry.update(state='deferred',detail='429 再取得保留',retryNotBefore=deadline);out[sid]=entry;print('municipal',sid,entry['state'],entry['detail']);continue
+        try:
+            items,n=municipal_parse(reader(url),now.date());entry.update(state='ok',detail=f'{n}行照合・一致{len(items)}件（網羅性なし）',lastSuccessAt=stamp,items=items)
+        except urllib.error.HTTPError as e:
+            entry.update(detail=f'HTTP {e.code}・前回保持')
+            if e.code==429:
+                deadline=retry_date(stamp,e.headers.get('Retry-After') if e.headers else None);entry['retryNotBefore']=deadline;blocked_hosts[origin(url)]=deadline
+        except PermissionError:entry.update(state='blocked',detail='robots.txt 対象外・前回保持')
+        except Exception as e:entry.update(detail=f'{type(e).__name__}・形式/通信未確認・前回保持')
+        out[sid]=entry;print('municipal',sid,entry['state'],entry['detail'])
+    return out
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--baseline',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
     try:old=json.loads(a.baseline.read_text()) if a.baseline else {}
     except (OSError,ValueError):old={}
-    d=run(old,dt.datetime.now(JST));a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); print(d['state'],d['detail'],'items',len(d['items']))
+    now=dt.datetime.now(JST);d=run(old,now);d['supplement']=municipal_run(old,now,d);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); print(d['state'],d['detail'],'items',len(d['items']))
 if __name__=='__main__':main()
