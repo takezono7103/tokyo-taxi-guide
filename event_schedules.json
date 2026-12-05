@@ -3,10 +3,755 @@
   "source": "tokyo-bigsight-ccby",
   "url": "https://www.opendata.metro.tokyo.lg.jp/tokyobigsight/tokyobigsighteventinformation.csv",
   "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0",
-  "checkedAt": "2026-12-05T18:06:25+09:00",
-  "lastSuccessAt": null,
-  "modifiedAt": null,
-  "state": "error",
-  "detail": "ValueError: CSV column names unrecognized; see CSV_DIAGNOSTIC in Actions log・前回保持",
-  "items": []
+  "checkedAt": "2026-12-05T18:11:36+09:00",
+  "lastSuccessAt": "2026-12-05T18:11:36+09:00",
+  "modifiedAt": "2026-11-30T09:52:41+09:00",
+  "state": "ok",
+  "detail": "CSV取得・形式検証成功（開催実施未確認）",
+  "items": [
+    {
+      "title": "BEYOND SDGs エコプロ 2026",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第11回 JAPAN BUILD TOKYO -建築・土木・不動産の先端技術展-",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第11回 建材・設備 EXPO [東京]",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第11回 スマートビルディング EXPO [東京]",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第9回 建物リニューアルEXPO [東京]",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第9回 スマートホーム?EXPO [東京]",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第7回 不動産テックEXPO [東京]",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第6回 建設DX展 [東京]",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第4回 建物の脱炭素 EXPO [東京] -GX BUILD-",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第2回 建設現場イノベーション展 [東京]",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第2回 住宅DX展 [東京]",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第1回 マンション経営・管理支援 EXPO [東京]",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "COMNEXT  第4回[次世代]通信技術&ソリューション展",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第1回 リモートオペレーションEXPO ―遠隔操作・監視・作業サポートの総合展―",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第1回 ホスピタリティテックEXPO",
+      "dayStart": "2026-12-02",
+      "dayEnd": "2026-12-04",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:30 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "I・Doll VOL.78",
+      "dayStart": "2026-12-05",
+      "dayEnd": "2026-12-05",
+      "start": "11:30",
+      "end": "16:30",
+      "hours": "11:30-16:30"
+    },
+    {
+      "title": "2026“よい仕事おこし”フェア",
+      "dayStart": "2026-12-08",
+      "dayEnd": "2026-12-09",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "SEMICON Japan 2026",
+      "dayStart": "2026-12-09",
+      "dayEnd": "2026-12-11",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "Wellness Tokyo 2026",
+      "dayStart": "2026-12-09",
+      "dayEnd": "2026-12-11",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "インターンシップ&キャリア発見EXPO",
+      "dayStart": "2026-12-12",
+      "dayEnd": "2026-12-12",
+      "start": "12:00",
+      "end": "17:00",
+      "hours": "12:00-17:00"
+    },
+    {
+      "title": "体験型!インターンシップ&キャリアフェスタ",
+      "dayStart": "2026-12-12",
+      "dayEnd": "2026-12-12",
+      "start": "11:00",
+      "end": "18:30",
+      "hours": "11:00-18:30"
+    },
+    {
+      "title": "Startup JAPAN EXPO 2026【冬】",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-17",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "Eight EXPO 2026 冬",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-17",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00"
+    },
+    {
+      "title": "【SDX 2026 冬】第7回 営業DX 比較・導入展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-17",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00"
+    },
+    {
+      "title": "【AI-PAX 2026 冬】第4回 AIの実践的な活用展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-17",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00"
+    },
+    {
+      "title": "【MSX 2026 冬】第7回 マーケソリューション 比較・導入展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-17",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00"
+    },
+    {
+      "title": "【PHAISE 2026 冬】第1回 フィジカルAI 実装戦略展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-17",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00"
+    },
+    {
+      "title": "【AI-SEM 2026 冬】第1回 製造AX 導入・推進展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-17",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00"
+    },
+    {
+      "title": "【AI-SEL 2026 冬】第1回 物流AX 導入・推進展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-17",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00"
+    },
+    {
+      "title": "東京ケアウィーク’26",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "9:30-17:00"
+    },
+    {
+      "title": "第13回CareTEX東京26【冬】(東京ケアウィーク’26内)",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "9:30-17:00"
+    },
+    {
+      "title": "第10回Careテクノロジー東京’26(東京ケアウィーク’26内)",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "9:30-17:00"
+    },
+    {
+      "title": "第10回ヘルスケアJAPAN東京26(東京ケアウィーク’26内)",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "9:30-17:00"
+    },
+    {
+      "title": "第8回からだケアEXPO東京26(東京ケアウィーク’26内)",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "9:30-17:00"
+    },
+    {
+      "title": "ケアフード展(CareTEX東京26内)",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "9:30-17:00"
+    },
+    {
+      "title": "障害福祉サービス展(CareTEX東京26内)",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "9:30-17:00"
+    },
+    {
+      "title": "nano tech 第26回国際ナノテクノロジー総合展・技術会議",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "SURTECH 表面技術要素展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "MEMSセンシング&ネットワークシステム展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "CONVERTECH",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "新機能性材料展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "グリーンマテリアル",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "3DECOtech",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "WELL-BEING TECHNOLOGY",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "ENEX2027 第51回地球環境とエネルギーの調和展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第21回再生可能エネルギー世界展示会&フォーラム",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "Offshore Tech Japan 海洋産業技術展",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "TCT Japan -3Dプリンティング & AM技術の総合展-",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "InterAqua(第18回水ソシューション総合展)",
+      "dayStart": "2026-12-16",
+      "dayEnd": "2026-12-18",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "DOZEN ROSE FES 2026",
+      "dayStart": "2026-12-20",
+      "dayEnd": "2026-12-20",
+      "start": null,
+      "end": null,
+      "hours": "時間未定/Time not fixed"
+    },
+    {
+      "title": "令和8年度TOKYO障害者マッチング応援フェスタ",
+      "dayStart": "2026-12-22",
+      "dayEnd": "2026-12-23",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "TOKYO DIGICONX (第4回TOKYO XR・メタバース&コンテンツビジネスワールド)",
+      "dayStart": "2027-01-13",
+      "dayEnd": "2027-01-15",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "経営・営業・マーケティング向けAI展示会【イプロスAI 2027 冬】",
+      "dayStart": "2027-01-27",
+      "dayEnd": "2027-01-29",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第41回 ネプコンジャパン",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第41回 インターネプコン ジャパン -エレクトロニクス 製造・実装展-",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第41回 エレクトロテスト ジャパン -エレクトロニクス検査・試験・測定展-",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第28回 半導体・センサ パッケージング展 -半導体後工程の専門展(ISP)-",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第28回 プリント配線板 EXPO -PWB2027-",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第28回 電子部品・材料 EXPO",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第17回 微細加工 EXPO",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第4回 パワーデバイス&モジュール EXPO",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第1回 EMS/設計受託 EXPO",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第17回 COSME Week [東京]",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第17回 化粧品開発展 [東京]",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第15回 国際化粧品展 [東京]",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第6回 化粧品マーケティング EXPO [東京]",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第5回 ヘアケア EXPO [東京]",
+      "dayStart": "2027-02-17",
+      "dayEnd": "2027-02-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "キャリタス就活フォーラム",
+      "dayStart": "2027-02-20",
+      "dayEnd": "2027-02-20",
+      "start": "11:00",
+      "end": "17:00",
+      "hours": "11:00-17:00"
+    },
+    {
+      "title": "ラブリーにゃんフェスタin東京2027",
+      "dayStart": "2027-02-20",
+      "dayEnd": "2027-02-21",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "VALENTINE ROSE FES 2027",
+      "dayStart": "2027-02-21",
+      "dayEnd": "2027-02-21",
+      "start": null,
+      "end": null,
+      "hours": "時間未定/Time not fixed"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "東京インターナショナル・ギフト・ショー春2027 第21回LIFE×DESIGN",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "LIVING&DESIGN2027",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第41回グルメショー春2027",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103東京インターナショナル・ギフト・ショー春2027 ヤングファッション&キッズスタッフフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 ベビー&キッズフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 ステーショナリー&ペーパーグッズフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 アニメ・コミック&キャラクターライセンスフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-24",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 生活雑貨フェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 おしゃれ雑貨&レザーグッズフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 ビューティー&コスメティックフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 アパレルファッションフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 ファッションアクセサリーフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 ホームファニシング&デコラティブフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 フラワー・グリーン&ガーデングッズフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 香りの商品フェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 Ethical Styleフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第103回東京インターナショナル・ギフト・ショー春2027 インポートギフトフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "東京インターナショナル・ギフト・ショー春2027 第21回LIFEXDESIGN アクティブデザイン&クラフトフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "東京インターナショナル・ギフト・ショー春2027 第21回LIFEXDESIGN 伝統とmodernの日本ブランドフェア",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "東京インターナショナル・ギフト・ショー春2027 第21回LIFEXDESIGN リノベーションゾーン",
+      "dayStart": "2027-02-24",
+      "dayEnd": "2027-02-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "第10回 資産運用EXPO【春】",
+      "dayStart": "2027-02-26",
+      "dayEnd": "2027-02-28",
+      "start": null,
+      "end": null,
+      "hours": "10:00-18:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "株フェス - 第1回 IR・株式投資フェス [東京] -",
+      "dayStart": "2027-02-26",
+      "dayEnd": "2027-02-27",
+      "start": null,
+      "end": null,
+      "hours": "時間未定/Time not fixed"
+    }
+  ]
 }
