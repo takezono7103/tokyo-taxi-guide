@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "checkedDate": "2026-12-05",
+  "items": [
+    {
+      "kind": "road",
+      "title": "小菅JCT付近・車線規制",
+      "area": "6号三郷線 上り",
+      "start": "2026-12-05T08:00:00+09:00",
+      "end": "2026-12-05T16:00:00+09:00",
+      "source": "https://www.shutoko.jp/control/large-scale/?sType=0",
+      "note": "工事予定。実施・通行可否は公式で再確認。"
+    },
+    {
+      "kind": "road",
+      "title": "生麦JCT→大黒JCT・本線通行止め",
+      "area": "5号大黒線 下り",
+      "start": "2026-12-05T21:00:00+09:00",
+      "end": "2026-12-06T10:00:00+09:00",
+      "source": "https://www.shutoko.jp/control/large-scale/?sType=0",
+      "note": "工事予定。実施・通行可否は公式で再確認。"
+    },
+    {
+      "kind": "road",
+      "title": "小菅JCT付近・車線規制",
+      "area": "6号三郷線 上り",
+      "start": "2026-12-06T08:00:00+09:00",
+      "end": "2026-12-06T16:00:00+09:00",
+      "source": "https://www.shutoko.jp/control/large-scale/?sType=0",
+      "note": "工事予定。実施・通行可否は公式で再確認。"
+    },
+    {
+      "kind": "road",
+      "title": "小菅JCT付近・車線規制",
+      "area": "6号三郷線 下り",
+      "start": "2026-12-06T07:00:00+09:00",
+      "end": "2026-12-06T16:00:00+09:00",
+      "source": "https://www.shutoko.jp/control/large-scale/?sType=0",
+      "note": "工事予定。実施・通行可否は公式で再確認。"
+    },
+    {
+      "kind": "road",
+      "title": "三宅坂JCT通行止め",
+      "area": "4号新宿線 上り→都心環状線 内回り",
+      "start": "2026-12-08T22:00:00+09:00",
+      "end": "2026-12-09T05:00:00+09:00",
+      "source": "https://www.shutoko.jp/control/large-scale/?sType=0",
+      "note": "工事予定。実施・通行可否は公式で再確認。"
+    },
+    {
+      "kind": "road",
+      "title": "大橋JCT通行止め",
+      "area": "3号渋谷線 下り→中央環状線 内・外回り",
+      "start": "2026-12-09T20:00:00+09:00",
+      "end": "2026-12-10T06:00:00+09:00",
+      "source": "https://www.shutoko.jp/control/large-scale/?sType=0",
+      "note": "工事予定。実施・通行可否は公式で再確認。"
+    },
+    {
+      "kind": "road",
+      "title": "西新宿JCT通行止め",
+      "area": "4号新宿線 上り→中央環状線 内・外回り",
+      "start": "2026-12-10T21:00:00+09:00",
+      "end": "2026-12-11T06:00:00+09:00",
+      "source": "https://www.shutoko.jp/control/large-scale/?sType=0",
+      "note": "工事予定。実施・通行可否は公式で再確認。"
+    },
+    {
+      "kind": "event",
+      "title": "YOASOBI 公演",
+      "area": "東京ドーム・水道橋",
+      "start": "2026-12-05T18:00:00+09:00",
+      "end": null,
+      "source": "https://www.tokyo-dome.co.jp/dome/event",
+      "note": "開演時刻。終演時刻は公式掲載未確認。"
+    },
+    {
+      "kind": "event",
+      "title": "YOASOBI 公演",
+      "area": "東京ドーム・水道橋",
+      "start": "2026-12-06T17:00:00+09:00",
+      "end": null,
+      "source": "https://www.tokyo-dome.co.jp/dome/event",
+      "note": "開演時刻。終演時刻は公式掲載未確認。"
+    },
+    {
+      "kind": "event",
+      "title": "Number_i 公演",
+      "area": "東京ドーム・水道橋",
+      "start": "2026-12-09T18:30:00+09:00",
+      "end": null,
+      "source": "https://www.tokyo-dome.co.jp/dome/event",
+      "note": "開演時刻。終演時刻は公式掲載未確認。"
+    },
+    {
+      "kind": "event",
+      "title": "Number_i 公演",
+      "area": "東京ドーム・水道橋",
+      "start": "2026-12-10T18:30:00+09:00",
+      "end": null,
+      "source": "https://www.tokyo-dome.co.jp/dome/event",
+      "note": "開演時刻。終演時刻は公式掲載未確認。"
+    },
+    {
+      "kind": "go",
+      "title": "東京の一部地域で同方向の同乗を許容する優先手配を開始",
+      "area": "東京都内対象エリア",
+      "start": "2026-09-01T00:00:00+09:00",
+      "end": null,
+      "source": "https://go.goinc.jp/news/162",
+      "note": "9月1日公表。現在の対象・乗務員側の取扱いは公式・所属会社で確認。"
+    }
+  ]
+}
