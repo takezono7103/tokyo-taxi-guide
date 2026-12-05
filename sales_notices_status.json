@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-05T17:18:25+09:00",
+  "mode": "change-monitor-only",
+  "sources": {
+    "road": {
+      "url": "https://www.shutoko.jp/control/large-scale/",
+      "state": "error",
+      "attemptedAt": "2026-12-05T16:58:22+09:00",
+      "lastSuccessAt": null,
+      "fingerprint": null,
+      "fingerprintUrl": "https://www.shutoko.jp/control/large-scale/?sType=0",
+      "detail": "HTTP 429：再取得保留（2026-12-07T16:58:22+09:00以降）・公式で手動確認",
+      "httpStatus": 429,
+      "stage": "robots.txt",
+      "retryNotBefore": "2026-12-07T16:58:22+09:00"
+    },
+    "event": {
+      "url": "https://www.tokyo-dome.co.jp/dome/event",
+      "state": "same",
+      "attemptedAt": "2026-12-05T17:18:25+09:00",
+      "lastSuccessAt": "2026-12-05T17:18:25+09:00",
+      "fingerprint": "544bb8d7eca1b49971c5115922c81936121955d15e4dd744cc4bd5b5f40963cb",
+      "fingerprintUrl": "https://www.tokyo-dome.co.jp/dome/event",
+      "detail": "ページ可視テキストの比較。予定内容の確認ではない"
+    },
+    "go": {
+      "url": "https://go.goinc.jp/news",
+      "state": "same",
+      "attemptedAt": "2026-12-05T17:18:25+09:00",
+      "lastSuccessAt": "2026-12-05T17:18:25+09:00",
+      "fingerprint": "fb27cd7b301f1c942572873a4a6e0790933e1b100567f8a34fcb28ad0d33002e",
+      "fingerprintUrl": "https://go.goinc.jp/news",
+      "detail": "ページ可視テキストの比較。予定内容の確認ではない"
+    }
+  }
+}
