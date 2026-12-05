@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source": "tokyo-bigsight-ccby",
+  "url": "https://www.opendata.metro.tokyo.lg.jp/tokyobigsight/tokyobigsighteventinformation.csv",
+  "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0",
+  "checkedAt": "2026-12-05T18:02:39+09:00",
+  "lastSuccessAt": null,
+  "modifiedAt": null,
+  "state": "error",
+  "detail": "ValueError: CSV column names unrecognized・前回保持",
+  "items": []
+}
