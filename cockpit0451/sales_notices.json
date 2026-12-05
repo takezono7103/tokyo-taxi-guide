@@ -109,6 +109,51 @@
       "end": null,
       "source": "https://go.goinc.jp/news/162",
       "note": "9月1日公表。現在の対象・乗務員側の取扱いは公式・所属会社で確認。"
+    },
+    {
+      "kind": "event",
+      "title": "矢沢永吉 公演",
+      "area": "日本武道館・九段下・神保町",
+      "start": "2026-12-06T17:00:00+09:00",
+      "end": null,
+      "source": "https://www.nipponbudokan.or.jp/event/",
+      "note": "2026-12-05公式掲載の開始予定。終了時刻未確認。変更は公式で再確認。"
+    },
+    {
+      "kind": "event",
+      "title": "マカロニえんぴつ 公演",
+      "area": "有明アリーナ・有明・豊洲",
+      "start": "2026-12-06T16:30:00+09:00",
+      "end": null,
+      "source": "https://ariake-arena.tokyo/event/",
+      "note": "2026-12-05公式掲載の開始予定。終了時刻未確認。変更は公式で再確認。"
+    },
+    {
+      "kind": "event",
+      "title": "なとり 公演",
+      "area": "東京ガーデンシアター・有明",
+      "start": "2026-12-06T16:00:00+09:00",
+      "end": null,
+      "source": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/4423/",
+      "note": "2026-12-05公式掲載の開始予定。終了時刻未確認。変更は公式で再確認。"
+    },
+    {
+      "kind": "event",
+      "title": "大学ラグビー 早稲田大学対明治大学",
+      "area": "国立競技場・外苑前・千駄ヶ谷",
+      "start": "2026-12-06T14:00:00+09:00",
+      "end": null,
+      "source": "https://jns-e.com/calendar/",
+      "note": "2026-12-05公式掲載の開始予定。終了時刻未確認。変更は公式で再確認。"
+    },
+    {
+      "kind": "event",
+      "title": "東京グレートベアーズ対ヴォレアス北海道",
+      "area": "代々木第一体育館・原宿・渋谷",
+      "start": "2026-12-06T14:05:00+09:00",
+      "end": null,
+      "source": "https://www.jpnsport.go.jp/yoyogi/event/1st.html",
+      "note": "2026-12-05公式掲載の開始予定。終了時刻未確認。変更は公式で再確認。"
     }
   ]
 }
