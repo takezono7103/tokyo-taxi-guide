@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Official page change monitor 1.1. Metadata only; reviewed notices untouched."""
+"""Official page change monitor 1.2. Metadata only; reviewed notices untouched."""
 import argparse
 import datetime as dt
 import hashlib
+import email.utils
 import json
 import pathlib
 import re
@@ -91,7 +92,30 @@ def fingerprint(html, key):
         raise ValueError('首都高の対象ページ見出し未確認')
     return hashlib.sha256(txt.encode()).hexdigest()
 
+def retry_date(now, header):
+    t = dt.datetime.fromisoformat(now)
+    minimum = t + dt.timedelta(hours=48)
+    try:
+        if header and header.strip().isdigit():
+            requested = t + dt.timedelta(seconds=int(header))
+        elif header:
+            requested = email.utils.parsedate_to_datetime(header)
+            if requested.tzinfo is None:
+                requested = requested.replace(tzinfo=dt.timezone.utc)
+        else:
+            requested = minimum
+        return max(minimum, requested).astimezone(JST).isoformat(timespec='seconds')
+    except (ValueError, TypeError, OverflowError):
+        return minimum.isoformat(timespec='seconds')
+
 def inspect(key, url, old, now, reader=fetch):
+    try:
+        if old.get('httpStatus') == 429 and old.get('url') == url:
+            retry = old.get('retryNotBefore') or retry_date(old['attemptedAt'], None)
+            if dt.datetime.fromisoformat(retry) > dt.datetime.fromisoformat(now):
+                return {**old, 'retryNotBefore': retry, 'state': 'error', 'detail': 'HTTP 429：再取得保留（' + retry + '以降）・公式で手動確認'}
+    except (KeyError, ValueError, TypeError):
+        pass
     result = {'url': url, 'state': 'error', 'attemptedAt': now,
               'lastSuccessAt': old.get('lastSuccessAt'), 'fingerprint': old.get('fingerprint'),
               'fingerprintUrl': old.get('fingerprintUrl') or old.get('url'),
@@ -126,10 +150,12 @@ def inspect(key, url, old, now, reader=fetch):
     except urllib.error.HTTPError as e:
         result['httpStatus'] = e.code
         result['stage'] = stage
+        if e.code == 429:
+            result['retryNotBefore'] = retry_date(now, e.headers.get('Retry-After') if e.headers else None)
         if e.code in (401, 403, 451):
             result.update(state='blocked', detail=f'{stage} HTTP {e.code}：アクセス制限・手動確認')
         else:
-            result['detail'] = f'{stage} HTTP {e.code}：取得失敗・手動確認'
+            result['detail'] = f'{stage} HTTP {e.code}：取得失敗・手動確認' + ('／再取得は ' + result['retryNotBefore'] + ' 以降' if e.code == 429 else '')
     except PermissionError:
         result.update(state='blocked', stage=stage, detail='robots.txt により転送先も自動確認対象外・手動確認')
     except Exception as e:
