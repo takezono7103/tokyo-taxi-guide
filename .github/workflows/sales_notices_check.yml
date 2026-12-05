@@ -1,0 +1,90 @@
+name: Sales notices daily check
+on:
+  schedule:
+    - cron: '0 20 * * *' # 05:00 JST next day
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sales-notices-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: .notice-cache
+          key: notice-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: notice-baseline-
+      - name: Compare official pages
+        run: |
+          python3 scripts/check_sales_notices.py --baseline .notice-cache/sales_notices_status.json
+          mkdir -p .notice-cache
+          cp cockpit0451/sales_notices_status.json .notice-cache/
+      - uses: actions/cache/save@v4
+        with:
+          path: .notice-cache
+          key: notice-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Save status JSON for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: sales-notices-status
+          path: cockpit0451/sales_notices_status.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Summarize results
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open('cockpit0451/sales_notices_status.json'))
+          print('## Official page change monitor')
+          print('Checked:', d['checkedAt'])
+          for k,v in d['sources'].items(): print(f"- {k}: {v['state']} — {v['detail']}")
+          print('\nNo reviewed schedule data was changed. Download artifact and upload status JSON only after review.')
+          PY
+
+  review-pr:
+    if: ${{ vars.SALES_NOTICES_REVIEW_PR == 'true' }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: sales-notices-status
+          path: /tmp/notice-report
+      - name: Open or update review PR for status only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          BRANCH=automation/sales-notices-status
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch origin "$BRANCH"
+            git switch -c "$BRANCH" FETCH_HEAD
+            git fetch origin "$BASE"
+            # Never repurpose a branch containing non-status changes.
+            test -z "$(git diff --name-only FETCH_HEAD...HEAD | grep -vx 'cockpit0451/sales_notices_status.json' || true)"
+            git merge --no-edit -X ours FETCH_HEAD
+          else
+            git switch -c "$BRANCH"
+          fi
+          cp /tmp/notice-report/sales_notices_status.json cockpit0451/sales_notices_status.json
+          git add -- cockpit0451/sales_notices_status.json
+          if ! git diff --cached --quiet; then git commit -m 'Update official page monitor status'; fi
+          git push origin "HEAD:refs/heads/$BRANCH"
+          if [ -z "$(gh pr list --state open --head "$BRANCH" --base "$BASE" --json number --jq '.[0].number // empty')" ]; then
+            gh pr create --base "$BASE" --head "$BRANCH" --title 'Review official page monitor status' --body 'Status metadata only. Review official notices separately. No schedule content or checkedDate was modified.'
+          fi
