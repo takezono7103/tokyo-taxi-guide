@@ -3,8 +3,8 @@
   "source": "tokyo-bigsight-ccby",
   "url": "https://www.opendata.metro.tokyo.lg.jp/tokyobigsight/tokyobigsighteventinformation.csv",
   "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0",
-  "checkedAt": "2026-12-05T18:11:36+09:00",
-  "lastSuccessAt": "2026-12-05T18:11:36+09:00",
+  "checkedAt": "2026-12-05T18:38:26+09:00",
+  "lastSuccessAt": "2026-12-05T18:38:26+09:00",
   "modifiedAt": "2026-11-30T09:52:41+09:00",
   "state": "ok",
   "detail": "CSV取得・形式検証成功（開催実施未確認）",
@@ -753,5 +753,34 @@
       "end": null,
       "hours": "時間未定/Time not fixed"
     }
-  ]
+  ],
+  "supplement": {
+    "metro": {
+      "label": "東京都総務局",
+      "catalog": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000003d0000000027",
+      "checkedAt": "2026-12-05T18:38:26+09:00",
+      "lastSuccessAt": "2026-12-05T18:38:26+09:00",
+      "state": "ok",
+      "detail": "29行照合・一致0件（網羅性なし）",
+      "items": []
+    },
+    "koto": {
+      "label": "江東区",
+      "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t131083d0000000017-252a3033bb76c746c8ee30c24a3a2b5a-0",
+      "checkedAt": "2026-12-05T18:38:26+09:00",
+      "lastSuccessAt": "2026-12-05T18:38:26+09:00",
+      "state": "ok",
+      "detail": "337行照合・一致0件（網羅性なし）",
+      "items": []
+    },
+    "bunkyo": {
+      "label": "文京区",
+      "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t131059d0000000001-630186c15946c72991dddc3808cd46dc-0",
+      "checkedAt": "2026-12-05T18:38:26+09:00",
+      "lastSuccessAt": null,
+      "state": "error",
+      "detail": "HTTP 404・前回保持",
+      "items": []
+    }
+  }
 }
