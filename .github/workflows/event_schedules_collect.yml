@@ -1,0 +1,77 @@
+name: Event schedules daily collect
+on:
+  schedule:
+    - cron: '15 20 * * *' # 05:15 JST
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: event-schedules-collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read previous feed
+        run: |
+          set -euo pipefail
+          REF=refs/heads/automation/event-schedule-public
+          if git ls-remote --exit-code --heads origin "$REF" >/dev/null; then
+            git fetch --no-tags origin "$REF"
+            git show FETCH_HEAD:event_schedules.json > /tmp/previous-events.json
+          else
+            rc=$?
+            test "$rc" = 2
+          fi
+      - name: Collect permitted open data
+        shell: bash
+        run: python3 scripts/collect_event_schedules.py --baseline /tmp/previous-events.json --output /tmp/events/event_schedules.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: event-schedules
+          path: /tmp/events/event_schedules.json
+          if-no-files-found: error
+          retention-days: 14
+  publish-events:
+    if: ${{ github.ref_name == github.event.repository.default_branch }}
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: event-schedules
+          path: /tmp/events
+      - name: Publish separate event feed only
+        run: |
+          set -euo pipefail
+          REF=refs/heads/automation/event-schedule-public
+          FILE=/tmp/events/event_schedules.json
+          python3 - <<'PY2'
+          import json,pathlib
+          p=pathlib.Path('/tmp/events/event_schedules.json'); assert p.stat().st_size<500000
+          d=json.loads(p.read_text()); assert d['schema']==1 and d['source']=='tokyo-bigsight-ccby' and len(d['items'])<=500
+          assert d['state'] in ('ok','error','blocked','deferred')
+          PY2
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w "$FILE")
+          tree=$(printf '100644 blob %s\tevent_schedules.json\n' "$blob" | git mktree)
+          parent=()
+          if git ls-remote --exit-code --heads origin "$REF" >/dev/null; then
+            git fetch --no-tags origin "$REF"
+            old=$(git rev-parse FETCH_HEAD)
+            test "$(git ls-tree -r --name-only "$old")" = event_schedules.json
+            parent=(-p "$old")
+          else
+            rc=$?
+            test "$rc" = 2
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Update public open-data event feed')
+          git push origin "$commit:$REF"
+          echo 'Only event_schedules.json published; main and sales_notices.json unchanged.' >> "$GITHUB_STEP_SUMMARY"
