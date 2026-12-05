@@ -155,12 +155,13 @@ def run(old,now,reader=download):
 SOURCES={
  'metro':('東京都総務局','https://www.opendata.metro.tokyo.lg.jp/suisyoudataset/130001_event.csv','https://catalog.data.metro.tokyo.lg.jp/dataset/t000003d0000000027'),
  'koto':('江東区','https://www.opendata.metro.tokyo.lg.jp/koto/131083_012_event.csv','https://spec.api.metro.tokyo.lg.jp/spec/t131083d0000000017-252a3033bb76c746c8ee30c24a3a2b5a-0'),
- 'bunkyo':('文京区','https://www.city.bunkyo.lg.jp/documents/6059/131059_event.csv','https://spec.api.metro.tokyo.lg.jp/spec/t131059d0000000001-630186c15946c72991dddc3808cd46dc-0')}
+ 'bunkyo':('文京区','https://www.city.bunkyo.lg.jp/documents/9212/131059_event.csv','https://spec.api.metro.tokyo.lg.jp/spec/t131059d0000000001-630186c15946c72991dddc3808cd46dc-0'),
+ 'chuo':('中央区','https://www.city.chuo.lg.jp/documents/984/event.csv','https://spec.api.metro.tokyo.lg.jp/spec/t131024d0000000041-e5e6d00248bbe97738bfb80d0d3d3e00-0?lang=en')}
 VENUES={
  '東京ドーム':['東京ドーム','Tokyo Dome'], '日本武道館':['日本武道館','Nippon Budokan'],
  '有明アリーナ':['有明アリーナ','Ariake Arena'], '東京ガーデンシアター':['東京ガーデンシアター','Tokyo Garden Theater','Tokyo Garden Theatre'],
- '東京国際フォーラム':['東京国際フォーラム','Tokyo International Forum'], '国立競技場':['国立競技場','新国立競技場','Japan National Stadium'],
- '代々木第一体育館':['代々木第一体育館','国立代々木競技場第一体育館','国立代々木競技場 第一体育館','Yoyogi National Gymnasium First Gymnasium']}
+ '東京国際フォーラム':['東京国際フォーラム','Tokyo International Forum',*[f'東京国際フォーラム ホール{x}' for x in 'ABCDE'],*[f'東京国際フォーラムホール{x}' for x in 'ABCDE']], '国立競技場':['国立競技場','新国立競技場','Japan National Stadium'],
+ '代々木第一体育館':['代々木第一体育館','国立代々木競技場第一体育館','国立代々木競技場 第一体育館','代々木競技場第一体育館','代々木競技場 第一体育館','Yoyogi National Gymnasium First Gymnasium']}
 def municipal_parse(raw,today):
     for enc in ('utf-8-sig','cp932'):
         try:txt=raw.decode(enc);break
@@ -169,19 +170,20 @@ def municipal_parse(raw,today):
     reader=csv.DictReader(io.StringIO(txt,newline='')); fields=reader.fieldnames or []
     if not fields or len(fields)>100:raise ValueError('header')
     def col(*names):return next((f for f in fields if key(f) in {key(n) for n in names}),None)
-    title=col('イベント名','イベント名称','名称','催事名','行事名'); venue=col('場所名称','場所・名称','開催場所','会場名','会場','開催場所名称','施設名'); start=col('開始日','開催開始日','開催日','開始年月日','開催年月日'); end=col('終了日','開催終了日','終了年月日'); st=col('開始時間','開始時刻','開催開始時間'); et=col('終了時間','終了時刻','開催終了時間')
+    title=col('イベント名','イベント名称','名称','催事名','行事名'); venue=col('場所名称','場所・名称','開催場所','会場名','会場','開催場所名称','施設名','場所','会場名称','場所名'); start=col('開始日','開催開始日','開催日','開始年月日','開催年月日','開催日（開始）','開催期間（開始）'); end=col('終了日','開催終了日','終了年月日','開催日（終了）','開催期間（終了）'); st=col('開始時間','開始時刻','開催開始時間'); et=col('終了時間','終了時刻','開催終了時間')
     if not all((title,venue,start)):raise ValueError('required columns missing')
     def dval(v):
         v=norm(v); m=re.fullmatch(r'(20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2}日?)(?:[ T]00:00(?::00)?)?',v);return date(m[1]) if m else None
-    out=[]; seen=set(); scanned=0
+    out=[]; seen=set(); scanned=0; relevant=0; outdated=0
     for row in reader:
         scanned+=1
         if scanned>15000:raise ValueError('row cap')
         v=key(row.get(venue)); matches=[n for n,aliases in VENUES.items() if v in {key(a) for a in aliases}]
         if len(matches)!=1:continue
+        relevant+=1
         name=norm(row.get(title)); a=dval(row.get(start)); end_raw=norm(row.get(end)) if end else ''; b=dval(end_raw) if end_raw else a
         if not name or len(name)>240 or not a or not b or b<a or (b-a).days>90:raise ValueError('matched venue row invalid')
-        if b<today or a>today+dt.timedelta(days=90):continue
+        if b<today or a>today+dt.timedelta(days=90):outdated+=1;continue
         sa=clock(row.get(st)) if st else None; sb=clock(row.get(et)) if et else None
         if a!=b:sa=sb=None
         if not sa or not sb or sb<=sa:sb=None
@@ -190,6 +192,7 @@ def municipal_parse(raw,today):
         seen.add(ident);out.append({'venue':matches[0],'title':name,'dayStart':a.isoformat(),'dayEnd':b.isoformat(),'start':sa,'end':sb})
     if not scanned:raise ValueError('empty dataset')
     if len(out)>200:raise ValueError('event cap')
+    print(f'MUNICIPAL_DIAGNOSTIC: rows={scanned} venue_matches={relevant} outside_period={outdated} registered={len(out)}')
     return out,scanned
 
 def municipal_download(url):
@@ -223,7 +226,7 @@ def municipal_run(old,now,big,reader=municipal_download):
         try:
             items,n=municipal_parse(reader(url),now.date());entry.update(state='ok',detail=f'{n}行照合・一致{len(items)}件（網羅性なし）',lastSuccessAt=stamp,items=items)
         except urllib.error.HTTPError as e:
-            entry.update(detail=f'HTTP {e.code}・前回保持')
+            entry.update(detail=f'HTTP {e.code}・前回保持'+('・公式掲載先の再確認が必要' if e.code==404 else ''))
             if e.code==429:
                 deadline=retry_date(stamp,e.headers.get('Retry-After') if e.headers else None);entry['retryNotBefore']=deadline;blocked_hosts[origin(url)]=deadline
         except PermissionError:entry.update(state='blocked',detail='robots.txt 対象外・前回保持')
