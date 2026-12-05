@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""CC BY Tokyo Big Sight CSV -> separate public event feed; no reviewed data mutation."""
+import argparse,csv,datetime as dt,email.utils,io,json,pathlib,re,unicodedata,urllib.request,urllib.error,urllib.robotparser
+from check_sales_notices import AGENT,JST,fetch,origin,retry_date
+URL='https://www.opendata.metro.tokyo.lg.jp/tokyobigsight/tokyobigsighteventinformation.csv'
+CAT='https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0'
+MAX=1_000_000
+
+def norm(x):return unicodedata.normalize('NFKC',x or '').strip()
+def key(x):return re.sub(r'[\s_・:：]+','',norm(x)).lower()
+def date(s):
+    s=re.sub(r'\([月火水木金土日](?:曜(?:日)?)?\)','',norm(s)).strip()
+    m=re.fullmatch(r'(20\d{2})[年/.-](\d{1,2})[月/.-](\d{1,2})日?',s)
+    if not m:return None
+    try:return dt.date(*map(int,m.groups()))
+    except ValueError:return None
+
+def dates(s):
+    s=norm(s);parts=re.split(r'\s*[~〜～]\s*',s)
+    if len(parts)==1:return date(s),date(s)
+    if len(parts)==2:return date(parts[0]),date(parts[1])
+    return None,None
+
+def clock(s):
+    m=re.fullmatch(r'(\d{1,2}):(\d{2})(?::00)?',norm(s))
+    if not m:return None
+    h,mn=map(int,m.groups());return f'{h:02}:{mn:02}' if h<24 and mn<60 else None
+
+def clocks(s):
+    # Only a complete unqualified range. Last-day exceptions, door times, etc. are not guessed.
+    parts=re.split(r'\s*[~〜～–—−-]\s*',norm(s))
+    if len(parts)!=2:return None,None
+    a,b=map(clock,parts);return (a,b) if a and b and a<b else (None,None)
+
+def parse(raw, today):
+    for encoding in ('utf-8-sig','cp932'):
+        try: txt=raw.decode(encoding);break
+        except UnicodeError: pass
+    else:raise ValueError('CSV encoding')
+    rows=list(csv.reader(io.StringIO(txt,newline='')))
+    if not rows or len(rows)>3000:raise ValueError('CSV row count')
+    aliases={'title':['イベント名','催事名','催事名称','イベント名称','展示会名','展示会名称','名称','行事名','eventname','title'], 'period':['開催期間','会期','開催日程','開催日','開催年月日','日程','開催日時','period'], 'from':['開催開始日','開催期間開始','開催期間開始日','開催日開始','開催日(開始)','開催期間(開始)','開催期間(開始日)','開催日(初日)','開始日','開催初日','会期開始日','会期開始','startdate'], 'to':['開催終了日','開催期間終了','開催期間終了日','開催日終了','開催日(終了)','開催期間(終了)','開催期間(終了日)','開催日(最終日)','終了日','開催最終日','会期終了日','会期終了','enddate'], 'hours':['開催時間','開場時間','時間','開催時間帯','時間帯','hours'], 'start':['開始時間','開催開始時間','開始時刻','開催開始時刻','開催時間(開始)','開催時間(開始時刻)','starttime'], 'end':['終了時間','開催終了時間','終了時刻','開催終了時刻','開催時間(終了)','開催時間(終了時刻)','endtime']}
+    header=None
+    for i,row in enumerate(rows[:8]):
+        cols=[key(x) for x in row]; idx={k:next((n for n,x in enumerate(cols) if x in [key(y) for y in vs]),None) for k,vs in aliases.items()}
+        if idx['title'] is not None and (idx['period'] is not None or idx['from'] is not None):header=(i,idx);break
+    if header is None:raise ValueError('CSV column names unrecognized')
+    i,idx=header; out=[];seen=set(); invalid=0; recognized=0
+    for row in rows[i+1:]:
+        if not any(x.strip() for x in row):continue
+        def get(k):return norm(row[idx[k]]) if idx[k] is not None and idx[k]<len(row) else ''
+        title=get('title'); a,b=(date(get('from')),date(get('to'))) if get('from') and get('to') else dates(get('period')) if get('period') else (date(get('from')),date(get('to')))
+        if not get('period') and idx['to'] is None:b=a
+        if not title or len(title)>240 or not a or not b or b<a or (b-a).days>90:invalid+=1;continue
+        recognized+=1
+        if b<today-dt.timedelta(days=1) or a>today+dt.timedelta(days=90):continue
+        hours=get('hours'); start,end=clocks(hours)
+        if not hours and idx['start'] is not None and idx['end'] is not None:
+            start,end=clock(get('start')),clock(get('end'))
+            if not start or not end or start>=end:start=end=None
+        # Never apply a general multi-day timetable to each day.
+        if a!=b:start=end=None
+        item={'title':title,'dayStart':a.isoformat(),'dayEnd':b.isoformat(),'start':start,'end':end,'hours':(hours or ' '.join(filter(None,[get('start'),get('end')])) )[:240]}
+        ident=(title,a,b)
+        if ident in seen:raise ValueError('duplicate event/date')
+        seen.add(ident);out.append(item)
+    if not recognized or invalid:raise ValueError(f'CSV rows recognized={recognized}, invalid={invalid}; refusing partial replacement')
+    if len(out)>500:raise ValueError('event count')
+    return out
+
+def download():
+    base='https://'+origin(URL); robots=base+'/robots.txt'
+    try:raw,_=fetch(robots,robots=True)
+    except urllib.error.HTTPError as e:
+        if e.code!=404:raise
+        raw='User-agent: *\nDisallow:'
+    if re.search(r'<\s*(html|!doctype|body|head)\b',raw,re.I):raise ValueError('robots format')
+    rp=urllib.robotparser.RobotFileParser();rp.parse(raw.splitlines())
+    if not rp.can_fetch(AGENT,URL):raise PermissionError('robots excluded')
+    # No automatic redirects for this fixed public CSV endpoint.
+    from check_sales_notices import OPENER
+    with OPENER.open(urllib.request.Request(URL,headers={'User-Agent':AGENT,'Accept':'text/csv,text/plain,application/octet-stream'}),timeout=20) as r:
+        raw=r.read(MAX+1)
+        if len(raw)>MAX:raise ValueError('CSV size')
+        lm=r.headers.get('Last-Modified'); modified=None
+        if lm:
+            try:modified=email.utils.parsedate_to_datetime(lm).astimezone(JST).isoformat(timespec='seconds')
+            except (ValueError,TypeError,OverflowError):pass
+        return raw,modified
+
+def run(old,now,reader=download):
+    stamp=now.isoformat(timespec='seconds'); base={'schema':1,'source':'tokyo-bigsight-ccby','url':URL,'catalog':CAT,'checkedAt':stamp,'lastSuccessAt':None,'modifiedAt':None,'state':'error','detail':'未取得','items':[]}
+    if isinstance(old,dict) and old.get('schema')==1 and old.get('source')==base['source'] and isinstance(old.get('items'),list):
+        for k in ('lastSuccessAt','modifiedAt','items'):base[k]=old.get(k,base[k])
+        try:
+            if old.get('retryNotBefore') and dt.datetime.fromisoformat(old['retryNotBefore'])>now:
+                return {**base,'state':'deferred','detail':'429 再取得保留','retryNotBefore':old['retryNotBefore']}
+        except (ValueError,TypeError):pass
+    try:
+        raw,modified=reader(); items=parse(raw,now.date());base.update(state='ok',detail='CSV取得・形式検証成功（開催実施未確認）',lastSuccessAt=stamp,modifiedAt=modified,items=items)
+    except urllib.error.HTTPError as e:
+        base.update(detail=f'HTTP {e.code}・前回保持')
+        if e.code==429:base['retryNotBefore']=retry_date(stamp,e.headers.get('Retry-After') if e.headers else None)
+    except PermissionError:base.update(state='blocked',detail='robots.txt 自動取得対象外・前回保持')
+    except Exception as e:base.update(detail=f'{type(e).__name__}: {str(e)[:160]}・前回保持')
+    return base
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--baseline',type=pathlib.Path);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
+    try:old=json.loads(a.baseline.read_text()) if a.baseline else {}
+    except (OSError,ValueError):old={}
+    d=run(old,dt.datetime.now(JST));a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); print(d['state'],d['detail'],'items',len(d['items']))
+if __name__=='__main__':main()
