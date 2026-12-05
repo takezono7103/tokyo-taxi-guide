@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "checkedAt": null,
+  "mode": "change-monitor-only",
+  "sources": {
+    "road": {
+      "url": "https://www.shutoko.jp/control/large-scale/?sType=0",
+      "state": "pending",
+      "attemptedAt": null,
+      "lastSuccessAt": null,
+      "fingerprint": null,
+      "detail": "初回確認前"
+    },
+    "event": {
+      "url": "https://www.tokyo-dome.co.jp/dome/event",
+      "state": "pending",
+      "attemptedAt": null,
+      "lastSuccessAt": null,
+      "fingerprint": null,
+      "detail": "初回確認前"
+    },
+    "go": {
+      "url": "https://go.goinc.jp/news",
+      "state": "pending",
+      "attemptedAt": null,
+      "lastSuccessAt": null,
+      "fingerprint": null,
+      "detail": "初回確認前"
+    }
+  }
+}
