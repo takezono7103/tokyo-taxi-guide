@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Official page change monitor 1.2. Metadata only; reviewed notices untouched."""
+"""Official page change monitor 1.3. Metadata only; reviewed notices untouched."""
 import argparse
 import datetime as dt
 import hashlib
@@ -20,6 +20,13 @@ SOURCES = {
     'road': 'https://www.shutoko.jp/control/large-scale/',
     'event': 'https://www.tokyo-dome.co.jp/dome/event',
     'go': 'https://go.goinc.jp/news',
+    'budokan': 'https://www.nipponbudokan.or.jp/event/',
+    'ariake': 'https://ariake-arena.tokyo/event/',
+    'garden': 'https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/',
+    'forum': 'https://www.t-i-forum.co.jp/visitors/event/',
+    'stadium': 'https://jns-e.com/calendar/',
+    'yoyogi': 'https://www.jpnsport.go.jp/yoyogi/event/1st.html',
+    'bigsight': 'https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0',
 }
 
 class RedirectRejected(ValueError):
@@ -90,6 +97,9 @@ def fingerprint(html, key):
         raise ValueError('page content unconfirmed')
     if key == 'road' and not ('交通規制' in txt and '大規模' in txt):
         raise ValueError('首都高の対象ページ見出し未確認')
+    markers = {'budokan': ('行事予定',), 'ariake': ('EVENT',), 'garden': ('開催予定のイベント', 'イベント一覧'), 'forum': ('イベントカレンダー',), 'stadium': ('スケジュール',), 'yoyogi': ('イベント情報', '第一体育館'), 'bigsight': ('東京ビッグサイト', 'イベント情報')}
+    if key in markers and not all(m in txt for m in markers[key]):
+        raise ValueError('対象ページ見出し未確認')
     return hashlib.sha256(txt.encode()).hexdigest()
 
 def retry_date(now, header):
