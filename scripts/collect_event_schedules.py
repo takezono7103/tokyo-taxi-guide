@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """CC BY Tokyo Big Sight CSV -> separate public event feed; no reviewed data mutation."""
-import argparse,csv,datetime as dt,email.utils,io,json,pathlib,re,unicodedata,urllib.request,urllib.error,urllib.robotparser
+import argparse,collections,csv,datetime as dt,email.utils,io,json,pathlib,re,unicodedata,urllib.request,urllib.error,urllib.robotparser
 from check_sales_notices import AGENT,JST,fetch,origin,retry_date
 URL='https://www.opendata.metro.tokyo.lg.jp/tokyobigsight/tokyobigsighteventinformation.csv'
 CAT='https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0'
@@ -44,7 +44,24 @@ def parse(raw, today):
     for i,row in enumerate(rows[:8]):
         cols=[key(x) for x in row]; idx={k:next((n for n,x in enumerate(cols) if x in [key(y) for y in vs]),None) for k,vs in aliases.items()}
         if idx['title'] is not None and (idx['period'] is not None or idx['from'] is not None):header=(i,idx);break
-    if header is None:raise ValueError('CSV column names unrecognized')
+    if header is None:
+        # Log only a bounded structural preview. This goes to Actions logs,
+        # never into the public event JSON. No event values or body dump.
+        print('CSV_DIAGNOSTIC: encoding='+encoding+' rows='+str(len(rows)))
+        print('CSV_DIAGNOSTIC: column_counts='+str(dict(collections.Counter(map(len,rows[:30])))))
+        def safe_label(value):
+            v=norm(value)
+            # Restrict to short header-like labels; redact links, e-mail,
+            # numbers and long/free-text fields.
+            if len(v)>48 or not re.fullmatch(r'[A-Za-z_ /()（）・:：.\u3040-\u30ff\u3400-\u9fff]+',v):
+                return '[omitted]' if v else '[empty]'
+            return v
+        # Most CSVs have a single header at row 1. A preamble can precede it;
+        # report labels only from that first row and structural counts below.
+        print('CSV_DIAGNOSTIC: first_row_columns='+json.dumps([safe_label(v) for v in rows[0][:40]],ensure_ascii=False))
+        print('CSV_DIAGNOSTIC: first_8_row_widths='+str([len(r) for r in rows[:8]]))
+        print('CSV_DIAGNOSTIC: delimiters first_line commas='+str(txt.splitlines()[0].count(','))+' tabs='+str(txt.splitlines()[0].count('\t'))+' semicolons='+str(txt.splitlines()[0].count(';')))
+        raise ValueError('CSV column names unrecognized; see CSV_DIAGNOSTIC in Actions log')
     i,idx=header; out=[];seen=set(); invalid=0; recognized=0
     for row in rows[i+1:]:
         if not any(x.strip() for x in row):continue
