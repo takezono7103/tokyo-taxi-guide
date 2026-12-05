@@ -19,6 +19,25 @@ jobs:
           path: .notice-cache
           key: notice-baseline-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: notice-baseline-
+      - name: Restore published baseline if newer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .notice-cache
+          if git ls-remote --exit-code --heads origin refs/heads/automation/notice-monitor-public >/dev/null; then
+            git fetch --no-tags origin refs/heads/automation/notice-monitor-public
+            git show FETCH_HEAD:sales_notices_status.json > /tmp/published-notice.json
+            python3 - <<'PY2'
+          import json, pathlib, datetime, shutil
+          dst=pathlib.Path('.notice-cache/sales_notices_status.json')
+          src=pathlib.Path('/tmp/published-notice.json')
+          def timestamp(p):
+              try: return datetime.datetime.fromisoformat(json.loads(p.read_text())['checkedAt']).timestamp()
+              except (OSError, ValueError, KeyError, TypeError): return 0
+          if timestamp(src)>timestamp(dst): shutil.copyfile(src,dst)
+          PY2
+          fi
       - name: Compare official pages
         run: |
           python3 scripts/check_sales_notices.py --baseline .notice-cache/sales_notices_status.json
@@ -43,48 +62,57 @@ jobs:
           print('## Official page change monitor')
           print('Checked:', d['checkedAt'])
           for k,v in d['sources'].items(): print(f"- {k}: {v['state']} — {v['detail']}")
-          print('\nNo reviewed schedule data was changed. Download artifact and upload status JSON only after review.')
+          print('\nNo reviewed schedule data was changed. Only status metadata is published to a dedicated branch; schedules remain manual.')
           PY
 
-  review-pr:
-    if: ${{ vars.SALES_NOTICES_REVIEW_PR == 'true' }}
+  publish-status:
+    if: ${{ github.ref_name == github.event.repository.default_branch }}
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: sales-notices-status
           path: /tmp/notice-report
-      - name: Open or update review PR for status only
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BASE: ${{ github.event.repository.default_branch }}
+      - name: Publish status metadata only to dedicated branch
+        shell: bash
         run: |
           set -euo pipefail
-          BRANCH=automation/sales-notices-status
+          REF=refs/heads/automation/notice-monitor-public
+          FILE=/tmp/notice-report/sales_notices_status.json
+          python3 - <<'PY2'
+          import json, pathlib, datetime
+          p=pathlib.Path('/tmp/notice-report/sales_notices_status.json')
+          assert p.stat().st_size < 40000
+          d=json.loads(p.read_text())
+          assert d['schema']==1 and d['mode']=='change-monitor-only'
+          assert set(d['sources'])=={'road','event','go'}
+          datetime.datetime.fromisoformat(d['checkedAt'])
+          for v in d['sources'].values():
+              assert v['state'] in ('baseline','same','changed','error','blocked','pending')
+              assert set(v)<= {'url','state','attemptedAt','lastSuccessAt','fingerprint','fingerprintUrl','detail','httpStatus','stage','retryNotBefore'}
+          PY2
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
-            git fetch origin "$BRANCH"
-            git switch -c "$BRANCH" FETCH_HEAD
-            git fetch origin "$BASE"
-            # Never repurpose a branch containing non-status changes.
-            test -z "$(git diff --name-only FETCH_HEAD...HEAD | grep -vx 'cockpit0451/sales_notices_status.json' || true)"
-            git merge --no-edit -X ours FETCH_HEAD
-          else
-            git switch -c "$BRANCH"
+          blob=$(git hash-object -w "$FILE")
+          tree=$(printf '100644 blob %s\tsales_notices_status.json\n' "$blob" | git mktree)
+          parent=()
+          set +e
+          git ls-remote --exit-code --heads origin "$REF" >/tmp/notice-remote
+          rc=$?
+          set -e
+          if [ "$rc" = 0 ]; then
+            git fetch --no-tags origin "$REF"
+            old=$(git rev-parse FETCH_HEAD)
+            test "$(git ls-tree -r --name-only "$old")" = sales_notices_status.json
+            parent=(-p "$old")
+          elif [ "$rc" != 2 ]; then
+            exit "$rc"
           fi
-          cp /tmp/notice-report/sales_notices_status.json cockpit0451/sales_notices_status.json
-          git add -- cockpit0451/sales_notices_status.json
-          if ! git diff --cached --quiet; then git commit -m 'Update official page monitor status'; fi
-          git push origin "HEAD:refs/heads/$BRANCH"
-          if [ -z "$(gh pr list --state open --head "$BRANCH" --base "$BASE" --json number --jq '.[0].number // empty')" ]; then
-            gh pr create --base "$BASE" --head "$BRANCH" --title 'Review official page monitor status' --body 'Status metadata only. Review official notices separately. No schedule content or checkedDate was modified.'
-          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Update official page check metadata')
+          git push origin "$commit:$REF"
+          echo 'Status metadata published. Reviewed schedules and main branch unchanged.' >> "$GITHUB_STEP_SUMMARY"
