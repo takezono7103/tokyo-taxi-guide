@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""CC BY Tokyo Big Sight CSV -> separate public event feed; no reviewed data mutation."""
+"""CC BY Tokyo Big Sight CSV -> separate public event feed; no reviewed data mutation.
+2026-12-05: observed CP932/14-column Tokyo Big Sight header support.
+"""
 import argparse,collections,csv,datetime as dt,email.utils,io,json,pathlib,re,unicodedata,urllib.request,urllib.error,urllib.robotparser
 from check_sales_notices import AGENT,JST,fetch,origin,retry_date
 URL='https://www.opendata.metro.tokyo.lg.jp/tokyobigsight/tokyobigsighteventinformation.csv'
@@ -9,7 +11,8 @@ MAX=1_000_000
 def norm(x):return unicodedata.normalize('NFKC',x or '').strip()
 def key(x):return re.sub(r'[\s_・:：]+','',norm(x)).lower()
 def date(s):
-    s=re.sub(r'\([月火水木金土日](?:曜(?:日)?)?\)','',norm(s)).strip()
+    s=re.sub(r'\([月火水木金土日](?:曜(?:日)?)?\)$','',norm(s)).strip()
+    s=re.sub(r'\s+00:00(?::00)?$','',s).strip()
     m=re.fullmatch(r'(20\d{2})[年/.-](\d{1,2})[月/.-](\d{1,2})日?',s)
     if not m:return None
     try:return dt.date(*map(int,m.groups()))
@@ -28,7 +31,7 @@ def clock(s):
 
 def clocks(s):
     # Only a complete unqualified range. Last-day exceptions, door times, etc. are not guessed.
-    parts=re.split(r'\s*[~〜～–—−-]\s*',norm(s))
+    parts=re.split(r'\s*[~〜～–—−－-]\s*',norm(s))
     if len(parts)!=2:return None,None
     a,b=map(clock,parts);return (a,b) if a and b and a<b else (None,None)
 
@@ -39,7 +42,7 @@ def parse(raw, today):
     else:raise ValueError('CSV encoding')
     rows=list(csv.reader(io.StringIO(txt,newline='')))
     if not rows or len(rows)>3000:raise ValueError('CSV row count')
-    aliases={'title':['イベント名','催事名','催事名称','イベント名称','展示会名','展示会名称','名称','行事名','eventname','title'], 'period':['開催期間','会期','開催日程','開催日','開催年月日','日程','開催日時','period'], 'from':['開催開始日','開催期間開始','開催期間開始日','開催日開始','開催日(開始)','開催期間(開始)','開催期間(開始日)','開催日(初日)','開始日','開催初日','会期開始日','会期開始','startdate'], 'to':['開催終了日','開催期間終了','開催期間終了日','開催日終了','開催日(終了)','開催期間(終了)','開催期間(終了日)','開催日(最終日)','終了日','開催最終日','会期終了日','会期終了','enddate'], 'hours':['開催時間','開場時間','時間','開催時間帯','時間帯','hours'], 'start':['開始時間','開催開始時間','開始時刻','開催開始時刻','開催時間(開始)','開催時間(開始時刻)','starttime'], 'end':['終了時間','開催終了時間','終了時刻','開催終了時刻','開催時間(終了)','開催時間(終了時刻)','endtime']}
+    aliases={'title':['イベント名','催事名','催事名称','イベント名称','展示会名','展示会名称','名称','行事名','eventname','title'], 'period':['開催期間','会期','開催日程','開催日','開催年月日','日程','開催日時','period'], 'from':['開催開始日','開催期間開始','開催期間開始日','開催日開始','開催日(開始)','開催期間(開始)','開催期間(開始日)','開催日(初日)','開始日','開催初日','会期開始日','会期開始','会期(開始)','startdate'], 'to':['開催終了日','開催期間終了','開催期間終了日','開催日終了','開催日(終了)','開催期間(終了)','開催期間(終了日)','開催日(最終日)','終了日','開催最終日','会期終了日','会期終了','会期(終了)','enddate'], 'hours':['開催時間','開場時間','時間','開催時間帯','時間帯','開催時間 開催時間が毎日異なる場合','hours'], 'start':['開始時間','開催開始時間','開始時刻','開催開始時刻','開催時間(開始)','開催時間(開始時刻)','starttime'], 'end':['終了時間','開催終了時間','終了時刻','開催終了時刻','開催時間(終了)','開催時間(終了時刻)','endtime'], 'audience':['来場対象者'], 'venue':['利用施設']}
     header=None
     for i,row in enumerate(rows[:8]):
         cols=[key(x) for x in row]; idx={k:next((n for n,x in enumerate(cols) if x in [key(y) for y in vs]),None) for k,vs in aliases.items()}
@@ -63,12 +66,29 @@ def parse(raw, today):
         print('CSV_DIAGNOSTIC: delimiters first_line commas='+str(txt.splitlines()[0].count(','))+' tabs='+str(txt.splitlines()[0].count('\t'))+' semicolons='+str(txt.splitlines()[0].count(';')))
         raise ValueError('CSV column names unrecognized; see CSV_DIAGNOSTIC in Actions log')
     i,idx=header; out=[];seen=set(); invalid=0; recognized=0
-    for row in rows[i+1:]:
+    observed=(key(rows[i][idx['from']])==key('会期(開始)') and idx['to'] is not None and key(rows[i][idx['to']])==key('会期(終了)')) if idx['from'] is not None else False
+    # The diagnostic masks one header between the hours and audience fields.
+    # Treat any value in that unclassified field as an extra condition; never
+    # infer a confirmed time range from only part of the row.
+    extra_hours=[]
+    if observed and idx['hours'] is not None and idx['audience'] is not None:
+        extra_hours=list(range(idx['hours']+1,idx['audience']))
+    print('CSV_SCHEMA: encoding='+encoding+' columns='+str(len(rows[i]))+' header_row='+str(i+1)+' mapping='+json.dumps({k:v+1 for k,v in idx.items() if v is not None},ensure_ascii=False)+' extra_hours_columns='+str([v+1 for v in extra_hours]))
+    bad_dates=[]; invalid_reasons=collections.Counter()
+    for row_number,row in enumerate(rows[i+1:],start=i+2):
         if not any(x.strip() for x in row):continue
         def get(k):return norm(row[idx[k]]) if idx[k] is not None and idx[k]<len(row) else ''
         title=get('title'); a,b=(date(get('from')),date(get('to'))) if get('from') and get('to') else dates(get('period')) if get('period') else (date(get('from')),date(get('to')))
         if not get('period') and idx['to'] is None:b=a
-        if not title or len(title)>240 or not a or not b or b<a or (b-a).days>90:invalid+=1;continue
+        if not title or len(title)>240 or not a or not b or b<a or (b-a).days>90:
+            invalid+=1
+            reason='title' if not title or len(title)>240 else 'date_format' if not a or not b else 'date_range'
+            invalid_reasons[reason]+=1
+            if reason=='date_format' and len(bad_dates)<5:
+                # Diagnostic only: preserve date digits/punctuation, mask unrelated text.
+                def shape(value):return re.sub(r'[^0-9/ .:~～〜()年月日曜月火水木金土日令和平成元-]','?',norm(value)[:64])
+                bad_dates.append({'row':row_number,'from_format':shape(get('from')),'to_format':shape(get('to')),'period_format':shape(get('period'))})
+            continue
         recognized+=1
         if b<today-dt.timedelta(days=1) or a>today+dt.timedelta(days=90):continue
         hours=get('hours'); start,end=clocks(hours)
@@ -77,11 +97,19 @@ def parse(raw, today):
             if not start or not end or start>=end:start=end=None
         # Never apply a general multi-day timetable to each day.
         if a!=b:start=end=None
+        if any(n<len(row) and norm(row[n]) for n in extra_hours):
+            start=end=None
+            hours=(hours[:210]+' / 別時間欄あり・公式要確認').strip(' /')
+        # The JSON uses a fixed Big Sight representative location. A different
+        # venue in the same dataset must not activate automatic end-time points.
+        if re.search(r'GYM[ -]?EX|有明ジム|別会場|オンライン',get('venue'),re.I):start=end=None
         item={'title':title,'dayStart':a.isoformat(),'dayEnd':b.isoformat(),'start':start,'end':end,'hours':(hours or ' '.join(filter(None,[get('start'),get('end')])) )[:240]}
         ident=(title,a,b)
         if ident in seen:raise ValueError('duplicate event/date')
         seen.add(ident);out.append(item)
-    if not recognized or invalid:raise ValueError(f'CSV rows recognized={recognized}, invalid={invalid}; refusing partial replacement')
+    print('CSV_RESULT: recognized='+str(recognized)+' invalid='+str(invalid)+' registered='+str(len(out))+' explicit_single_day_times='+str(sum(bool(x['start'] and x['end']) for x in out)))
+    if bad_dates:print('CSV_DATE_DIAGNOSTIC: '+json.dumps(bad_dates,ensure_ascii=False))
+    if not recognized or invalid:raise ValueError(f'CSV rows recognized={recognized}, invalid={invalid}, reasons={dict(invalid_reasons)}; refusing partial replacement')
     if len(out)>500:raise ValueError('event count')
     return out
 
