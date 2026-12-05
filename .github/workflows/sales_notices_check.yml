@@ -11,7 +11,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
@@ -90,7 +90,7 @@ jobs:
           assert p.stat().st_size < 40000
           d=json.loads(p.read_text())
           assert d['schema']==1 and d['mode']=='change-monitor-only'
-          assert set(d['sources'])=={'road','event','go'}
+          assert set(d['sources'])=={'go', 'event', 'budokan', 'bigsight', 'ariake', 'stadium', 'yoyogi', 'forum', 'road', 'garden'}
           datetime.datetime.fromisoformat(d['checkedAt'])
           for v in d['sources'].values():
               assert v['state'] in ('baseline','same','changed','error','blocked','pending')
