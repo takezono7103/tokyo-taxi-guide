@@ -1,4 +1,4 @@
-name: Build OSM road nodes (rc38)
+name: Build OSM road nodes (rc38 direct publish)
 on:
   workflow_dispatch:
     inputs:
@@ -15,7 +15,7 @@ on:
         type: choice
         options: ['all', '00', '01', '10', '11']
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: cockpit-road-node-build
   cancel-in-progress: false
@@ -25,15 +25,91 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check branch
+        run: test "$GITHUB_REF" = refs/heads/main
       - name: Generate and validate OSM node bundle
+        id: generate
+        continue-on-error: true
         env:
           AREA: ${{ inputs.area }}
           CELL: ${{ inputs.cell }}
         run: python3 scripts/build_road_nodes.py --area "$AREA" --cell "$CELL" --output road-node-output
-      - name: Save generated JSON and diagnostic report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: road-nodes-${{ inputs.area }}-${{ inputs.cell }}
-          path: road-node-output/
-          if-no-files-found: warn
+      - name: Publish validated road cells to repository
+        env:
+          AREA: ${{ inputs.area }}
+          CELL: ${{ inputs.cell }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import sys, os, json, pathlib, datetime
+          sys.path.insert(0, 'scripts')
+          from build_road_nodes import AREAS, cells, validate, LIMIT
+          area, cell = os.environ['AREA'], os.environ['CELL']
+          assert area in AREAS and cell in ('all','00','01','10','11')
+          expected = {c['cell']:c for c in cells(area)}
+          schema = 'taxi-osm-node-bundle-v1'
+          source = pathlib.Path('road-node-output') / (area+('' if cell=='all' else '-'+cell)+'.json')
+          dest = pathlib.Path('data/road-nodes')
+          def load(path):
+              obj = json.loads(path.read_text(encoding='utf-8'))
+              if obj.get('schema') != schema or obj.get('area') != area or not isinstance(obj.get('cells'),list):
+                  raise ValueError(f'Invalid bundle: {path}')
+              found = {}
+              for c in obj['cells']:
+                  key = c['cell']
+                  if key in found or key not in expected or any(c.get(k)!=v for k,v in expected[key].items()):
+                      raise ValueError(f'Invalid cell: {path} {key}')
+                  validate(c['raw'], expected[key])
+                  found[key] = c
+              return found
+          def pack(items):
+              return {'schema':schema,'area':area,'source':'OpenStreetMap contributors / ODbL','generatedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'cells':[items[k] for k in sorted(items)]}
+          def encode(obj):
+              b = json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+              if len(b)>LIMIT: raise ValueError('Bundle exceeds 25MB')
+              return b
+          # Do not modify anything when every requested cell failed.
+          incoming = load(source) if source.exists() else {}
+          if not incoming:
+              raise SystemExit('No validated new cells; repository unchanged. Retry the failed cell later.')
+          if cell!='all' and set(incoming)!={cell}:
+              raise ValueError('Unexpected generated cell')
+          combined = dest / f'{area}.json'
+          saved = load(combined) if combined.exists() else {}
+          for key in expected:
+              p=dest / f'{area}-{key}.json'
+              if p.exists():
+                  one=load(p)
+                  if set(one)!={key}: raise ValueError(f'Invalid single-cell bundle: {p}')
+                  saved[key]=one[key]
+          merged={**saved,**incoming}
+          # Validate all output bytes before writing; never replace a good cell with missing data.
+          outputs={dest/f'{area}-{k}.json':encode(pack({k:v})) for k,v in incoming.items()}
+          outputs[combined]=encode(pack(merged))
+          dest.mkdir(parents=True,exist_ok=True)
+          for path,data in outputs.items():
+              tmp=path.with_suffix('.tmp');tmp.write_bytes(data);tmp.replace(path)
+          missing=sorted(set(expected)-set(merged))
+          message=f'Published cells: {", ".join(sorted(merged))}; missing: {", ".join(missing) or "none"}'
+          print(message)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write(f'## Road JSON publication\n{message}\n\nSource: OpenStreetMap contributors / ODbL\n')
+          PYTHON
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "data/road-nodes/${AREA}.json"
+          for c in 00 01 10 11; do
+            p="data/road-nodes/${AREA}-${c}.json"
+            if [ -f "$p" ]; then git add -- "$p"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish validated OSM road nodes: ${AREA} ${CELL}"
+            git push origin HEAD:main
+          fi
+          echo 'Road JSON saved to main:data/road-nodes/'
+      - name: Report incomplete generation
+        if: steps.generate.outcome == 'failure'
+        run: echo '::warning::Some requested cells failed. Successfully validated cells were published if available; see the summary and retry missing cells only.'
