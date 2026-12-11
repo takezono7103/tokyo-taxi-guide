@@ -1,0 +1,62 @@
+name: Build Tokyo wide road grid (rc42 PBF)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cockpit-road-node-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check branch and tools
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          test -f scripts/build_road_nodes.py
+          test -f scripts/build_road_nodes_pbf.py
+          sudo apt-get update -qq
+          sudo apt-get install -y osmium-tool
+          python3 -m venv /tmp/rc42-venv
+          /tmp/rc42-venv/bin/pip install 'osmium>=4,<5'
+      - name: Download and extract Kanto snapshot
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --retry-delay 20 --connect-timeout 30 --max-time 900 https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf -o /tmp/rc42-kanto.osm.pbf
+          test -s /tmp/rc42-kanto.osm.pbf
+          osmium fileinfo /tmp/rc42-kanto.osm.pbf
+          osmium extract --strategy=complete_ways --bbox=139.45,35.45,139.99,35.89 /tmp/rc42-kanto.osm.pbf -o /tmp/rc42-tokyo.osm.pbf
+      - name: Generate bounded grid in staging directory
+        run: |
+          set -euo pipefail
+          /tmp/rc42-venv/bin/python scripts/build_road_grid_rc42.py --input /tmp/rc42-tokyo.osm.pbf --output /tmp/rc42-grid --source-sha256 "$(sha256sum /tmp/rc42-kanto.osm.pbf | cut -d' ' -f1)" | tee /tmp/rc42-result.txt
+          cat /tmp/rc42-result.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify staging and publish only grid files
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,pathlib,shutil
+          src=pathlib.Path('/tmp/rc42-grid'); dst=pathlib.Path('data/road-grid-rc42')
+          new=json.loads((src/'index.json').read_text()); published={c['id']:c for c in new['cells'] if c['status']=='published'}
+          assert len(new['cells'])==456 and published
+          for k,c in published.items():
+              b=(src/(k+'.json')).read_bytes(); assert len(b)==c['bytes'] and hashlib.sha256(b).hexdigest()==c['sha256']
+          if (dst/'index.json').exists():
+              old=json.loads((dst/'index.json').read_text()); assert {c['id'] for c in old['cells'] if c['status']=='published'} <= set(published), 'Prior published cell missing; no change'
+          dst.mkdir(parents=True,exist_ok=True)
+          # Existing priority road JSON and any duty files are outside this directory.
+          for p in src.glob('*.json'):shutil.copyfile(p,dst/p.name)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/road-grid-rc42/*.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish rc42 wide OSM grid snapshot'
+            git push origin HEAD:main
+          fi
+          echo 'Repository saved; verify GitHub Pages publication separately.' >> "$GITHUB_STEP_SUMMARY"
