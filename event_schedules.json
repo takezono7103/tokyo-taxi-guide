@@ -3,20 +3,12 @@
   "source": "tokyo-bigsight-ccby",
   "url": "https://www.opendata.metro.tokyo.lg.jp/tokyobigsight/tokyobigsighteventinformation.csv",
   "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0",
-  "checkedAt": "2026-12-10T17:50:43+09:00",
-  "lastSuccessAt": "2026-12-10T17:50:43+09:00",
+  "checkedAt": "2026-12-11T19:13:56+09:00",
+  "lastSuccessAt": "2026-12-11T19:13:56+09:00",
   "modifiedAt": "2026-11-30T09:52:41+09:00",
   "state": "ok",
   "detail": "CSV取得・形式検証成功（開催実施未確認）",
   "items": [
-    {
-      "title": "2026“よい仕事おこし”フェア",
-      "dayStart": "2026-12-08",
-      "dayEnd": "2026-12-09",
-      "start": null,
-      "end": null,
-      "hours": "10:00-17:00 / 別時間欄あり・公式要確認"
-    },
     {
       "title": "SEMICON Japan 2026",
       "dayStart": "2026-12-09",
@@ -630,8 +622,8 @@
     "metro": {
       "label": "東京都総務局",
       "catalog": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000003d0000000027",
-      "checkedAt": "2026-12-10T17:50:43+09:00",
-      "lastSuccessAt": "2026-12-10T17:50:43+09:00",
+      "checkedAt": "2026-12-11T19:13:56+09:00",
+      "lastSuccessAt": "2026-12-11T19:13:56+09:00",
       "state": "ok",
       "detail": "29行照合・一致0件（網羅性なし）",
       "items": []
@@ -639,8 +631,8 @@
     "koto": {
       "label": "江東区",
       "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t131083d0000000017-252a3033bb76c746c8ee30c24a3a2b5a-0",
-      "checkedAt": "2026-12-10T17:50:43+09:00",
-      "lastSuccessAt": "2026-12-10T17:50:43+09:00",
+      "checkedAt": "2026-12-11T19:13:56+09:00",
+      "lastSuccessAt": "2026-12-11T19:13:56+09:00",
       "state": "ok",
       "detail": "337行照合・一致0件（網羅性なし）",
       "items": []
@@ -648,8 +640,8 @@
     "bunkyo": {
       "label": "文京区",
       "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t131059d0000000001-630186c15946c72991dddc3808cd46dc-0",
-      "checkedAt": "2026-12-10T17:50:43+09:00",
-      "lastSuccessAt": "2026-12-10T17:50:43+09:00",
+      "checkedAt": "2026-12-11T19:13:56+09:00",
+      "lastSuccessAt": "2026-12-11T19:13:56+09:00",
       "state": "ok",
       "detail": "58行照合・一致0件（網羅性なし）",
       "items": []
@@ -657,8 +649,8 @@
     "chuo": {
       "label": "中央区",
       "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t131024d0000000041-e5e6d00248bbe97738bfb80d0d3d3e00-0?lang=en",
-      "checkedAt": "2026-12-10T17:50:43+09:00",
-      "lastSuccessAt": "2026-12-10T17:50:43+09:00",
+      "checkedAt": "2026-12-11T19:13:56+09:00",
+      "lastSuccessAt": "2026-12-11T19:13:56+09:00",
       "state": "ok",
       "detail": "20行照合・一致0件（網羅性なし）",
       "items": []
