@@ -1,0 +1,39 @@
+name: Build OSM road nodes (rc38)
+on:
+  workflow_dispatch:
+    inputs:
+      area:
+        description: 'Fixed area (shimbashi = 新橋・銀座)'
+        required: true
+        default: shimbashi
+        type: choice
+        options: [shimbashi, shinagawa, tokyo, hamamatsucho, osaki, gotanda, akasaka, shibuya, shinjuku, otemachi, ueno, shinjuku-west, toyosu, suidobashi, oshiage, haneda, kichijoji, mitaka]
+      cell:
+        description: 'all (4 cells) or retry a single cell'
+        required: true
+        default: all
+        type: choice
+        options: ['all', '00', '01', '10', '11']
+permissions:
+  contents: read
+concurrency:
+  group: cockpit-road-node-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and validate OSM node bundle
+        env:
+          AREA: ${{ inputs.area }}
+          CELL: ${{ inputs.cell }}
+        run: python3 scripts/build_road_nodes.py --area "$AREA" --cell "$CELL" --output road-node-output
+      - name: Save generated JSON and diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: road-nodes-${{ inputs.area }}-${{ inputs.cell }}
+          path: road-node-output/
+          if-no-files-found: warn
