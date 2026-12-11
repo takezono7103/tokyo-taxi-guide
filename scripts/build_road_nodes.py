@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Generate one bounded area of genuine OSM node/way data for cockpit rc38.
-No duty data, no credentials. No parallel requests; no retries on rate limits.
+No duty data, no credentials. No parallel requests; one alternate endpoint on transient network errors only.
 """
-import argparse, datetime, json, math, pathlib, sys, time, urllib.request, urllib.parse, urllib.error
+import argparse, datetime, json, math, pathlib, sys, time, socket, errno, urllib.request, urllib.parse, urllib.error
 AREAS = {'tokyo':(35.6812,139.7671),'shimbashi':(35.6655,139.7582),'akasaka':(35.6726,139.7377),'shibuya':(35.6590,139.7016),'shinjuku':(35.6938,139.7034),'shinagawa':(35.6285,139.7388),'toyosu':(35.6502,139.7955),'suidobashi':(35.7066,139.7519),'ueno':(35.7167,139.7760),'oshiage':(35.7101,139.8107),'shinjuku-west':(35.6899,139.6917),'otemachi':(35.6814,139.7561),'haneda':(35.5494,139.7798),'kichijoji':(35.7030,139.5795),'mitaka':(35.7027,139.5609),'hamamatsucho':(35.6555,139.7567),'osaki':(35.6197,139.7286),'gotanda':(35.6264,139.7234)}
 HIGHWAYS='motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|road|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link'
 ENDPOINT='https://overpass-api.de/api/interpreter'
+ALTERNATE_ENDPOINT='https://overpass.private.coffee/api/interpreter'
+PREFERRED_ENDPOINT=ENDPOINT
 LIMIT=25_000_000
 
 def cells(area):
@@ -35,12 +37,36 @@ def validate(raw, cell):
     if not good:raise ValueError('No eligible road in requested cell')
     return good
 
-def fetch(cell,timeout):
-    req=urllib.request.Request(ENDPOINT,data=urllib.parse.urlencode({'data':query(cell['bbox'])}).encode(),headers={'User-Agent':'TokyoTaxiCockpit-rc38/1.0 (manual small-area OSM export)','Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'})
+def fetch_one(cell,timeout,endpoint):
+    req=urllib.request.Request(endpoint,data=urllib.parse.urlencode({'data':query(cell['bbox'])}).encode(),headers={'User-Agent':'TokyoTaxiCockpit-rc38/1.0 (manual small-area OSM export)','Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'})
     with urllib.request.urlopen(req,timeout=timeout) as r:
         data=r.read(LIMIT+1)
     if len(data)>LIMIT:raise ValueError('Response too large')
     return json.loads(data)
+
+def transient(exc):
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code in (502, 503, 504) and not exc.headers.get('Retry-After') if exc.headers is not None else exc.code in (502, 503, 504)
+    reason=exc.reason if isinstance(exc, urllib.error.URLError) else exc
+    if isinstance(reason, socket.gaierror):
+        return True
+    return isinstance(reason, TimeoutError) or (isinstance(reason,OSError) and reason.errno in (errno.ENETUNREACH,errno.EHOSTUNREACH,errno.ECONNREFUSED,errno.ECONNRESET,errno.ETIMEDOUT))
+
+def fetch(cell,timeout):
+    global PREFERRED_ENDPOINT
+    first=PREFERRED_ENDPOINT
+    second=ALTERNATE_ENDPOINT if first==ENDPOINT else ENDPOINT
+    for i,endpoint in enumerate((first,second)):
+        print(f"{cell['cell']}: endpoint {endpoint}",flush=True)
+        try:
+            raw=fetch_one(cell,timeout,endpoint)
+            PREFERRED_ENDPOINT=endpoint
+            return raw
+        except (urllib.error.URLError,OSError) as exc:
+            print(f"{cell['cell']}: {endpoint}: {exc}",file=sys.stderr,flush=True)
+            if i or not transient(exc):raise
+            print('Transient connection failure; trying alternate endpoint once after 15 seconds.',flush=True)
+            time.sleep(15)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--area',required=True,choices=AREAS);p.add_argument('--cell',default='all',choices=['all','00','01','10','11']);p.add_argument('--output',type=pathlib.Path,default=pathlib.Path('road-node-output'));p.add_argument('--timeout',type=int,default=65);p.add_argument('--input-dir',type=pathlib.Path,help='Optional local genuine Overpass raw JSON files 00.json etc.');args=p.parse_args()
