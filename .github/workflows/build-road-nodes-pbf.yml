@@ -1,0 +1,84 @@
+name: Build OSM road nodes (rc39 PBF batch)
+on:
+  workflow_dispatch:
+    inputs:
+      area:
+        description: 'all = 18 priority areas / missing cells only'
+        required: true
+        default: all
+        type: choice
+        options: [all, shimbashi, shinagawa, tokyo, hamamatsucho, osaki, gotanda, akasaka, shibuya, shinjuku, otemachi, ueno, shinjuku-west, toyosu, suidobashi, oshiage, haneda, kichijoji, mitaka]
+permissions:
+  contents: write
+concurrency:
+  group: cockpit-road-node-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check branch and existing cells
+        id: check
+        env:
+          AREA: ${{ inputs.area }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          rc=0
+          python3 scripts/build_road_nodes_pbf.py --area "$AREA" --check-only || rc=$?
+          case "$rc" in
+            0) echo 'needed=false' >> "$GITHUB_OUTPUT" ;;
+            3) echo 'needed=true' >> "$GITHUB_OUTPUT" ;;
+            *) exit "$rc" ;;
+          esac
+      - name: Install extract tools
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y osmium-tool
+          python3 -m venv /tmp/rc39-venv
+          /tmp/rc39-venv/bin/pip install 'osmium>=4,<5'
+      - name: Download one regional OSM snapshot
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          set -euo pipefail
+          base=https://download.geofabrik.de/asia/japan/kanto-latest.osm.pbf
+          curl --fail --location --retry 2 --retry-delay 20 --connect-timeout 30 --max-time 900 "$base" -o /tmp/kanto.osm.pbf
+          test -s /tmp/kanto.osm.pbf
+          sha256sum /tmp/kanto.osm.pbf
+          osmium fileinfo /tmp/kanto.osm.pbf
+      - name: Extract bounded Tokyo region with complete ways
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          set -euo pipefail
+          osmium extract --strategy=complete_ways --bbox=139.50,35.50,139.86,35.77 /tmp/kanto.osm.pbf -o /tmp/cockpit-tokyo.osm.pbf
+          osmium fileinfo /tmp/cockpit-tokyo.osm.pbf
+      - name: Generate and validate missing cells
+        env:
+          AREA: ${{ inputs.area }}
+          NEEDED: ${{ steps.check.outputs.needed }}
+        run: |
+          set -euo pipefail
+          if [ "$NEEDED" = true ]; then
+            /tmp/rc39-venv/bin/python scripts/build_road_nodes_pbf.py --area "$AREA" --input /tmp/cockpit-tokyo.osm.pbf --source-sha256 "$(sha256sum /tmp/kanto.osm.pbf | cut -d' ' -f1)" | tee /tmp/rc39-result.txt
+          else
+            # No missing cells in this selection: rebuild read-only index, no PBF read.
+            touch /tmp/unused.osm
+            python3 scripts/build_road_nodes_pbf.py --area "$AREA" --input /tmp/unused.osm | tee /tmp/rc39-result.txt
+          fi
+          { echo '## RC39 road data'; echo '```'; cat /tmp/rc39-result.txt; echo '```'; echo 'Source: OpenStreetMap contributors / ODbL; Geofabrik'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish validated JSON only
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/road-nodes/*.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish rc39 missing OSM road cells and index'
+            git push origin HEAD:main
+          fi
+          echo 'Repository saved. Check Pages publication separately; token pushes may not trigger Pages.'
