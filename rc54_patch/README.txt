@@ -6,3 +6,4 @@
 確認：GPS OFF、テストOFF、ODPT_ENABLED=0のまま、営業予測のrc54欄「模擬例で確認」を開ける。架空の新橋71→71、渋谷70→74。実際の運行とは無関係。実データとの照合は利用条件確認後。rc53の手動初期状態・取得間隔・中継キャッシュ・認証仕様は維持。自動更新・CronはOFF。
 配備：営業終了、GPS OFF、テストOFF。統合JSONと予約DB JSONを別々に端末保存。公開GitHubに個人データ・認証情報を置かない。リポジトリルートにrc54_patchを作り同梱8ファイルを配置。Build command=sh rc54_patch/cf-build-rc54.sh。Deploy command=npx wrangler deploy --config cf-cockpit-smoke/wrangler.json。既存共通ファイル10点を再利用。配備時ODPT_ENABLED=0、ODPT_CRON_ENABLED=0。rc53/rc47は上書きしない。認証キー・RAIL_CACHEを変更しない。設定保存後もrc53ならREADME更新による再ビルドを確認。
 検証：Nodeインライン構文検査、既存Worker/認証/自動更新模擬試験、新規比較の判定・期限・帰庫・二重加点・模擬DOM試験、仮共通ファイルでビルド生成試験。実Cloudflare・iPad・ODPT実情報によるrc54比較は未実施。予約統合バックアップ・効果測定・新規比較記録は未実装。更新後日報42、明細1224、GPS33、移動1183、予測868、道路288、予約1日182件を照合（新規実績がない場合）。異常時はrc53へ戻し、安易に削除/復元しない。
+rc54 deployment retry
