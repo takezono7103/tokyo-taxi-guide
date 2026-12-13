@@ -61,3 +61,4 @@ Cloudflareへの実配備・ODPTの実通信・iPadでの画面動作・実乗�
 必要ならBuild commandを以前の sh rc50_patch/cf-build-rc50.sh に戻す。
 Durable Objectの削除・移行の取消は勝手に実行しない。Workerのバージョン切り戻しができない場合、
 rc50の静的資材を再配備する手順を別途確認する。既存ブラウザDBを消さない。
+rc51 deployment retry
