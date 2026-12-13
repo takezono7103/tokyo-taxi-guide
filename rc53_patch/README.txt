@@ -7,3 +7,4 @@
 配備：営業終了、GPS OFF、テストOFF、統合JSONと予約DB JSONを別々に端末保存。公開GitHubに個人データ・キーを置かない。リポジトリルートのrc53_patch内に同梱7ファイルを配置。Build command=sh rc53_patch/cf-build-rc53.sh。Deploy commandは既存のnpx wrangler deploy --config cf-cockpit-smoke/wrangler.json。既存の共通ファイル10点を再利用。rc52・rc47のファイルは上書きしない。
 検証：Nodeインライン構文127本、Worker模擬試験、クライアント模擬DOM/通信試験、配備スクリプト構文・仮ファイルによる生成試験。実Cloudflare、iPad実機、ODPT継続取得・実DB照合は未実施。予約DB統合バックアップ・営業予測順位の変更は未実装。更新後日報42日、明細1224、GPS33日、移動1183、予測868、道路288、予約1日182件を画面照合。異常時はrc52へ戻し、安易に復元・削除しない。
 ODPT一般ガイドライン https://developer.odpt.org/terms/data_basic_use_guideline.html
+rc53 deployment retry
