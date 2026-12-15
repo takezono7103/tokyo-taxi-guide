@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const html=readFileSync(new URL('./taxi_cockpit_v070_rc63_test.html',import.meta.url),'utf8');
+const script=id=>html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1];
+const window={};vm.runInNewContext(script('rc54RailCore'),{window});const A=window.taxiRc54Rail;
+const now=Date.parse('2026-12-14T23:00:00+09:00');const q={position:true,railGpsFresh:true,night:true,complete:true,C:{ready:true,returnOK:true,r:{net:100,gap:10000}},base:[{name:'新橋・汐留',score:71,railFreeScore:71,km:.5,min:2},{name:'渋谷',score:74,railFreeScore:70,km:1,min:4}]};
+const links={'新橋・汐留':[['銀座線','新橋']],渋谷:[['銀座線','渋谷']]};
+const r={railway:'TokyoMetro.Ginza',label:'銀座線',from:now-1000,until:now+600000,message:'渋谷駅での信号確認のため、運転を見合わせています。'};
+const ev={updated:now-1000,source:'模擬',rows:[r]};const f=(qq=q,ee=ev)=>A.evaluate(qq,ee,links,now);const get=(a,n='渋谷')=>a.rows.find(x=>x.name===n);const delta=(qq=q,ee=ev)=>get(f(qq,ee)).delta;
+assert.equal(delta(),4);assert.equal(get(f()).trial,74);assert.equal(f().rows[0].name,'渋谷');assert.equal(get(f()).baseRank,2);assert.equal(get(f()).index,1);assert.equal(q.base[1].score,74);assert.equal(q.base[1].delta,undefined);
+for(const [message,d] of [['渋谷駅で信号確認のため遅れが出ています。',2],['平常通り運転しています。',0],['現在、１５分以上の遅延はありません。',0],['渋谷駅で運転を見合わせていましたが運転再開しました。',0],['渋谷駅で運転を見合わせていますが、運転再開見込みです。',0],['渋谷駅で運転を見合わせていません。',0],['運転を見合わせています。',0],['東渋谷駅で運転を見合わせています。',0],['渋谷駅で平常運転、遅れが出ています。',0]])assert.equal(delta(q,{...ev,rows:[{...r,message}]}),d,message);
+for(const change of [{railway:'Other.Ginza'},{railway:''},{until:now},{until:now+240000},{from:now+1000},{from:now-1200000}])assert.equal(delta(q,{...ev,rows:[{...r,...change}]}),0,JSON.stringify(change));
+assert.equal(delta(q,{...ev,updated:now-900000}),0);assert.equal(delta(q,{...ev,relayError:true}),0);assert.equal(delta(q,{...ev,rows:[r,{...r,message:'平常'}]}),0);
+for(const change of [{test:true},{railGpsFresh:false},{position:false},{complete:false},{C:{...q.C,ready:false}},{C:{...q.C,returnOK:false}},{C:{...q.C,ended:true}},{C:{...q.C,r:{net:60,gap:10000}}},{C:{...q.C,r:{net:100,gap:0}}}])assert.equal(delta({...q,...change}),0,JSON.stringify(change));
+assert.equal(delta({...q,base:q.base.map(x=>({...x,km:3}))}),0);assert.equal(delta({...q,base:q.base.map(x=>({...x,min:9}))}),0);
+assert.equal(A.evaluate(q,ev,{},now).rows.every(x=>x.delta===0),true);
+// Verify UI initialization and render with small mock DOM, no network or persistence injected.
+const elements=new Map();const el=()=>({textContent:'',style:{},classList:{contains:()=>true},children:[],set innerHTML(v){this.html=v;for(const [,id] of v.matchAll(/id="([^"]+)"/g))elements.set(id,el());},before(){},after(){},replaceChildren(){this.children=[];},append(...a){this.children.push(...a);}});
+for(const id of ['rc43Panel','rc26Dashboard','rc26Traffic','portraitGoV01'])elements.set(id,el());
+const document={getElementById:id=>elements.get(id),createElement:()=>el()};vm.runInNewContext(script('rc54RailUI'),{window,document});assert.match(elements.get('rc54Demo').textContent,/渋谷 70→74/);window.taxiForecastRailEvidence={...ev,updated:Date.now()-1000,rows:[{...r,from:Date.now()-1000,until:Date.now()+600000}]};window.taxiRc54Paint({...q,railLinks:links});assert.match(elements.get('rc54RailStatus').textContent,/鉄道補正あり/);assert.equal(elements.get('rc54RailRows').children.length,2);window.taxiForecastRailEvidence=null;window.taxiRc54Paint({...q,railLinks:links});assert.match(elements.get('rc54RailStatus').textContent,/有効な鉄道情報なし/);
+console.log('PASS: rail classification, exact ID/station, expiry/arrival, conflict, GPS and return guards, duplicate correction, read-only input, mock UI and demo');
