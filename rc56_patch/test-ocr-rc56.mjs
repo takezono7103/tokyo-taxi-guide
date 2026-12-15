@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync(new URL('./taxi_cockpit_v070_rc56_test.html',import.meta.url),'utf8');
+const start=html.indexOf('window.taxiRc2oOCR=');const window={};vm.runInNewContext(html.slice(start,html.indexOf('</script>',start)),{window});const O=window.taxiRc2oOCR;
+assert.equal(O.time('09:07'),'09:07');assert.equal(O.time('2400'),'');assert.equal(O.number('1,900'),'1900');assert.equal(O.number(''),'');
+assert.equal(O.gridQuality(Array.from({length:31},(_,i)=>i*50),1,1500).ok,true);
+assert.equal(O.gridQuality(Array.from({length:12},(_,i)=>i*50),1,1500).ok,false);
+assert.equal(O.gridQuality(Array.from({length:31},(_,i)=>i*50),1,2000).ok,false);
+const keys=['n','start','end','place','dest','cash','credit','remark'];
+const cells=[],words=[];function add(row,values,inks){keys.forEach((key,j)=>{const x=j*100,y=row*80,ink=inks[j]||0;cells.push({key,row,x,y,w:80,h:60,ink});if(values[j])words.push({x:x+40,y:y+30,w:0,h:0,text:values[j],conf:90});});}
+add(1,['1','08:10','08:30','品川区東品川','港区芝','0','3200',''],[400,900,900,1800,1800,300,1000]);
+add(2,['','08:30','08:40','港区芝','','','',''],[800,900,900,1800,0,0,0]);
+add(3,['','','','','','','',''],[300,300,300,600,0,50,10]);
+add(4,['2','09:00','09:00','港区芝','港区芝','500','0','迎C'],[400,900,900,1800,1800,800,300]);
+add(5,['','09:10','09:25','港区芝','品川区東品川','','',''],[200,900,900,1800,1800,0,0]);
+const rows=O.extract(cells,words,1).rows;assert.deepEqual(Array.from(rows,r=>r.line),[1,2,4,5]);assert.equal(rows[0].fare,'3200');assert.equal(rows[2].kind,'迎C');assert.equal(rows[3].fare,'');assert.deepEqual(Array.from(rows,r=>O.rowEvidence(r).use),[true,false,true,false]);
+assert.equal(O.rowEvidence({n:'',fare:'',raw:{},ink:{cash:300,credit:300}}).use,true);assert.equal(O.rowEvidence({n:'',fare:'',raw:{n:'休'},ink:{cash:300,credit:300}}).use,false);
+assert.match(html,/id='rc55OcrStatus'|id='rc55OcrStatus'/);assert.match(html,/if\(String\(el.value\)!==String\(v\)\)headerRaw/);
+console.log('PASS: grid guards, row/blank filtering, fare/time, cancellation, uncertain rows retained, aggregate OCR candidate only');
+// rc56 pure planning tests: no mutation, only candidates, bounded work, no cancellation inference.
+const r1={use:true,page:1,line:2,n:'2',start:'08:10',end:'08:30',place:'品川区東品川',dest:'港区芝',fare:'3200',kind:'通常',raw:{cash:'0',credit:'3200'},confidence:{n:95,start:99,end:99,credit:90,cash:90}};
+const r2={...r1,page:2,line:1,n:'2',start:'09:00',end:'09:20',fare:'500',kind:'迎C',raw:{cash:'500',credit:'0'},confidence:{n:90}};
+const r3={...r1,page:1,line:1,use:false,n:'9'};const h={rides:'1',cancel:'1',gross:'3700',out:'07:21',back:'02:48'};const rr=[r2,r3,r1];const saved=JSON.stringify(rr);
+assert.equal(O.sequence(rr,h)[0].r,r1);assert.equal(O.sequence(rr,h)[0].n,'1');assert.equal(O.sequence(rr,h)[0].countOK,true);assert.equal(O.sequence(rr,{rides:'3',cancel:'0'})[0].countOK,false);
+assert.equal(O.physical([...rr,{...r1}]),null);assert.equal(O.physical([...rr,{...r1,page:0}]),null);
+assert.deepEqual(Array.from(O.fareOptions({...r1,alt:{credit:'3500'}}),x=>x.value),['3500']);assert.equal(O.fareOptions({...r1,raw:{credit:'3200'},alt:{credit:'3500'}}).length,0);
+const cells2=rr.flatMap(r=>['n','start','end','cash','credit','place','dest'].map(key=>({page:r.page,row:r.line,key,ink:200})));let plan=O.precisionPlan(rr,cells2,h,'numeric',2);assert.equal(plan.targets.length,2);assert.ok(plan.targets.every(x=>x.c.key==='n'));assert.equal(plan.remaining,8);assert.ok(O.precisionPlan(rr,cells2,h,'address').targets.every(x=>['place','dest'].includes(x.c.key)));assert.equal(JSON.stringify(rr),saved);
+assert.ok(!O.precisionPlan([{...r1,alt:{n:''},reviewed:false}],cells2,h,'numeric').targets.some(x=>x.c.key==='n'));assert.equal(O.precisionPlan([{...r1,reviewed:true}],cells2,h,'numeric').targets.length,0);
+const day='2026-12-14',archive={daily:[{d:day,rides:1,cancelCount:1}],rides:[{d:day,scope:'full',n:1,at:day+'T08:10:00+09:00',end:day+'T08:30:00+09:00',place:r1.place,dest:r1.dest,fare:3200,cancel:false},{d:day,scope:'full',n:2,at:day+'T09:00:00+09:00',end:day+'T09:20:00+09:00',place:r2.place,dest:r2.dest,fare:500,cancel:true}]};
+const cmp=O.orderCompare(day,rr,archive);assert.equal(cmp.count,2);assert.equal(cmp.counts.n,1);assert.equal(cmp.counts.fare,2);assert.equal(cmp.counts.kind,2);assert.equal(O.orderCompare(day,[r1],archive),null);assert.equal(JSON.stringify(rr),saved);
+assert.match(html,/全ページ精密再OCR/);assert.match(html,/busy\(false\);\$\('o2Progress'\)\.textContent='';s2ReviewPaint\(\)/);
+console.log('PASS: rc56 physical order, duplicate/missing number priority, alternative fare only, 24-cell batching, reviewed/excluded/attempted guards, order comparison');
