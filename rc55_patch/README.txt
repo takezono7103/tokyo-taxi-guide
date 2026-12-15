@@ -5,3 +5,4 @@
 検証：日報原本をレンダリングしChromium Canvasで幾何・インク選別を検証。12/14：P1 17、P2 15、計32乗車候補、休憩回送など16行は除外候補、空白行は候補なし。12/12通常画質：P1 19、P2 18、計37候補（迎C含む）。別の薄いスキャンは表検出停止。OCR文字精度・実機CDN通信・iPad実機・Cloudflare配備は未検証。原本との全件照合を継続。Node構文129本、OCR判定模擬試験、従来鉄道関連3試験を通過。日報原本・バックアップ・CSV・認証情報をこのパッチに新規追加していない。
 配備：営業終了、GPS OFF、テストOFF。統合JSONと予約DB JSONを別々に端末保存。リポジトリルートにrc55_patchを作り、同梱9ファイルを配置。Build command=sh rc55_patch/cf-build-rc55.sh。Deploy command=npx wrangler deploy --config cf-cockpit-smoke/wrangler.json。Root directory=/。ODPT_ENABLED=0、ODPT_CRON_ENABLED=0。既存共通ファイル10点を再利用。rc54やrc47を上書きしない。必要ならREADME更新で再ビルド。認証キー・RAIL_CACHEは変更しない。
 更新確認：タイトルrc55、日報43日、明細1256件、GPS34日を確認（以降の登録がない場合）。予測・道路・予約DBも更新前の画面と照合。12/14は登録済みなので本番保存を再実行しない。OCR試験は詳細画面で可能な場合のみ、登録済み日の上書きは不可。次回の未登録日報で原本と照合し、CSV/JSONの代替手段を維持する。異常があればBuild commandをrc54へ戻し、再ビルド。端末データを削除しない。12/14の総走行距離307→301、実車率未入力→61.5の修正は今回未実装。予約DB統合も未実装。
+rc55 deployment retry
