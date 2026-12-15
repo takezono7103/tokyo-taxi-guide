@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const html=readFileSync(new URL('./taxi_cockpit_v070_rc55_test.html',import.meta.url),'utf8');
+const start=html.indexOf('window.taxiRc2oOCR=');const window={};vm.runInNewContext(html.slice(start,html.indexOf('</script>',start)),{window});const O=window.taxiRc2oOCR;
+assert.equal(O.time('09:07'),'09:07');assert.equal(O.time('2400'),'');assert.equal(O.number('1,900'),'1900');assert.equal(O.number(''),'');
+assert.equal(O.gridQuality(Array.from({length:31},(_,i)=>i*50),1,1500).ok,true);
+assert.equal(O.gridQuality(Array.from({length:12},(_,i)=>i*50),1,1500).ok,false);
+assert.equal(O.gridQuality(Array.from({length:31},(_,i)=>i*50),1,2000).ok,false);
+const keys=['n','start','end','place','dest','cash','credit','remark'];
+const cells=[],words=[];function add(row,values,inks){keys.forEach((key,j)=>{const x=j*100,y=row*80,ink=inks[j]||0;cells.push({key,row,x,y,w:80,h:60,ink});if(values[j])words.push({x:x+40,y:y+30,w:0,h:0,text:values[j],conf:90});});}
+add(1,['1','08:10','08:30','品川区東品川','港区芝','0','3200',''],[400,900,900,1800,1800,300,1000]);
+add(2,['','08:30','08:40','港区芝','','','',''],[800,900,900,1800,0,0,0]);
+add(3,['','','','','','','',''],[300,300,300,600,0,50,10]);
+add(4,['2','09:00','09:00','港区芝','港区芝','500','0','迎C'],[400,900,900,1800,1800,800,300]);
+add(5,['','09:10','09:25','港区芝','品川区東品川','','',''],[200,900,900,1800,1800,0,0]);
+const rows=O.extract(cells,words,1).rows;assert.deepEqual(Array.from(rows,r=>r.line),[1,2,4,5]);assert.equal(rows[0].fare,'3200');assert.equal(rows[2].kind,'迎C');assert.equal(rows[3].fare,'');assert.deepEqual(Array.from(rows,r=>O.rowEvidence(r).use),[true,false,true,false]);
+assert.equal(O.rowEvidence({n:'',fare:'',raw:{},ink:{cash:300,credit:300}}).use,true);assert.equal(O.rowEvidence({n:'',fare:'',raw:{n:'休'},ink:{cash:300,credit:300}}).use,false);
+assert.match(html,/id='rc55OcrStatus'|id='rc55OcrStatus'/);assert.match(html,/if\(String\(el.value\)!==String\(v\)\)headerRaw/);
+console.log('PASS: grid guards, row/blank filtering, fare/time, cancellation, uncertain rows retained, aggregate OCR candidate only');
