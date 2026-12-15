@@ -7,3 +7,4 @@
 検証：インラインJS構文129本、シェル構文、既存OCR模擬試験、新規金額形式・明示0・候補組合せ・対象上限・集計選択のみ反映の試験、鉄道3試験。ブラウザ・実Tesseract・Cloudflare配備は未確認。
 配備：営業終了、GPS OFF、テストOFF。統合JSON、予約DB JSONを別々に保存。GitHubルートのrc59_patchに同梱9ファイルを置く。Build command=sh rc59_patch/cf-build-rc59.sh。Deploy command=npx wrangler deploy --config cf-cockpit-smoke/wrangler.json。Root directory=/、branch=main、ODPT_ENABLED=0、ODPT_CRON_ENABLED=0。認証情報・RAIL_CACHE変更不要。必要時README更新で再ビルド。異常時rc58に戻す。Safariデータ消去禁止。
 実機：保存件数確認。12/14 PDF＋root GPXを選択、通常OCR、運賃欄を拡張再OCR、運賃一覧と原本順比較の結果確認。集計欄を精密再OCRし、一覧を確認。今回の検証は登録済み日報のため営業実績保存しない。別日報で汎化を検証する必要あり。
+rc59 deployment retry
