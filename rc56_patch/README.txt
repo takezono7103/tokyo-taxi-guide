@@ -5,3 +5,4 @@
 検証：Nodeの全インラインJS構文129本、既存OCR試験、追加の番号・候補・バッチ・比較模擬試験、従来鉄道関連3試験。12/14バックアップの実データ構造で原本順比較の自己照合試験（OCR精度検証ではない）。ブラウザ起動は実行環境の制限で未検証。実際の文字認識率、CDN通信、iPad操作、Cloudflare配備は未検証。日報PDF・GPX・確認済み明細・バックアップ・認証情報を新たに同梱していない。既存DB保存キー・スキーマ・Workerを維持。
 配備：営業終了、GPS OFF、テストOFF。統合JSONと予約DB JSONを別々に端末保存。リポジトリルートにrc56_patchを作り、同梱9ファイルを配置。Build command=sh rc56_patch/cf-build-rc56.sh。Deploy command=npx wrangler deploy --config cf-cockpit-smoke/wrangler.json。Root directory=/。ODPT_ENABLED=0、ODPT_CRON_ENABLED=0。共通ファイル10点を再利用。rc55を削除しない。必要ならREADME更新で再ビルド。認証キー・RAIL_CACHEは変更しない。
 実機確認：タイトルrc56、日報43日、明細1256件、GPS34日、移動1214区間、予測1084件、道路317区画（更新前と比較）、予約DBを確認。12/14は登録済みなので再保存しない。詳細画面の全ページOCR→原本順比較→精密再OCR（数字・運賃）→補正候補表示を試験し、元の認識値が自動変更されないことを確認する。必要なら原本で確認した候補を下書き上で採用し比較。営業DBへ上書きしない。異常時はBuild commandをrc55に戻し再ビルド。Safariデータ削除はしない。
+rc56 deployment retry
