@@ -7,3 +7,4 @@
 配備：営業終了、GPS OFF、テストOFF。統合JSON、予約DB JSONを別々に保存。GitHubルートのrc60_patchに同梱10ファイルを置く。Build command=sh rc60_patch/cf-build-rc60.sh。Deploy command=npx wrangler deploy --config cf-cockpit-smoke/wrangler.json。Root directory=/、branch=main、ODPT_ENABLED=0、ODPT_CRON_ENABLED=0。認証情報・RAIL_CACHE変更不要。必要時README更新で再ビルド。異常時rc59へ戻す。Safariデータ消去禁止。
 検証：インラインJS131本、シェル構文、既存OCR模擬試験、鉄道3試験、予約重複・未登録・形式不正・修正案の非破壊試験。実予約集計JSON2ファイルで2日407件・迎車366件の統合を確認（パッチには実データを同梱しない）。ブラウザ・iPad・IndexedDB実機・実Cloudflare配備は未検証。
 実機：設定で保存件数と予約DB件数を確認、従来の全データ統合バックアップを保存しファイルを確認。同じ一括JSONを予約DBの比較・復元プレビューで選択（全集計一致・変更なしが期待値）。部分修正案は12/14実車率61.5%を原本確認して比較（距離は空欄）し、営業DBは変更しない。
+rc60 deployment retry
