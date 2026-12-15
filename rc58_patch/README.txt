@@ -6,3 +6,4 @@
 検証：12/14 PDFから12欄の切り出し位置を目視確認（OCR実行とは別）。全インラインJS構文129本、OCR既存模擬試験、rc58候補形式・差額点検・運賃候補一覧の模擬試験、鉄道関連3試験。実ブラウザ起動、Tesseract実行精度、CDN通信、Cloudflare本番配備・実機データ保持は未確認。既存DBキー・スキーマ・Workerは変更なし。日報・GPX・個人データ・認証情報は同梱しない。
 配備：営業終了、GPS OFF、テストOFF。統合JSON・予約DB JSONは別々にバックアップ。リポジトリルートのrc58_patchへ同梱9ファイルを置く。Build command=sh rc58_patch/cf-build-rc58.sh。Deploy command=npx wrangler deploy --config cf-cockpit-smoke/wrangler.json。Root directory=/。ODPT_ENABLED=0、ODPT_CRON_ENABLED=0。従来の認証キーとRAIL_CACHEを変更しない。必要時README更新で再ビルド。異常時rc57へ戻す。Safariデータ消去・既存パッチ削除禁止。
 実機：タイトルrc58、保存件数、予約DBを確認。12/14 PDF＋root GPXを選択、全ページOCR、集計欄を精密再OCR、候補画像を原本と照合、運賃の要確認行・補正候補を表示。税込117340、税抜106670、休憩192分、通常32件、迎C0件等を原本と比較（保存済み日報へ上書きしない）。候補の実際の正答率は別途評価。
+rc58 deployment retry
