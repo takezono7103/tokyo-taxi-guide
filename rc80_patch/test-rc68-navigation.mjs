@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const h=readFileSync(new URL('./taxi_cockpit_v070_rc80_test.html',import.meta.url),'utf8');
+const s=h.match(/<script id="rc26UI">([\s\S]*?)<\/script>/)[1];
+assert(h.includes('<div id="rc67DecisionRow"><section id="e2Summary"'));
+for(const id of ['rc26Detail','rc26Prep','rc26Test','rc26DB','rc26Forecast'])assert(s.indexOf(`$('${id}').onclick=`)>=0&&s.indexOf(`$('${id}').onclick=`)<s.indexOf('panel.insertBefore(trial,anchor||null)'));
+assert(s.includes('while(anchor&&anchor.parentElement!==panel)anchor=anchor.parentElement'));
+assert(s.includes("home.classList.remove('rc26-compact')"));
+const header=h.match(/<script id='rc68HeaderNavigation'>([\s\S]*?)<\/script>/)[1];
+assert(header.includes("get('home')?.classList.remove('rc26-compact')"));assert(header.includes('v0531TestPanel'));assert(!/setForecastTest|localStorage|shiftGpsStart/.test(header));
+assert.match(h,/if\(mainGpsActive\(\)\|\|by\('dash-gps-on'\)\?\.classList\.contains\('gps-command-active'\)\)/);assert.match(h,/if\(by\('shiftGpsEnd'\)&&!by\('shiftGpsEnd'\)\.disabled\)/);
+console.log('PASS rc68: nested anchor, independent navigation registration, compact reveal, original test guards');
