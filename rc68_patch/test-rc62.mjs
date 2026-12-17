@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const h=readFileSync(new URL('./taxi_cockpit_v070_rc68_test.html',import.meta.url),'utf8'),w={};
+vm.runInNewContext(h.match(/<script id="rc62Core">([\s\S]*?)<\/script>/)[1],{window:w});
+const A=w.taxiRc62,now=1000000,fix={at:now-2000,accuracy:5,heading:13},road={fixAt:now-1000,headingAt:now-5000};
+let v=A.sources({Flow:{ok:true},Road:{ok:true,partial:true},Rail:{ok:false},Weather:{ok:true}});assert.equal(v.full,2);assert.equal(v.partial,1);assert.equal(v.missing,2);assert.equal(A.sources().missing,5);
+assert.equal(A.position({main:true,fix},road,now).state,'ok');assert.equal(A.position({main:true,fix},road,now).heading,true);assert.equal(A.position({main:true,fix},{...road,headingAt:now-12000},now).heading,false);assert.equal(A.position({main:true,fix:{...fix,at:now-60001}},road,now).state,'waiting');assert.equal(A.position({main:true,fix:{...fix,at:now+1}},road,now).state,'waiting');assert.equal(A.position({main:false,fix},road,now).state,'off');assert.equal(A.position({test:true},road,now).state,'test');assert.equal(A.position({main:true,fix:{...fix,accuracy:150}},road,now).road,false);
+const q={mode:'rest',restTotalMs:5400000,shiftDate:'2026-12-14'},g={active:true,mode:'rest',dutyDate:'2026-12-14'};assert.equal(A.quick(q,g).rest,90);assert.equal(A.quick(q,g).state,'GPS状態一致');assert.equal(A.quick(q,{...g,mode:'call'}).state,'GPS状態不一致・要確認');assert.equal(A.quick(q,{...g,dutyDate:'2026-12-15'}).rest,null);assert.equal(A.quick(q,{active:false}).state,'GPS営業記録停止中');assert.equal(A.quick(null,g).mode,'未確認');
+const snap={dates:['2026-12-13','2026-12-14','2026-12-15'],counts:{listed_rows:651}};assert.match(A.reservation(snap,'14:30'),/順位未反映/);assert.match(A.reservation(snap,'14:31'),/掲載時間外/);assert.match(A.reservation(null,'10:00'),/未登録/);
+assert.match(h,/window\.taxiRc1gRailRefresh=\(\)=>load\(true,rc51TokenOK\(rc51Token\)\)/);assert.match(h,/rc62ReservationOpen/);
+const ui=h.match(/<script id="rc62UI">([\s\S]*?)<\/script>/)[1];assert.doesNotMatch(ui,/localStorage|indexedDB|fetch\(|\.switchTo\(|\.setItem\(/);console.log('PASS rc62: five-source counts, partial/missing, GPS expiry/accuracy/heading, shift mismatch/rest, reservation window, no new writes or network in UI');
