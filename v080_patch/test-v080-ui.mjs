@@ -1,0 +1,15 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const h=fs.readFileSync(new URL('./taxi_cockpit_v080_test.html',import.meta.url),'utf8'),get=(id,tag='script')=>h.match(new RegExp('<'+tag+' id="'+id+'">([\\s\\S]*?)<\\/'+tag+'>'))[1];
+const nodes=new Map();class E{constructor(t){this.tagName=t.toUpperCase();this.children=[];this._t='';this.open=false;}set id(v){this._id=v;nodes.set(v,this);}get id(){return this._id;}set textContent(t){this._t=String(t);this.children=[];}get textContent(){return [this._t,...this.children.map(e=>e.textContent)].join(' ');}append(...e){this.children.push(...e);}replaceChildren(...e){this.children=e;this._t='';}scrollIntoView(){this.scrolled=true;}};
+const root=new E('div');root.id='v080Overview';const gps=new E('details');gps.id='rc92Gps';const fare=new E('details');fare.id='rc93Fare';const backup=new E('details');backup.id='rc97Check';
+let selected=false;const listeners={},w={addEventListener:(n,fn)=>listeners[n]=fn,taxiV080CheckMirror:async()=>({core:{},rows:[{key:'daily',current:44,file:43,absent:1,extra:0,changed:0}],reservation:{current:7,file:6,absent:1,extra:0,changed:0}})};
+const ctx=vm.createContext({window:w,document:{getElementById:k=>nodes.get(k),createElement:t=>new E(t),querySelector:()=>({click:()=>selected=true})},requestAnimationFrame:fn=>fn()});
+for(const id of ['rc99Core','v080Core','v080UI'])vm.runInContext(get(id),ctx);
+const d=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2],'utf8')):{metrics:{営業日報:2,乗降明細:3},rows:[],fareDetails:[],dayDetails:[{gpsReview:{date:'2026-09-07',status:'missing',confirmed:false,kind:'通常'}}]};
+listeners['taxi:rc99-diagnostic']({detail:d});
+if(process.argv[2]){assert(root.textContent.includes('GPS概要なし 8日'));assert(root.textContent.includes('通常 42・途中終了 1'));assert(root.textContent.includes('30,670円'));}else assert(root.textContent.includes('GPS概要なし 1日'));
+const button=t=>root.children.find(x=>x.tagName==='BUTTON'&&x.textContent.trim()===t);
+button('GPS理由・日別確認').onclick();assert(gps.open&&gps.scrolled);button('売上差・原本確認').onclick();assert(fare.open&&fare.scrolled);button('バックアップファイル確認').onclick();assert(backup.open&&backup.scrolled&&selected);
+await button('端末内予備の詳細比較').onclick();assert(root.textContent.includes('日報 44/43（不足 1'));assert(root.textContent.includes('予約 7/6日'));
+w.taxiV080CheckMirror=async()=>{throw Error('停止条件')};await button('端末内予備の詳細比較').onclick();assert(root.textContent.includes('詳細比較停止：停止条件'));
+console.log('PASS v0.8.0 mock DOM: actual diagnostic presentation, day/fare/backup nav, asynchronous manual mirror summary and failure');

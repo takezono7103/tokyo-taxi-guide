@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+const h=fs.readFileSync(new URL('./taxi_cockpit_v080_test.html',import.meta.url),'utf8');
+const expected=['home','portraitGoV01','highwaySearchV054','places','salesAnalysisV076','shiftReconcileV0430','settings'];
+const css=h.match(/header nav\.tabs>\.tab:not\(:is\(([^)]+)\)\)\{display:none!important\}/)[1];assert.deepEqual([...css.matchAll(/data-tab="([^"]+)"/g)].map(x=>x[1]),expected);
+expected.forEach((id,i)=>assert(h.includes(`body>header nav.tabs>.tab[data-tab="${id}"]{order:${i}!important}`)));
+assert(h.includes('id="salesAnalysisV076" class="section"'));assert(h.includes('id="dash-open-portrait-quick"'));assert(h.includes('data-tab="portraitQuickV01"'));assert(!h.includes('rc65AnalysisOpen'));
+const ui=h.match(/<script id="rc65UI">([\s\S]*?)<\/script>/)[1];assert(ui.includes("root=$('salesAnalysisV076')"));assert(ui.includes('root.append(panel)'));assert(ui.includes('new MutationObserver(syncView)'));assert(ui.includes('if(!guard()){close();'));assert(ui.includes('window.taxiRc2hArchive.get()'));assert(ui.includes('taxi:rc2x-close-saved'));assert(ui.includes("$('f2Full')?.click()"));assert(h.includes("if(!tab('salesAnalysisV076'))return false"));
+let n=0;for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){if(/\bsrc=/.test(m[1])||/type=["'](?:application\/json|application\/ld\+json)["']/.test(m[1]))continue;new vm.Script(m[2],{filename:m[1]||'inline'});n++;}console.log('PASS rc76: seven visible tabs, order, quick link, analysis migration, refresh, guard, audit route; '+n+' inline scripts parse');
