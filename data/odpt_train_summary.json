@@ -1,156 +1,156 @@
 {
   "schema": 1,
   "ok": true,
-  "fetchedAt": "2026-12-21T22:59:51Z",
+  "fetchedAt": "2026-12-22T03:44:11Z",
   "provider": "ODPT TrainInformation",
   "note": "Provider coverage is limited. An empty result does not imply normal operation.",
   "entries": [
     {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.Ginza",
-      "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.Marunouchi",
-      "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.MarunouchiBranch",
-      "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.Hibiya",
-      "message": "一部の列車に遅れが出ています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.Tozai",
-      "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.Chiyoda",
-      "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.Yurakucho",
-      "message": "一部の列車に遅れが出ています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.Hanzomon",
-      "message": "東武伊勢崎線内で架線凍結のため、渋谷方面への女性専用車両を中止しています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.Namboku",
-      "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TokyoMetro",
-      "railway": "TokyoMetro.Fukutoshin",
-      "message": "一部の列車に遅れが出ています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TamaMonorail",
-      "railway": "TamaMonorail.TamaMonorail",
-      "message": "平常通り運転しております。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
+      "operator": "TWR",
+      "railway": "TWR.Rinkai",
+      "message": "平常通り運転しています。",
+      "sourceUpdated": "2026-12-22T12:43:00+09:00",
+      "validUntil": "2026-12-22T12:48:00+09:00"
     },
     {
       "operator": "MIR",
       "railway": "MIR.TsukubaExpress",
       "message": "現在、平常通り運転しています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
-    },
-    {
-      "operator": "TWR",
-      "railway": "TWR.Rinkai",
-      "message": "平常通り運転しています。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
+      "sourceUpdated": "2026-12-22T12:43:00+09:00",
+      "validUntil": "2026-12-22T12:48:00+09:00"
     },
     {
       "operator": "YokohamaMunicipal",
       "railway": "YokohamaMunicipal.Blue",
       "message": "平常運行",
-      "sourceUpdated": "2026-12-22T07:59:01+09:00",
-      "validUntil": "2026-12-22T08:04:01+09:00"
+      "sourceUpdated": "2026-12-22T12:43:01+09:00",
+      "validUntil": "2026-12-22T12:48:01+09:00"
     },
     {
       "operator": "YokohamaMunicipal",
       "railway": "YokohamaMunicipal.Green",
       "message": "平常運行",
-      "sourceUpdated": "2026-12-22T07:59:01+09:00",
-      "validUntil": "2026-12-22T08:04:01+09:00"
+      "sourceUpdated": "2026-12-22T12:43:01+09:00",
+      "validUntil": "2026-12-22T12:48:01+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.Ginza",
+      "message": "現在、平常どおり運転しています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.Marunouchi",
+      "message": "現在、平常どおり運転しています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.MarunouchiBranch",
+      "message": "現在、平常どおり運転しています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.Hibiya",
+      "message": "東武伊勢崎線内で架線凍結のため、ダイヤが乱れています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.Tozai",
+      "message": "現在、平常どおり運転しています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.Chiyoda",
+      "message": "現在、平常どおり運転しています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.Yurakucho",
+      "message": "現在、平常どおり運転しています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.Hanzomon",
+      "message": "東武伊勢崎線内で架線凍結のため、ダイヤが乱れています。 この影響で東武スカイツリーラインとの直通運転を中止しています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.Namboku",
+      "message": "現在、平常どおり運転しています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TokyoMetro",
+      "railway": "TokyoMetro.Fukutoshin",
+      "message": "現在、平常どおり運転しています。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Asakusa",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Mita",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Shinjuku",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Oedo",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Arakawa",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.NipporiToneri",
-      "message": "日暮里・舎人ライナーは、05時57分頃、足立小台駅にて発生したホームドア点検のため、ダイヤが乱れています。なお、運転本数の大幅な減少のため、運転間隔が大幅に空いている区間があります。振替輸送をご利用ください。",
-      "sourceUpdated": "2026-12-22T07:59:00+09:00",
-      "validUntil": "2026-12-22T08:04:00+09:00"
+      "message": "現在、１５分以上の遅延はありません。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
+    },
+    {
+      "operator": "TamaMonorail",
+      "railway": "TamaMonorail.TamaMonorail",
+      "message": "平常通り運転しております。",
+      "sourceUpdated": "2026-12-22T12:44:00+09:00",
+      "validUntil": "2026-12-22T12:49:00+09:00"
     }
   ]
 }
