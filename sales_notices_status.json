@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-22T10:59:30+09:00",
+  "checkedAt": "2026-12-23T09:13:34+09:00",
   "mode": "change-monitor-only",
   "sources": {
     "road": {
       "url": "https://www.shutoko.jp/control/large-scale/",
       "state": "error",
-      "attemptedAt": "2026-12-21T08:10:51+09:00",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
       "lastSuccessAt": null,
       "fingerprint": null,
       "fingerprintUrl": "https://www.shutoko.jp/control/large-scale/?sType=0",
-      "detail": "HTTP 429：再取得保留（2026-12-23T08:10:51+09:00以降）・公式で手動確認",
+      "detail": "robots.txt HTTP 429：取得失敗・手動確認／再取得は 2026-12-25T09:13:34+09:00 以降",
       "httpStatus": 429,
       "stage": "robots.txt",
-      "retryNotBefore": "2026-12-23T08:10:51+09:00"
+      "retryNotBefore": "2026-12-25T09:13:34+09:00"
     },
     "event": {
       "url": "https://www.tokyo-dome.co.jp/dome/event",
       "state": "same",
-      "attemptedAt": "2026-12-22T10:59:30+09:00",
-      "lastSuccessAt": "2026-12-22T10:59:30+09:00",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
+      "lastSuccessAt": "2026-12-23T09:13:34+09:00",
       "fingerprint": "6b1d38b15ee1c35f7c6b4da55508b9b8e82bcc7200cf8758d1f3ba42a341c62f",
       "fingerprintUrl": "https://www.tokyo-dome.co.jp/dome/event",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
@@ -27,8 +27,8 @@
     "go": {
       "url": "https://go.goinc.jp/news",
       "state": "same",
-      "attemptedAt": "2026-12-22T10:59:30+09:00",
-      "lastSuccessAt": "2026-12-22T10:59:30+09:00",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
+      "lastSuccessAt": "2026-12-23T09:13:34+09:00",
       "fingerprint": "fadbfcb4cc810830d876fb52a15170e3e9d9a047acba4d5411232e63b31f7acc",
       "fingerprintUrl": "https://go.goinc.jp/news",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
@@ -36,17 +36,17 @@
     "budokan": {
       "url": "https://www.nipponbudokan.or.jp/event/",
       "state": "changed",
-      "attemptedAt": "2026-12-22T10:59:30+09:00",
-      "lastSuccessAt": "2026-12-22T10:59:30+09:00",
-      "fingerprint": "cd71e4a045f02de30569290800d6f1b857e47a88c2f899a2960bd34d66f76aa4",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
+      "lastSuccessAt": "2026-12-23T09:13:34+09:00",
+      "fingerprint": "3ebb19462c2c5af8b5082560615fa1a5dd8788486784aecc9bb92cba72c88b7d",
       "fingerprintUrl": "https://www.nipponbudokan.or.jp/event/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
     },
     "ariake": {
       "url": "https://ariake-arena.tokyo/event/",
       "state": "same",
-      "attemptedAt": "2026-12-22T10:59:30+09:00",
-      "lastSuccessAt": "2026-12-22T10:59:30+09:00",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
+      "lastSuccessAt": "2026-12-23T09:13:34+09:00",
       "fingerprint": "b110f3bc6465a55d154748859c2c2dd712e3bab63a5a86f871c9dc0942fb5d9f",
       "fingerprintUrl": "https://ariake-arena.tokyo/event/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
@@ -54,17 +54,17 @@
     "garden": {
       "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/",
       "state": "changed",
-      "attemptedAt": "2026-12-22T10:59:30+09:00",
-      "lastSuccessAt": "2026-12-22T10:59:30+09:00",
-      "fingerprint": "8a58faa32d8fb57136507b3fce6056f11bd987c629705e6451af9cd3ac46ae2d",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
+      "lastSuccessAt": "2026-12-23T09:13:34+09:00",
+      "fingerprint": "cfc6523bc2bbfe916c0145f03a81685c80d6382d4ff474dfdea4cb2de748471d",
       "fingerprintUrl": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
     },
     "forum": {
       "url": "https://www.t-i-forum.co.jp/visitors/event/",
       "state": "same",
-      "attemptedAt": "2026-12-22T10:59:30+09:00",
-      "lastSuccessAt": "2026-12-22T10:59:30+09:00",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
+      "lastSuccessAt": "2026-12-23T09:13:34+09:00",
       "fingerprint": "e6212f36127565e92ecf7b15daf59ddc1f41d58d4938c8b82f3977d344e69c05",
       "fingerprintUrl": "https://www.t-i-forum.co.jp/visitors/event/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
@@ -72,8 +72,8 @@
     "stadium": {
       "url": "https://jns-e.com/calendar/",
       "state": "same",
-      "attemptedAt": "2026-12-22T10:59:30+09:00",
-      "lastSuccessAt": "2026-12-22T10:59:30+09:00",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
+      "lastSuccessAt": "2026-12-23T09:13:34+09:00",
       "fingerprint": "bf640072890610618f7344cbb3d1ed1cabdc38ca114974aa923be4c041249bb7",
       "fingerprintUrl": "https://jns-e.com/calendar/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
@@ -81,8 +81,8 @@
     "yoyogi": {
       "url": "https://www.jpnsport.go.jp/yoyogi/event/1st.html",
       "state": "same",
-      "attemptedAt": "2026-12-22T10:59:30+09:00",
-      "lastSuccessAt": "2026-12-22T10:59:30+09:00",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
+      "lastSuccessAt": "2026-12-23T09:13:34+09:00",
       "fingerprint": "e3770d5fd37a91940270570810e90331f19927495851ec32a78e71160b97651e",
       "fingerprintUrl": "https://www.jpnsport.go.jp/yoyogi/event/1st.html",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
@@ -90,8 +90,8 @@
     "bigsight": {
       "url": "https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0",
       "state": "same",
-      "attemptedAt": "2026-12-22T10:59:30+09:00",
-      "lastSuccessAt": "2026-12-22T10:59:30+09:00",
+      "attemptedAt": "2026-12-23T09:13:34+09:00",
+      "lastSuccessAt": "2026-12-23T09:13:34+09:00",
       "fingerprint": "fb74c4aefee9ad60807c8434c673226edd2fecb51cedd3e1b607d2d99fddbec5",
       "fingerprintUrl": "https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
