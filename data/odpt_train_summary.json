@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ok": true,
-  "fetchedAt": "2026-12-24T15:19:40Z",
+  "fetchedAt": "2026-12-24T20:43:25Z",
   "provider": "ODPT TrainInformation",
   "note": "Provider coverage is limited. An empty result does not imply normal operation.",
   "entries": [
@@ -9,148 +9,148 @@
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.Ginza",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.Marunouchi",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.MarunouchiBranch",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.Hibiya",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.Tozai",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.Chiyoda",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.Yurakucho",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.Hanzomon",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.Namboku",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "TokyoMetro",
       "railway": "TokyoMetro.Fukutoshin",
       "message": "現在、平常どおり運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
-    },
-    {
-      "operator": "MIR",
-      "railway": "MIR.TsukubaExpress",
-      "message": "現在、平常通り運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
-    },
-    {
-      "operator": "YokohamaMunicipal",
-      "railway": "YokohamaMunicipal.Blue",
-      "message": "平常運行",
-      "sourceUpdated": "2026-12-25T00:19:01+09:00",
-      "validUntil": "2026-12-25T00:24:01+09:00"
-    },
-    {
-      "operator": "YokohamaMunicipal",
-      "railway": "YokohamaMunicipal.Green",
-      "message": "平常運行",
-      "sourceUpdated": "2026-12-25T00:19:01+09:00",
-      "validUntil": "2026-12-25T00:24:01+09:00"
-    },
-    {
-      "operator": "TWR",
-      "railway": "TWR.Rinkai",
-      "message": "平常通り運転しています。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
-    },
-    {
-      "operator": "TamaMonorail",
-      "railway": "TamaMonorail.TamaMonorail",
-      "message": "平常通り運転しております。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Asakusa",
-      "message": "浅草線は、京成線内にて発生した脱線事故のため、浅草橋駅～押上駅間で運転を見合わせています。運転本数を大幅に減らしています。振替輸送を実施しています。相互直通運転は実施していません。最新の運行情報にご注意ください。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "message": "浅草線は、京成線内にて発生した脱線のため、浅草橋駅～押上駅間で運転を見合わせています。運転本数を大幅に減らしており、振替輸送を実施しています。相互直通運転は実施していません。",
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Mita",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Shinjuku",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Oedo",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.Arakawa",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     },
     {
       "operator": "Toei",
       "railway": "Toei.NipporiToneri",
       "message": "現在、１５分以上の遅延はありません。",
-      "sourceUpdated": "2026-12-25T00:19:00+09:00",
-      "validUntil": "2026-12-25T00:24:00+09:00"
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
+    },
+    {
+      "operator": "TWR",
+      "railway": "TWR.Rinkai",
+      "message": "平常通り運転しています。",
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
+    },
+    {
+      "operator": "YokohamaMunicipal",
+      "railway": "YokohamaMunicipal.Blue",
+      "message": "平常運行",
+      "sourceUpdated": "2026-12-25T05:43:01+09:00",
+      "validUntil": "2026-12-25T05:48:01+09:00"
+    },
+    {
+      "operator": "YokohamaMunicipal",
+      "railway": "YokohamaMunicipal.Green",
+      "message": "平常運行",
+      "sourceUpdated": "2026-12-25T05:43:01+09:00",
+      "validUntil": "2026-12-25T05:48:01+09:00"
+    },
+    {
+      "operator": "MIR",
+      "railway": "MIR.TsukubaExpress",
+      "message": "現在、平常通り運転しています。",
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
+    },
+    {
+      "operator": "TamaMonorail",
+      "railway": "TamaMonorail.TamaMonorail",
+      "message": "平常通り運転しております。",
+      "sourceUpdated": "2026-12-25T05:43:00+09:00",
+      "validUntil": "2026-12-25T05:48:00+09:00"
     }
   ]
 }
