@@ -3,9 +3,9 @@
   "source": "tokyo-bigsight-ccby",
   "url": "https://www.opendata.metro.tokyo.lg.jp/tokyobigsight/tokyobigsighteventinformation.csv",
   "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0",
-  "checkedAt": "2026-12-25T09:14:05+09:00",
-  "lastSuccessAt": "2026-12-25T09:14:05+09:00",
-  "modifiedAt": "2026-11-30T09:52:41+09:00",
+  "checkedAt": "2026-12-26T08:58:38+09:00",
+  "lastSuccessAt": "2026-12-26T08:58:38+09:00",
+  "modifiedAt": "2026-12-25T13:53:39+09:00",
   "state": "ok",
   "detail": "CSV取得・形式検証成功（開催実施未確認）",
   "items": [
@@ -344,14 +344,278 @@
       "start": null,
       "end": null,
       "hours": "時間未定/Time not fixed"
+    },
+    {
+      "title": "就活直前EXPO",
+      "dayStart": "2027-02-27",
+      "dayEnd": "2027-02-28",
+      "start": null,
+      "end": null,
+      "hours": "12:00-17:00"
+    },
+    {
+      "title": "日経メッセ2027 街づくり・店づくり総合展",
+      "dayStart": "2027-03-02",
+      "dayEnd": "2027-03-05",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "I・Doll VOL.79",
+      "dayStart": "2027-03-07",
+      "dayEnd": "2027-03-07",
+      "start": "11:30",
+      "end": "16:30",
+      "hours": "11:30-16:30"
+    },
+    {
+      "title": "FOODEX JAPAN 2027",
+      "dayStart": "2027-03-09",
+      "dayEnd": "2027-03-12",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "民間医局レジナビフェア2027 東京春 ~臨床研修プログラム~",
+      "dayStart": "2027-03-14",
+      "dayEnd": "2027-03-14",
+      "start": null,
+      "end": null,
+      "hours": "11:00-17:00"
+    },
+    {
+      "title": "HCJ2027 第55回国際ホテル・レストラン・ショー",
+      "dayStart": "2027-03-16",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "HCJ2027 第48回フード・ケータリングショー",
+      "dayStart": "2027-03-16",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "HCJ2027 第27回厨房設備機器展",
+      "dayStart": "2027-03-16",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00 / 別時間欄あり・公式要確認"
+    },
+    {
+      "title": "健康博覧会2027",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "健康食品&サプリメントEXPO",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "オーガニック&ナチュラルEXPO",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "健康&美容ファクトリーEXPO",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "ボディ&マインドリカバリーEXPO",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "ビューティー&ウェルネスEXPO",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "Care Show Japan2027",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "メディケアフーズ展2027",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "ヘルスケアIT 2027",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "アクティブシニアNEXT 2027",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "ロンジェビティカンファレンス2027",
+      "dayStart": "2027-03-17",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "マーケティング・テクノロジーフェア 東京 2027",
+      "dayStart": "2027-03-18",
+      "dayEnd": "2027-03-19",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第11回有明骨董ワールド",
+      "dayStart": "2027-03-20",
+      "dayEnd": "2027-03-22",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "HARU COMIC CITY 東京 2027",
+      "dayStart": "2027-03-21",
+      "dayEnd": "2027-03-21",
+      "start": null,
+      "end": null,
+      "hours": "時間未定/Time not fixed"
+    },
+    {
+      "title": "SMART ENERGY WEEK ~スマートエネルギー WEEK~【春】2027",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "H2 & FC EXPO【春】~第27回 [国際] 水素・燃料電池展~",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "PV EXPO【春】~第24回 [国際] 太陽光発電展~",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "BATTERY JAPAN【春】~第22回 [国際] 二次電池展~",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "SMART GRID EXPO【春】~第21回 [国際] スマートグリッド展~",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "WIND EXPO【春】~第19回 [国際] 風力発電展~",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "BIOMASS EXPO~第12回 [国際] バイオマス展~",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "ZERO-E THERMAL EXPO~第11回 ゼロエミッション火力発電 EXPO~",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "サステナブル経営 WEEK【春】2027",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第10回 脱炭素経営 EXPO【春】",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
+    },
+    {
+      "title": "第7回 サーキュラー・エコノミー EXPO【春】  [CE JAPAN]",
+      "dayStart": "2027-03-24",
+      "dayEnd": "2027-03-26",
+      "start": null,
+      "end": null,
+      "hours": "10:00-17:00"
     }
   ],
   "supplement": {
     "metro": {
       "label": "東京都総務局",
       "catalog": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000003d0000000027",
-      "checkedAt": "2026-12-25T09:14:05+09:00",
-      "lastSuccessAt": "2026-12-25T09:14:05+09:00",
+      "checkedAt": "2026-12-26T08:58:38+09:00",
+      "lastSuccessAt": "2026-12-26T08:58:38+09:00",
       "state": "ok",
       "detail": "29行照合・一致0件（網羅性なし）",
       "items": []
@@ -359,8 +623,8 @@
     "koto": {
       "label": "江東区",
       "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t131083d0000000017-252a3033bb76c746c8ee30c24a3a2b5a-0",
-      "checkedAt": "2026-12-25T09:14:05+09:00",
-      "lastSuccessAt": "2026-12-25T09:14:05+09:00",
+      "checkedAt": "2026-12-26T08:58:38+09:00",
+      "lastSuccessAt": "2026-12-26T08:58:38+09:00",
       "state": "ok",
       "detail": "337行照合・一致0件（網羅性なし）",
       "items": []
@@ -368,8 +632,8 @@
     "bunkyo": {
       "label": "文京区",
       "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t131059d0000000001-630186c15946c72991dddc3808cd46dc-0",
-      "checkedAt": "2026-12-25T09:14:05+09:00",
-      "lastSuccessAt": "2026-12-25T09:14:05+09:00",
+      "checkedAt": "2026-12-26T08:58:38+09:00",
+      "lastSuccessAt": "2026-12-26T08:58:38+09:00",
       "state": "ok",
       "detail": "58行照合・一致0件（網羅性なし）",
       "items": []
@@ -377,8 +641,8 @@
     "chuo": {
       "label": "中央区",
       "catalog": "https://spec.api.metro.tokyo.lg.jp/spec/t131024d0000000041-e5e6d00248bbe97738bfb80d0d3d3e00-0?lang=en",
-      "checkedAt": "2026-12-25T09:14:05+09:00",
-      "lastSuccessAt": "2026-12-25T09:14:05+09:00",
+      "checkedAt": "2026-12-26T08:58:38+09:00",
+      "lastSuccessAt": "2026-12-26T08:58:38+09:00",
       "state": "ok",
       "detail": "20行照合・一致0件（網羅性なし）",
       "items": []
