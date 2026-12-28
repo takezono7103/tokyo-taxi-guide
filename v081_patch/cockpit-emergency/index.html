@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- taxi-cockpit-emergency-shell-v081 -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101d2d"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>東京タクシー・コックピット v0.8.1 予備画面</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1826;color:#e5eef8;font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:920px;margin:auto;padding:22px 18px 48px}h1{font-size:24px;margin:0 0 10px}h2{font-size:19px;margin:0 0 12px}section{background:#17283b;border:1px solid #385269;border-radius:14px;padding:18px;margin:16px 0}.warn{color:#f6d27b}.good{color:#a6eacb}.sub{color:#b4c4d4;font-size:14px}button,a.action{appearance:none;display:inline-block;padding:12px 16px;border:1px solid #4b6b86;border-radius:8px;background:#29445c;color:#f2f8ff;font:inherit;font-weight:600;font-size:16px;text-decoration:none;min-height:46px;cursor:pointer}button.primary{background:#a6eacb;color:#102e2a;border-color:#a6eacb}button:disabled{opacity:.5;cursor:default}.buttons{display:flex;flex-wrap:wrap;gap:10px}input,textarea{width:100%;display:block;padding:12px;border:1px solid #4b6b86;border-radius:8px;background:#101d2d;color:#fff;font:inherit;margin:5px 0 12px}label.check{display:flex;gap:8px;align-items:center;margin:12px 0}label.check input{width:24px;height:24px;margin:0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #385269}td:last-child{text-align:right}p{margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#d7e7f4}.status{margin-top:8px;min-height:1.6em}
+</style></head><body><main>
+<h1>🚕 東京タクシー・コックピット v0.8.1</h1>
+<p class="warn"><strong>予備起動モード</strong> ／ 通常の営業予測・API・GPS連携は停止</p>
+<p>認証や通信に問題がある場合の端末内専用画面です。GO・NAVITIME・Waylogは別アプリで使用してください。操作は停車中のみ。</p>
+<div class="buttons"><a class="action" href="../">通常起動へ戻る</a><button id="refresh" type="button">保存状況を再確認</button></div>
+<section><h2>端末内の保存状況</h2>
+<p id="diagStamp" class="sub">前回診断を確認中</p><table><tbody id="metrics"></tbody></table>
+<p id="resStatus" class="status">予約DBを読取確認中</p>
+<p class="sub">日報等は前回総合診断の記録を表示。予約DBは現在の保存領域を読み取ります。未確認は欠損確定ではありません。通常版の診断・バックアップの代用ではありません。</p></section>
+<section><h2>緊急営業メモ</h2><p class="sub">日報原本・Waylogを必ず保管してください。ここで保存したメモは別領域で、通常の営業日報には反映しません。</p>
+<label>乗務日<input type="date" id="d"></label>
+<label>税抜売上メモ（任意・円）<input type="number" id="fare" min="0" max="1000000" step="1" inputmode="numeric" placeholder="例：35000"></label>
+<label>メモ<textarea id="memo" maxlength="1500" rows="4" placeholder="出庫・休憩・帰庫時刻、記録不足など（個人情報は記入しない）"></textarea></label>
+<label class="check"><input type="checkbox" id="park">停車中であることを確認した</label>
+<div class="buttons"><button class="primary" id="save" type="button" disabled>メモを端末に保存</button><button type="button" id="export" disabled>メモJSONを保存</button></div><p id="noteStatus" class="status" role="status"></p><pre id="recent"></pre>
+</section><p class="sub">予備モードはサーバー認証を解除するものではありません。APIキー・認証トークンを保存しません。通常画面へ復帰したら総合診断と統合JSON保存を実施してください。</p>
+</main>
+<script id="emergencyCore">
+'use strict';
+const NOTE_KEY='taxi_cockpit_v081_emergency_notes_v1', DIAG_KEY='taxi_rc86_diagnostic_summary_v1';
+const METRICS=['営業日報','乗降明細','GPS概要日数','移動照合区間','営業予測記録','予測診断記録','道路保存エリア','予約登録日数','予約掲載件数'];
+const safeInt=n=>Number.isSafeInteger(n)&&n>=0;
+const day=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+function readDiagnostic(storage){
+  const raw=storage.getItem(DIAG_KEY);if(!raw)return null;
+  const x=JSON.parse(raw);
+  if(x?.schema!=='taxi-rc86-summary-v1'||!Number.isFinite(Date.parse(x.checkedAt))||!x.metrics)throw Error('診断要約形式不正');
+  return {checkedAt:x.checkedAt,metrics:Object.fromEntries(METRICS.filter(k=>safeInt(x.metrics[k])).map(k=>[k,x.metrics[k]]))};
+}
+function reservationSummary(row){
+ const d=row?.data;
+ if(!d||d.schema!=='reservation-demand-aggregate-v1'||!safeInt(row.rev)||row.rev<1||!Array.isArray(d.dates)||!d.dates.length||d.dates.some(x=>!day(x))||new Set(d.dates).size!==d.dates.length||Object.keys(d.daily_counts||{}).length!==d.dates.length)throw Error('予約形式不正');
+ let listed=0,pickup=0;for(const k of d.dates){const r=d.daily_counts[k];if(!r||!safeInt(r.listed_rows)||!safeInt(r.pickup_present)||r.pickup_present>r.listed_rows)throw Error('日別集計不正');listed+=r.listed_rows;pickup+=r.pickup_present}
+ if(listed!==d.counts?.listed_rows||pickup!==d.counts?.pickup_present)throw Error('予約件数不一致');
+ const dates=[...d.dates].sort();return {days:dates.length,listed,pickup,first:dates[0],last:dates.at(-1)};
+}
+function notes(storage){const raw=storage.getItem(NOTE_KEY);if(!raw)return [];const a=JSON.parse(raw);if(!Array.isArray(a)||a.length>200||!a.every(x=>day(x.d)&&Number.isFinite(Date.parse(x.at))&&(x.fare===null||safeInt(x.fare)&&x.fare<=1000000)&&typeof x.memo==='string'&&x.memo.length<=1500))throw Error('メモ形式不正');return a;}
+function appendNote(storage,d,fare,memo,at){
+ if(!day(d)||!Number.isFinite(Date.parse(at))||(fare!==null&&(!safeInt(fare)||fare>1000000))||typeof memo!=='string'||memo.length>1500||(!memo.trim()&&fare===null))throw Error('乗務日と入力を確認');
+ const a=notes(storage);if(a.length>=200)throw Error('メモ上限200件。既存メモを保持しています');
+ const n=[...a,{d,at,fare,memo:memo.trim()}],s=JSON.stringify(n);storage.setItem(NOTE_KEY,s);if(storage.getItem(NOTE_KEY)!==s)throw Error('保存再読込不一致');return n;
+}
+function readReservation(idb){
+ return new Promise((ok,no)=>{
+  let settled=false,db=null,req;const done=(err,value)=>{if(settled)return;settled=true;clearTimeout(timer);try{db?.close()}catch(_){}err?no(err):ok(value)};
+  const timer=setTimeout(()=>done(Error('予約DB応答なし')),5000);
+  try{req=idb.open('taxi_reservation_aggregate_v1');}catch(e){done(e);return}
+  req.onupgradeneeded=()=>{try{req.transaction.abort()}catch(_){}done(Error('予約DB未確認（新規作成しません）'))};
+  req.onblocked=()=>done(Error('予約DB読取保留'));req.onerror=()=>done(Error('予約DB読取不可'));
+  req.onsuccess=()=>{db=req.result;if(settled){db.close();return}try{if(!db.objectStoreNames.contains('aggregate'))throw Error('予約保存領域なし');const tx=db.transaction('aggregate','readonly'),q=tx.objectStore('aggregate').get('main');q.onsuccess=()=>{try{done(null,reservationSummary(q.result))}catch(e){done(e)}};q.onerror=()=>done(Error('予約DB読取エラー'));tx.onabort=()=>done(Error('予約DB読取中断'))}catch(e){done(e)}};
+ });
+}
+</script>
+<script>
+(()=>{const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ja-JP');
+async function refresh(){const tbody=$('metrics');tbody.replaceChildren();let v=null;try{v=readDiagnostic(localStorage);$('diagStamp').textContent=v?'前回診断：'+new Date(v.checkedAt).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}):'前回診断なし（通常版で診断を実施）'}catch(_){$('diagStamp').textContent='前回診断読取不可'}for(const k of METRICS){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=k;b.textContent=v&&safeInt(v.metrics[k])?fmt(v.metrics[k]):'未確認';tr.append(a,b);tbody.append(tr)}$('resStatus').textContent='予約DB読取中';try{const r=await readReservation(indexedDB);$('resStatus').textContent='予約DB 現在：'+r.days+'日／掲載 '+fmt(r.listed)+'件／迎車 '+fmt(r.pickup)+'件／'+r.first+'〜'+r.last;$('resStatus').className='status good'}catch(_){$('resStatus').textContent='予約DB 現在：未確認（削除・復元は行っていません）';$('resStatus').className='status warn'}}
+function paint(){try{const a=notes(localStorage);$('recent').textContent='保存済みメモ '+a.length+'件'+(a.length?'／最新 '+new Date(a.at(-1).at).toLocaleString('ja-JP'):'');$('export').disabled=!a.length||!$('park').checked}catch(_){$('recent').textContent='メモ読取不可';$('export').disabled=true}$('save').disabled=!$('park').checked}
+$('d').value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());$('park').onchange=paint;
+$('refresh').onclick=refresh;
+$('save').onclick=()=>{if(!$('park').checked)return;try{const raw=$('fare').value, fare=raw===''?null:Number(raw);appendNote(localStorage,$('d').value,fare,$('memo').value,new Date().toISOString());$('memo').value='';$('fare').value='';$('noteStatus').textContent='メモを保存・再読込確認しました。通常の日報は変更していません。';paint()}catch(_){$('noteStatus').textContent='保存できません。入力内容と端末容量を確認してください。'}};
+$('export').onclick=()=>{if(!$('park').checked)return;try{const a=notes(localStorage);if(!a.length)return;const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'taxi-cockpit-emergency-notes-v1',exportedAt:new Date().toISOString(),notes:a},null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='taxi_emergency_notes_'+$('d').value+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('noteStatus').textContent='JSON出力操作完了。ファイルアプリで実ファイルを確認してください。'}catch(_){$('noteStatus').textContent='JSON出力失敗'}};
+paint();refresh()})();
+</script></body></html>
