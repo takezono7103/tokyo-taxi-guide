@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2027-01-01T10:16:05+09:00",
+  "checkedAt": "2027-01-02T10:07:24+09:00",
   "mode": "change-monitor-only",
   "sources": {
     "road": {
@@ -10,16 +10,16 @@
       "lastSuccessAt": null,
       "fingerprint": null,
       "fingerprintUrl": "https://www.shutoko.jp/control/large-scale/?sType=0",
-      "detail": "robots.txt HTTP 429：取得失敗・手動確認／再取得は 2027-01-03T10:16:05+09:00 以降",
+      "detail": "HTTP 429：再取得保留（2027-01-03T10:16:05+09:00以降）・公式で手動確認",
       "httpStatus": 429,
       "stage": "robots.txt",
       "retryNotBefore": "2027-01-03T10:16:05+09:00"
     },
     "event": {
       "url": "https://www.tokyo-dome.co.jp/dome/event",
-      "state": "changed",
-      "attemptedAt": "2027-01-01T10:16:05+09:00",
-      "lastSuccessAt": "2027-01-01T10:16:05+09:00",
+      "state": "same",
+      "attemptedAt": "2027-01-02T10:07:24+09:00",
+      "lastSuccessAt": "2027-01-02T10:07:24+09:00",
       "fingerprint": "4b7c6ae538dea7e40ee400ee4c8119c7bb23254b4eb56ed4c6b67012bbac3bf3",
       "fingerprintUrl": "https://www.tokyo-dome.co.jp/dome/event",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
@@ -27,8 +27,8 @@
     "go": {
       "url": "https://go.goinc.jp/news",
       "state": "same",
-      "attemptedAt": "2027-01-01T10:16:05+09:00",
-      "lastSuccessAt": "2027-01-01T10:16:05+09:00",
+      "attemptedAt": "2027-01-02T10:07:24+09:00",
+      "lastSuccessAt": "2027-01-02T10:07:24+09:00",
       "fingerprint": "fadbfcb4cc810830d876fb52a15170e3e9d9a047acba4d5411232e63b31f7acc",
       "fingerprintUrl": "https://go.goinc.jp/news",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
@@ -36,53 +36,53 @@
     "budokan": {
       "url": "https://www.nipponbudokan.or.jp/event/",
       "state": "changed",
-      "attemptedAt": "2027-01-01T10:16:05+09:00",
-      "lastSuccessAt": "2027-01-01T10:16:05+09:00",
-      "fingerprint": "68d53a6363ff9dfc9f15414073d1de48c60f7dc5d35ac0344933c65d4c0ed119",
+      "attemptedAt": "2027-01-02T10:07:24+09:00",
+      "lastSuccessAt": "2027-01-02T10:07:24+09:00",
+      "fingerprint": "0ad549b348db14f33a65982db970e0f4c9035cb749154ed1d16a6ede3213ecd4",
       "fingerprintUrl": "https://www.nipponbudokan.or.jp/event/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
     },
     "ariake": {
       "url": "https://ariake-arena.tokyo/event/",
-      "state": "changed",
-      "attemptedAt": "2027-01-01T10:16:05+09:00",
-      "lastSuccessAt": "2027-01-01T10:16:05+09:00",
+      "state": "same",
+      "attemptedAt": "2027-01-02T10:07:24+09:00",
+      "lastSuccessAt": "2027-01-02T10:07:24+09:00",
       "fingerprint": "4f0a78a905ce090765ad1d7ab48c07ac5a9e3d33279fd755333cc7b6b9e9ec75",
       "fingerprintUrl": "https://ariake-arena.tokyo/event/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
     },
     "garden": {
       "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/",
-      "state": "changed",
-      "attemptedAt": "2027-01-01T10:16:05+09:00",
-      "lastSuccessAt": "2027-01-01T10:16:05+09:00",
+      "state": "same",
+      "attemptedAt": "2027-01-02T10:07:24+09:00",
+      "lastSuccessAt": "2027-01-02T10:07:24+09:00",
       "fingerprint": "46a435955a5f7b8a6f51167a91de826ad4828a45878639b12ef77a148bbb29e0",
       "fingerprintUrl": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
     },
     "forum": {
       "url": "https://www.t-i-forum.co.jp/visitors/event/",
-      "state": "same",
-      "attemptedAt": "2027-01-01T10:16:05+09:00",
-      "lastSuccessAt": "2027-01-01T10:16:05+09:00",
-      "fingerprint": "75c8532090227d5ed8755d97c0ca3d5caafc9d69833746e6833bf5b80e03da09",
+      "state": "changed",
+      "attemptedAt": "2027-01-02T10:07:24+09:00",
+      "lastSuccessAt": "2027-01-02T10:07:24+09:00",
+      "fingerprint": "8bf922736ed33fdd1dd30c30c58d6227de77392ddb5c943594ca3dc91d1c5cea",
       "fingerprintUrl": "https://www.t-i-forum.co.jp/visitors/event/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
     },
     "stadium": {
       "url": "https://jns-e.com/calendar/",
-      "state": "changed",
-      "attemptedAt": "2027-01-01T10:16:05+09:00",
-      "lastSuccessAt": "2027-01-01T10:16:05+09:00",
+      "state": "same",
+      "attemptedAt": "2027-01-02T10:07:24+09:00",
+      "lastSuccessAt": "2027-01-02T10:07:24+09:00",
       "fingerprint": "61842387002b0846caf161cb36f590054c11d13d7e053e5dc4fdc18337274b6b",
       "fingerprintUrl": "https://jns-e.com/calendar/",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
     },
     "yoyogi": {
       "url": "https://www.jpnsport.go.jp/yoyogi/event/1st.html",
-      "state": "changed",
-      "attemptedAt": "2027-01-01T10:16:05+09:00",
-      "lastSuccessAt": "2027-01-01T10:16:05+09:00",
+      "state": "same",
+      "attemptedAt": "2027-01-02T10:07:24+09:00",
+      "lastSuccessAt": "2027-01-02T10:07:24+09:00",
       "fingerprint": "d0721a0afdacba7cd427c85a06efca0aa87319c7dcd74859c915729cf9985c1e",
       "fingerprintUrl": "https://www.jpnsport.go.jp/yoyogi/event/1st.html",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
@@ -90,8 +90,8 @@
     "bigsight": {
       "url": "https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0",
       "state": "same",
-      "attemptedAt": "2027-01-01T10:16:05+09:00",
-      "lastSuccessAt": "2027-01-01T10:16:05+09:00",
+      "attemptedAt": "2027-01-02T10:07:24+09:00",
+      "lastSuccessAt": "2027-01-02T10:07:24+09:00",
       "fingerprint": "fb74c4aefee9ad60807c8434c673226edd2fecb51cedd3e1b607d2d99fddbec5",
       "fingerprintUrl": "https://spec.api.metro.tokyo.lg.jp/spec/t001001d0000000001-1db9fd22025886d3d5c9607d5c24fdf0-0",
       "detail": "ページ可視テキストの比較。予定内容の確認ではない"
